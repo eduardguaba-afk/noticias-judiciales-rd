@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-29T15:57:12.122376+00:00",
+"actualizado": "2026-12-29T16:19:47.633623+00:00",
 "tc_leido": "2026-12-29T15:57:12.122376+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -20,6 +20,19 @@
 "publicada": "2026-12-29T15:23:35+00:00",
 "tema": "Medidas de coerción",
 "imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "ea0a1838e31013c6ac5e",
+"tipo": "noticia",
+"titulo": "Shakira se presenta ante tribunal en Río de Janeiro por demanda de plagio",
+"url": "https://eldia.com.do/shakira-se-presenta-ante-tribunal-en-rio-de-janeiro-por-demanda-de-plagio/",
+"medio": "El Día",
+"resumen": "La cantante colombiana Shakira acudió voluntariamente ante un tribunal de Río de Janeiro para presentar un acuse de recibo de una citación relacionada con una demanda por presunto plagio contra su éxito “BZRP Music…",
+"publicada": "2026-12-29T14:50:01+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/09/Shakira-y-Amazon-Music-se-uniran-para-residencia-en-Miami-300x169.webp",
 "criterio": "",
 "policial": false
 },
@@ -457,6 +470,19 @@
 "referencia": "TC-01-2025-0040"
 },
 {
+"id": "5208244c957555f34d53",
+"tipo": "noticia",
+"titulo": "Instituto de Derecho Penal condena “reloj de la muerte” de Tolentino y exige proteger a juez Mejía",
+"url": "https://elnacional.com.do/nacionales/judicial/instituto-derecho-penal-condena-reloj-muerte-exige-proteger-juez-raymundo-mejia_589967.html",
+"medio": "El Nacional",
+"resumen": "Penalistas citan el Código Penal y advierten que contempla penas de hasta cinco años de prisión por amenazas gestuales",
+"publicada": "2026-12-29T11:58:22-04:00",
+"tema": "Condenas y absoluciones",
+"imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/uploads/2026/05/04/69f894df4a400.jpeg",
+"criterio": "",
+"policial": false
+},
+{
 "id": "08f7cb41fb06ec5646e3",
 "tipo": "noticia",
 "titulo": "Juez Raymundo Mejía anuncia acciones legales contra Ramón Tolentino pese a disculpas públicas",
@@ -465,7 +491,7 @@
 "resumen": "Afirma afectación del comunicador no es solo a él como juez sino a la figura del Poder Judicial",
 "publicada": "2026-12-29T08:23:57-04:00",
 "tema": "Juicios y audiencias",
-"imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/uploads/2026/12/28/6b3256a35194d.png",
+"imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/files/fp/uploads/2026/12/28/6b3256a35194d.r_d.559-753-0.png",
 "criterio": "",
 "policial": false
 },
@@ -1058,7 +1084,7 @@
 "resumen": "Artículo 331 del Código Penal Dominicano castiga ese tipo de delitos con penas de dos a tres años de cárcel",
 "publicada": "2026-12-28T08:39:53-04:00",
 "tema": "Juicios y audiencias",
-"imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/uploads/2026/12/28/6b3256a35194d.png",
+"imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/files/fp/uploads/2026/12/28/6b3256a35194d.r_d.559-753-0.png",
 "criterio": "",
 "policial": false
 },
