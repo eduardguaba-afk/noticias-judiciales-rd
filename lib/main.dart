@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'datos.dart';
 import 'hechos.dart';
 import 'herramientas.dart';
+import 'portada.dart';
 import 'resumen.dart';
 
 const departamento = 'Departamento de Litigación y Defensoría Policial';
@@ -44,7 +45,7 @@ class App extends StatelessWidget {
       MaterialApp(title: 'Monitor judicial RD', debugShowCheckedModeBanner: false, theme: _tema(), home: const Inicio());
 }
 
-enum _Vista { noticias, sentencias, jurisprudencia, policia, leyes, fallos, agenda, resumen }
+enum _Vista { inicio, noticias, sentencias, jurisprudencia, policia, leyes, fallos, agenda, resumen }
 
 class Inicio extends StatefulWidget {
   const Inicio({super.key, this.cargador = cargar, this.archivador = abrirArchivo, this.agrupador = abrirGrupos});
@@ -58,7 +59,9 @@ class Inicio extends StatefulWidget {
 class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   late Future<Datos> _datos = widget.cargador();
   final _texto = TextEditingController();
-  _Vista _vista = _Vista.noticias;
+  _Vista _vista = _Vista.inicio;
+  int _normas = 0;
+  String _ley = '';
   String? _tema, _medio;
   int? _dias, _ano;
   Archivo? _archivo;
@@ -81,6 +84,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     _abrirVersionNueva();
     _abrirArchivo();
     Libreta.abrir().then((l) => mounted ? setState(() => _libreta = l) : null).ignore();
+    leerLeyes().then((j) => mounted ? setState(() => _normas = (j['leyes'] as List).length) : null).ignore();
     widget.agrupador().then((g) => mounted ? setState(() => _grupos = g) : null).ignore();
   }
 
@@ -231,9 +235,37 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     return SelectionArea(
       child: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(child: _encabezado(d)),
-          _franja(_pestanas()),
-          if (_vista == _Vista.resumen)
+          SliverToBoxAdapter(child: _vista == _Vista.inicio ? _entrada(d) : _encabezado(d)),
+          if (_vista != _Vista.inicio) _franja(_pestanas()),
+          if (_vista == _Vista.inicio)
+            _franja(
+              Portada<_Vista>(
+                secciones: const [
+                  (
+                    _Vista.sentencias,
+                    Icons.gavel,
+                    'Sentencias',
+                    'Por parte, número, tribunal y año. El nombre buscado sale en amarillo.',
+                  ),
+                  (_Vista.leyes, Icons.menu_book, 'Leyes y códigos', 'Constitución, códigos y leyes con su texto oficial.'),
+                  (_Vista.fallos, Icons.balance, 'Cómo fallan', 'Qué decide cada sala y cada juez, en porcentajes.'),
+                  (
+                    _Vista.jurisprudencia,
+                    Icons.format_quote,
+                    'Jurisprudencia',
+                    'Criterios de la Suprema Corte y la sentencia de donde salen.',
+                  ),
+                  (_Vista.agenda, Icons.event_note, 'Mi agenda', 'Tus audiencias, plazos y alertas, solo en tu dispositivo.'),
+                  (_Vista.policia, Icons.local_police, 'Policía', 'Decisiones y noticias que mencionan a la Policía.'),
+                  (_Vista.noticias, Icons.newspaper, 'Noticias', 'Lo que publican los tribunales y la prensa.'),
+                  (_Vista.resumen, Icons.bar_chart, 'Resumen', 'Los temas y materias que más se repiten.'),
+                ],
+                alAbrir: _ir,
+                ultimas: d.de(Tipo.sentencia).take(3).toList(),
+                alLeer: (f) => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank'),
+              ),
+            )
+          else if (_vista == _Vista.resumen)
             _franja(
               Resumen(
                 datos: d,
@@ -249,7 +281,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
               ),
             )
           else if (_vista == _Vista.leyes)
-            _franja(const Leyes())
+            _franja(Leyes(key: ValueKey(_ley), inicial: _ley))
           else if (_vista == _Vista.fallos)
             _franja(const Fallos())
           else if (_vista == _Vista.agenda)
@@ -301,6 +333,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   }
 
   List<Ficha> _base(Datos d) => switch (_vista) {
+    _Vista.inicio || _Vista.leyes || _Vista.fallos || _Vista.agenda || _Vista.resumen => const [],
     _Vista.noticias => d.de(Tipo.noticia),
     _Vista.sentencias =>
       _anadidos.isEmpty
@@ -320,6 +353,43 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     ),
   );
   Widget _franja(Widget w) => SliverToBoxAdapter(child: _centrado(w));
+
+  void _ir(_Vista v) => setState(() {
+    _vista = v;
+    _tema = _medio = null; // cada sección tiene sus propios temas
+    _dias = _ano = null;
+    _ley = '';
+    _abrirArchivo();
+  });
+
+  Widget _entrada(Datos d) => ColoredBox(
+    color: azul,
+    child: Column(
+      children: [
+        _centrado(
+          Entrada(
+            departamento: departamento,
+            cifras: [
+              (d.de(Tipo.sentencia).length + (_archivo?.total ?? 0), 'sentencias'),
+              if (_normas > 0) (_normas, 'leyes y normas'),
+              (d.de(Tipo.jurisprudencia).length, 'criterios'),
+            ],
+            alBuscar: (t) {
+              _limpiar();
+              final ley = pideLey(t);
+              _ir(ley ? _Vista.leyes : _Vista.sentencias);
+              setState(() => ley ? _ley = t : _texto.text = _buscado = t);
+            },
+          ),
+        ),
+        const SizedBox(
+          height: 5,
+          width: double.infinity,
+          child: ColoredBox(color: dorado),
+        ),
+      ],
+    ),
+  );
 
   Widget _encabezado(Datos d) {
     final t = Theme.of(context).textTheme;
@@ -420,6 +490,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
       runSpacing: 8,
       children: [
         for (final (v, nombre) in const [
+          (_Vista.inicio, 'Inicio'),
           (_Vista.noticias, 'Noticias'),
           (_Vista.sentencias, 'Sentencias'),
           (_Vista.jurisprudencia, 'Jurisprudencia'),
@@ -435,12 +506,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
             showCheckmark: false,
             selectedColor: azul,
             labelStyle: TextStyle(color: _vista == v ? Colors.white : azul, fontWeight: FontWeight.w600),
-            onSelected: (_) => setState(() {
-              _vista = v;
-              _tema = _medio = null; // cada sección tiene sus propios temas
-              _dias = _ano = null;
-              _abrirArchivo();
-            }),
+            onSelected: (_) => _ir(v),
           ),
       ],
     ),

@@ -6,6 +6,7 @@ import 'package:noticias_judiciales/datos.dart';
 import 'package:noticias_judiciales/herramientas.dart';
 import 'package:noticias_judiciales/hechos.dart';
 import 'package:noticias_judiciales/main.dart';
+import 'package:noticias_judiciales/portada.dart';
 
 Ficha f(
   String tipo,
@@ -104,6 +105,15 @@ void main() {
     await t.tap(find.byTooltip('Borrar'));
     await t.pumpAndSettle();
     expect((await Libreta.abrir()).fechas, isEmpty);
+  });
+
+  test('la portada distingue leyes de sentencias', () {
+    for (final x in ['590-16', 'Ley 590-16', 'código penal', 'Constitución']) {
+      expect(pideLey(x), isTrue, reason: x);
+    }
+    for (final x in ['José Leyba', 'SCJ-SS-25-0094', 'amparo', '030-2024-SSEN-00409']) {
+      expect(pideLey(x), isFalse, reason: x);
+    }
   });
 
   testWidgets('leyes y cómo fallan', (t) async {
@@ -229,6 +239,8 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
+    await t.tap(find.text('Noticias'));
+    await t.pumpAndSettle();
     expect(find.text('Tribunal aplaza audiencia'), findsNothing);
     await t.pump(const Duration(minutes: 5));
     await t.pumpAndSettle();
@@ -260,6 +272,21 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.text(departamento), findsOneWidget);
+      // Portada: buscar lleva a las sentencias ya filtradas; una ley, a Leyes.
+      await t.enterText(find.byKey(const Key('buscador')), 'jose nunez');
+      await t.tap(find.byTooltip('Buscar'));
+      await t.pumpAndSettle();
+      expect(amarillos(t), ['José Núñez']);
+      await ir('Inicio');
+      expect(find.byKey(const Key('buscador')), findsOneWidget);
+      await t.ensureVisible(find.text('Cómo fallan').last);
+      await t.tap(find.text('Mi agenda').last);
+      await t.pumpAndSettle();
+      expect(find.text('Audiencias y plazos'), findsOneWidget);
+      await ir('Sentencias');
+      await t.enterText(find.byType(TextField), '');
+      await t.pump(const Duration(milliseconds: 300));
+      await ir('Noticias');
       expect(find.text('Tribunal aplaza audiencia'), findsOneWidget);
       await ir('Sentencias');
       expect(find.text('Sentencia TC/1553/26'), findsOneWidget);

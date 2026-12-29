@@ -75,14 +75,15 @@ const _principales = [
 ];
 
 class Leyes extends StatefulWidget {
-  const Leyes({super.key, this.leer = leerLeyes});
+  const Leyes({super.key, this.leer = leerLeyes, this.inicial = ''});
+  final String inicial;
   final Future<Map<String, dynamic>> Function() leer;
   @override
   State<Leyes> createState() => _LeyesState();
 }
 
 class _LeyesState extends State<Leyes> {
-  String _buscado = '';
+  late String _buscado = widget.inicial;
   int _cuantas = 40;
 
   @override
@@ -100,7 +101,8 @@ class _LeyesState extends State<Leyes> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextField(
+        TextFormField(
+          initialValue: widget.inicial,
           decoration: _buscador('Número o tema de la ley'),
           onChanged: (t) => setState(() {
             _buscado = t;
