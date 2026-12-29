@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-29T02:26:45.910659+00:00",
-"tc_leido": "2026-12-29T01:38:28.525988+00:00",
+"actualizado": "2026-12-29T09:27:54.229217+00:00",
+"tc_leido": "2026-12-29T09:27:54.229217+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -11,6 +11,19 @@
 ],
 "noticias": [
 {
+"id": "a3da3bdea63c80e72e81",
+"tipo": "noticia",
+"titulo": "La justicia dominicana en 2026: Más ágil en los despachos, pero lenta en las sentencias",
+"url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMGd5Zkk3UHRvS3Z6dzRWY0dpdDFub0s0OWh6N0E4Tk01U2ptUU1mZ1I5ZGM1aWFCTWlmWHlPVHhKTXQ5Rjg4UGVWVWlRdjAzN2lyTUtPNHpneW1DcXBhVTZsLWpraHhMVURpWnZaZjBwaU9UVWNvVmU4Y01TTl9EaGRpTk1MXzZTRkJlWWJRTU5SR2tKbGJaTjFKT0rSAaIBQVVfeXFMTW9rTnR5X01MZERoWXU3RFBfQWxXNTRhMGR5d0RTN2VjLWdFZmlnUEpMdUxTc3pkcUlzSHR1bHVCck1zUjR5VndhLVdZNFJGaG1Xd2dEdFFQMDI1ZjMtNVQ4RGJqVmozOTRFMzJsVmJMdTBoSDBNVi1OX1JRVFBxVm9aQzBpOFFYSEx3SFJ4c3hUeXU0MHgyY2RVX21MZDd0UDVB?oc=5",
+"medio": "Hoy",
+"resumen": "",
+"publicada": "2026-12-29T04:00:00+00:00",
+"tema": "Otras",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
 "id": "f2bcdf7237ff726250a2",
 "tipo": "noticia",
 "titulo": "«Los jueces no pueden actuar con miedo»: el reclamo a los medios",
@@ -19,6 +32,19 @@
 "resumen": "",
 "publicada": "2026-12-29T00:41:39+00:00",
 "tema": "Juicios y audiencias",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "5691fb4cfb1024ec408c",
+"tipo": "noticia",
+"titulo": "Buscan liberar a Marlin y reducir condena a Marlon",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQR0o3QTNJY1RKbnJRSmlDT3BsX3VUMW5fVnZvNHNDN2lkYUtQT3IxMUNTZDkxeG1DMFJvMU1aR1E3WjM0aWd1aE5fVXFhM1dVYlppTEpSU2szRjhnSXF4MzN1V0w0QjhiWTJRRTNEUXRRMG1wT3VvYlFOSkRFN196dWhsYWFVcWs1ZjF2UW1aUVROOW5zbnBRbEFhS0lkZ9IBpgFBVV95cUxNRTFTdURBM3VmMTZxNlZOaUJibTU5SHlTRk0wTVM5WGJENEU3TGQ0cEx5SEhrNU13YV8tYk1KbWdVeTk3RjE5WTFQZXR5ZmRRZ2pGSW5mMEg2MW9nTmwzYllOREpJQVlfbTlWUlBwaVZkc1NlMVFBT1MzemNaeHdUTEYxdXBPNmtfMVQ5bXdzd1IydnE3SzNTUTBlNUVWU0V1X1JwNEVR?oc=5",
+"medio": "CDN",
+"resumen": "",
+"publicada": "2026-12-28T23:01:16+00:00",
+"tema": "Condenas y absoluciones",
 "imagen": "",
 "criterio": "",
 "policial": false
