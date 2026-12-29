@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-29T23:30:38.757003+00:00",
+"actualizado": "2026-12-29T23:55:16.381872+00:00",
 "tc_leido": "2026-12-29T23:30:38.757003+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -46,6 +46,19 @@
 "publicada": "2026-12-29T23:10:45+00:00",
 "tema": "Corrupción administrativa",
 "imagen": "https://proceso.com.do/wp-content/uploads/2026/12/IMG-20261229-WA0079-367x215.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "11fa4582c204b2824298",
+"tipo": "noticia",
+"titulo": "Condenan a diez años de prisión a instigador de amenazas contra Di María",
+"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRDBwMDZBZHYwVlEwYjl0ZWZ2YnFkNE1HV2dYSXpRN2E1b0UxZnNXdFJ5OHhGVW1hUE5JeXdJQnlPTUpwZ3R6UEJ3dHVWZGV6SjJ3OUJJZmRJSVdJc1lENHI5Rm10ZURRVElvUVlwdFI4SWE0SVVnM19xWE5ORjQ4M3FhQVVDZFlHZEVlbmY0aG5vVVI0MzBRMi1XNWtZVFcxVTB6OFlWV2hTYngxdnQ3YQ?oc=5",
+"medio": "Super Regional",
+"resumen": "",
+"publicada": "2026-12-29T22:00:28+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
@@ -1320,6 +1333,19 @@
 "resumen": "",
 "publicada": "2026-12-28T14:31:08+00:00",
 "tema": "Suprema Corte y Poder Judicial",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "1d6d20b8d62e74633a4d",
+"tipo": "noticia",
+"titulo": "Condenan a dos hombres a 20 años por robos en Santo Domingo Este",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNd2Z1eHlfVUZfbEtUd09HcTNJSlduTzA0OHh1MFlqWWQtZTJtbjF3MV9QSkF6VEppN2k3TEx2VmdTMzdiRXlhTjVHci01cVprUEkyMG5qS2U2MjhaeVlOZlhKUVJYdDVNbGI0aGxZelo4Nkl4ZTFhS2gtZ1IwbkdzOVZ1WHpFOUY2MktWZmpiTnVSNW9maHpRLWswVWFCVEM5b0RhLTFn?oc=5",
+"medio": "ElPeriodico.com.do",
+"resumen": "",
+"publicada": "2026-12-28T14:25:17+00:00",
+"tema": "Condenas y absoluciones",
 "imagen": "",
 "criterio": "",
 "policial": false
