@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-29T19:02:17.366410+00:00",
-"tc_leido": "2026-12-29T19:02:17.366410+00:00",
+"actualizado": "2026-12-29T23:30:38.757003+00:00",
+"tc_leido": "2026-12-29T23:30:38.757003+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -10,6 +10,84 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "49c38377ee162348ca5c",
+"tipo": "noticia",
+"titulo": "Ministerio Público deposita formal acusación contra red de corrupción que sustrajo fondos en perjuicio del Seguro Nacional de Salud y sus afiliados",
+"url": "https://pgr.gob.do/ministerio-publico-deposita-formal-acusacion-contra-red-de-corrupcion-que-sustrajo-fondos-en-perjuicio-del-seguro-nacional-de-salud-y-sus-afiliados/",
+"medio": "Ministerio Público",
+"resumen": "Solicita la apertura a juicio contra Santiago Marcelo F. Hazim Albainy, Gustavo Enrique Messina Cruz, Germán Rafael Robles Quiñones, Francisco Iván Minaya Pérez, José Pablo Ortíz Giraldez, Eduardo Read Estrella, Cinty…",
+"publicada": "2026-12-29T23:16:05+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "dba1679e5c95ce967727",
+"tipo": "noticia",
+"titulo": "Ministerio Público acusa formalmente a implicados en caso Senasa",
+"url": "https://cdn.com.do/nacionales/pepca-presenta-acusacion-contra-santiago-hazim-por-caso-senasa/",
+"medio": "CDN",
+"resumen": "La Pepca depositó la acusación contra Santiago Hazim y otros por el presunto desfalco a SeNaSa y solicitó que se abra juicio.",
+"publicada": "2026-12-29T23:11:04+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "https://cdn.com.do/wp-content/uploads/2026/12/Santiago-Hazim-480x270.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "e3abe0701642d4f904a7",
+"tipo": "noticia",
+"titulo": "Ministerio Público deposita formal acusación contra red que habría sustraído fondos en perjuicio del SeNaSa y sus afiliados; solicita apertura a juicio contra Santiago Hazim y compartes",
+"url": "https://proceso.com.do/2026/12/29/ministerio-publico-deposita-formal-acusacion-contra-red-que-sustrajo-fondos-en-perjuicio-del-senasa-y-sus-afiliados-solicita-apertura-a-juicio-contra-santiago-hazim-y-compartes/",
+"medio": "Proceso.com.do",
+"resumen": "República Dominicana.-El Ministerio Público depositó ante los tribunales, a través de la Procuraduría Especializada de Persecución de la Corrupción Administrativa (Pepca), la acusación formal y solicitud de apertura a…",
+"publicada": "2026-12-29T23:10:45+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "https://proceso.com.do/wp-content/uploads/2026/12/IMG-20261229-WA0079-367x215.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "f20c78828ef8ebc937f1",
+"tipo": "noticia",
+"titulo": "Ministerio Público investiga amenazas denunciadas por el juez Raymundo Mejía",
+"url": "https://ensegundos.do/2026/12/29/ministerio-publico-investiga-amenazas-denunciadas-por-el-juez-raymundo-mejia-9701870d81f53160/",
+"medio": "Ensegundos.do",
+"resumen": "El Ministerio Público investiga las amenazas denunciadas por el juez Raymundo Mejía tras modificar medidas de coerción en el caso SeNaSa 2.0-A.",
+"publicada": "2026-12-29T19:56:43+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "https://i0.wp.com/ensegundos.do/wp-content/uploads/2026/12/ministerio-publico-investiga-amenazas-denunciadas-por-el-juez-raymundo-mejia-3599.webp?fit=300%2C169&quality=80&ssl=1",
+"criterio": "",
+"policial": false
+},
+{
+"id": "0441d2366937b00282bb",
+"tipo": "noticia",
+"titulo": "Ministerio Público investiga amenazas contra juez Raymundo Mejía",
+"url": "https://cdn.com.do/nacionales/ministerio-publico-investiga-amenazas-al-juez-raymundo-mejia/",
+"medio": "CDN",
+"resumen": "El Ministerio Público investiga las amenazas contra el juez Raymundo Mejía, denunciadas tras una decisión sobre medidas de coerción.",
+"publicada": "2026-12-29T19:37:26+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "https://cdn.com.do/wp-content/uploads/2026/11/Ministerio-Publico-vista-aerea-PORT-CDN-480x270.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "b11ccb36f689d71b86e7",
+"tipo": "noticia",
+"titulo": "EE.UU. revoca la ciudadanía al expresidente de Barrick Gold en RD, condenado por espiar para Cuba",
+"url": "https://elnacional.com.do/mundo/ee-uu-revoca-ciudadania-expresidente-barrick-gold-rd-condenado-espiar-cuba_589996.html",
+"medio": "El Nacional",
+"resumen": "El fallo se suma a la condena de 15 años que cumple Rocha en una prisión federal tras admitir en 2024 que actuó como agente extranjero mientras trabajaba para el Departamento de Estado de Estados Unidos",
+"publicada": "2026-12-29T17:36:04-04:00",
+"tema": "Condenas y absoluciones",
+"imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/uploads/2026/12/29/6b3427bc2c89d.webp",
+"criterio": "",
+"policial": false
+},
 {
 "id": "f251ad920e7240d665aa",
 "tipo": "noticia",
@@ -98,6 +176,32 @@
 "publicada": "2026-12-29T14:19:01+00:00",
 "tema": "Suprema Corte y Poder Judicial",
 "imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "c7b86b0360597ff3cd16",
+"tipo": "noticia",
+"titulo": "Juez Raymundo Mejía sobre Ramón Tolentino: 'La afectación es a la institución del juez y a la figura del Poder Judicial'",
+"url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSkFDMXFkckhmVmloQ2thLVBfNDZvTF9IZFg0c2xraG94NjhXMFdRS21PaFBqT3VyY2JJV3ZvdW1wek9YR09JeHZFYWU0RF85ZVhXcGNVSWEtQVhMVmlDTy15eTZOU0syUGhQbTdoSkllMVc3c2Z5bUhIdkx2M1ZvSlV3enJDc3lHdWhpaWpZUWVHN1g0QTIwOW9VVm5wU2Z4Q1BlRWdNWXlkTDhoc21SVUZlT2Zxd1FzR3V0NldDR0lNSk5CUDB6aUlla1ZIMmpUS0tDVTlUX3XSAdgBQVVfeXFMTUpBQzFxZHJIZlZpaENrYS1QXzQ2b0xfSGRYNHNsa2hveDY4VzBXUUttT2hQak91cmNiSVd2b3VtcHpPWEdPSXh2RWFlNERfOWVYV3BjVUlhLUFYTFZpQ08teXk2TlNLMlBoUG03aEpJZTFXN3NmeW1ISHZMdjNWb0pVd3pyQ3N5R3VoaWlqWVFlRzdYNEEyMDlvVVZucFNmeENQZUVnTVl5ZEw4aHNtUlVGZU9mcXdRc0d1dDZXQ0dJTUpOQlAwemlJZWtWSDJqVEtLQ1U5VF91?oc=5",
+"medio": "Acento",
+"resumen": "",
+"publicada": "2026-12-29T14:19:01+00:00",
+"tema": "Suprema Corte y Poder Judicial",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "21bfc9651c822cac147e",
+"tipo": "noticia",
+"titulo": "Poder Judicial de la RD exige que respeten su independencia",
+"url": "https://almomento.net/llama-respetar-independencia-judicial-rechaza-amenazas-jueces/",
+"medio": "Al Momento",
+"resumen": "SANTO DOMINGO.- El Poder Judicial llamó este lunes a la sociedad y, en especial a los medios de comunicación dominicanos, a que respeten y defiendan la independencia judicial. Consideró que constituye «la principal…",
+"publicada": "2026-12-29T12:00:46+00:00",
+"tema": "Suprema Corte y Poder Judicial",
+"imagen": "https://almomento.net/wp-content/uploads/2026/12/PJ.jpg?w=300",
 "criterio": "",
 "policial": false
 },
@@ -957,6 +1061,19 @@
 "publicada": "2026-12-28T21:14:27-04:00",
 "tema": "Ministerio Público",
 "imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/files/fp/uploads/2026/12/28/6b3306bc9e7e0.r_d.584-455-0.jpeg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "828f052c9ed4c5fb4ee2",
+"tipo": "noticia",
+"titulo": "Condenan a 20 años de prisión a joven por robo agravado en Hato Mayor",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQnZ0Q1ZQb0VxaTFZd0RLQzVjOTI1T0lvUldlLVE1azFGVXVnaXFrbVMtcXc3TnBkRDZIQXdVR0tNaERxOTVHMkpfRGxwTFhTb3kxVlk5eU5pNXl0enBaT1VXb0NBN1FUSkVLWno1cG9JY3dsQkVkZVFTaHBjd2tDc1JkS090TzRlZV95RDRZb25HTzdNOTRBV056NkpzQ2NrR1HSAaoBQVVfeXFMTnpjaURORmNuNlhpV0w3X29MT0ZyRUdaaWVlNEhudTBfNC1hbVo1VW1uZnlfODRCSHdBa2ZmNjdRUXF2b2hCUnBoVWZiUzB4R1pralBLWjF6LXYyNzIyNWxCdTNIUHBBbDRjVHFCeWNsRXV2MU9Sd1h6UmhCRXJOWEZTOEVMYlA2STlva2d5bE1RT2N3WkZFUlA4Wi12b2hHUE1vTE1FZFFkOGc?oc=5",
+"medio": "CDN",
+"resumen": "",
+"publicada": "2026-12-28T20:31:30+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
