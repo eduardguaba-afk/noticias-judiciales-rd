@@ -24,3 +24,12 @@ python -m http.server 8096 --bind 127.0.0.1 --directory build/web
 ## Publicarla
 
 Repositorio público en GitHub con **Settings > Pages > Source: GitHub Actions**. La tarea se repite cada 40 minutos.
+
+## Archivo de sentencias (`web/datos/archivo/`)
+
+- Un archivo por año, con número, fecha, tribunal, ámbito, partes y enlace. La app los carga al abrir Sentencias o Policía.
+- Suprema Corte: boletines judiciales de 1994 a agosto de 2025 (faltan marzo y diciembre de 1997 y mayo de 2013, que el sitio oficial no
+  tiene). Desde 2025 la propia Corte oculta parte de los nombres; se respeta.
+- Tribunal Superior Administrativo: 1996 a 2024. Los documentos de 2023 y 2024 solo se abren desde su buscador, por número.
+- Tribunal Constitucional: 2012 a 2025; las de 2026 en adelante están en `noticias.json`.
+- `recolector/archivo.py` revisa cada 3 horas si hay boletines o sentencias nuevas y añade solo lo que falta.

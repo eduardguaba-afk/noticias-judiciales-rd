@@ -46,8 +46,9 @@ class App extends StatelessWidget {
 enum _Vista { noticias, sentencias, jurisprudencia, policia, resumen }
 
 class Inicio extends StatefulWidget {
-  const Inicio({super.key, this.cargador = cargar});
+  const Inicio({super.key, this.cargador = cargar, this.archivador = abrirArchivo});
   final Future<Datos> Function() cargador;
+  final Future<Archivo> Function() archivador;
   @override
   State<Inicio> createState() => _InicioState();
 }
@@ -57,7 +58,11 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   final _texto = TextEditingController();
   _Vista _vista = _Vista.noticias;
   String? _tema, _medio;
-  int? _dias;
+  int? _dias, _ano;
+  Archivo? _archivo;
+  bool _archivoFallo = false;
+  Timer? _espera;
+  String _buscado = '';
 
   Timer? _reloj;
   DateTime _ultima = DateTime.now();
@@ -68,6 +73,29 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _reloj = Timer.periodic(const Duration(minutes: 5), (_) => _renovar());
     _abrirVersionNueva();
+    _abrirArchivo();
+  }
+
+  bool get _usaArchivo => _vista == _Vista.sentencias || _vista == _Vista.policia;
+
+  Future<void> _abrirArchivo() async {
+    try {
+      final a = _archivo ??= await widget.archivador();
+      if (mounted) setState(() => _archivoFallo = false);
+      if (_usaArchivo) {
+        await a.cargar(() {
+          if (mounted) setState(() {});
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _archivoFallo = true);
+    }
+  }
+
+  /// Espera un instante a que se termine de escribir: buscar en todo el archivo con cada letra sería lento.
+  void _alEscribir(String t) {
+    _espera?.cancel();
+    _espera = Timer(const Duration(milliseconds: 250), () => setState(() => _buscado = t.trim()));
   }
 
   @override
@@ -104,6 +132,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   @override
   void dispose() {
     _reloj?.cancel();
+    _espera?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _texto.dispose();
     super.dispose();
@@ -114,12 +143,15 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
       _datos = widget.cargador();
     });
     _abrirVersionNueva();
+    _abrirArchivo();
   }
 
   void _limpiar() => setState(() {
+    _espera?.cancel();
     _texto.clear();
+    _buscado = '';
     _tema = _medio = null;
-    _dias = null;
+    _dias = _ano = null;
   });
 
   @override
@@ -140,7 +172,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
   Widget _contenido(Datos d) {
     final base = _base(d);
-    final lista = filtrar(base, texto: _texto.text, tema: _tema, medio: _medio, dias: _dias);
+    final lista = filtrar(base, texto: _buscado, tema: _tema, medio: _medio, dias: _dias, ano: _ano);
     // Las noticias que cuentan lo mismo van juntas; las sentencias y los criterios, uno por uno.
     final filas = <Object>[];
     DateTime? dia;
@@ -157,8 +189,9 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
         agregar(h.$2.first.dia, h.$2);
       }
     } else {
+      // Las decisiones van por mes: de algunas solo se conoce el mes.
       for (final f in lista) {
-        agregar(f.dia, f);
+        agregar(DateTime.utc(f.publicada.year, f.publicada.month), f);
       }
     }
     final n = NumberFormat.decimalPattern('en').format(lista.length), uno = lista.length == 1;
@@ -197,10 +230,10 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
               SliverList.builder(
                 itemCount: filas.length,
                 itemBuilder: (_, i) => _centrado(switch (filas[i]) {
-                  DateTime f => _Dia(f),
-                  List<Ficha> v => _FilaHecho(v, key: ValueKey(v.first.url)),
-                  Ficha f when f.tipo == Tipo.noticia => _FilaHecho([f], key: ValueKey(f.url)),
-                  Ficha f => _FilaDecision(f, key: ValueKey('${f.url}${f.titulo}')),
+                  DateTime f => _Dia(f, mes: _vista != _Vista.noticias),
+                  List<Ficha> v => _FilaHecho(v, _buscado, key: ValueKey(v.first.url)),
+                  Ficha f when f.tipo == Tipo.noticia => _FilaHecho([f], _buscado, key: ValueKey(f.url)),
+                  Ficha f => _FilaDecision(f, _buscado, key: ValueKey('${f.url}${f.titulo}')),
                   _ => const SizedBox(),
                 }),
               ),
@@ -210,8 +243,8 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
               padding: const EdgeInsets.symmetric(vertical: 32),
               child: Text(
                 'Recopilación automática; no es un sitio oficial del Poder Judicial ni del Tribunal Constitucional. Las sentencias se '
-                'toman de la lista pública del Tribunal Constitucional y los criterios, de las «Principales Decisiones» que publica la '
-                'Suprema Corte de Justicia. Lee siempre el texto completo de la decisión antes de citarla. Los titulares y las fotos '
+                'toman del Tribunal Constitucional, de los boletines de la Suprema Corte de Justicia y del buscador del Tribunal Superior '
+                'Administrativo; los nombres aparecen como los publicó cada tribunal. Los criterios vienen de «Principales Decisiones». Lee siempre el texto completo de la decisión antes de citarla. Los titulares y las fotos '
                 'pertenecen a cada medio. Una noticia sobre un arresto o una acusación no prueba culpabilidad.',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
@@ -224,9 +257,9 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
   List<Ficha> _base(Datos d) => switch (_vista) {
     _Vista.noticias => d.de(Tipo.noticia),
-    _Vista.sentencias => d.de(Tipo.sentencia),
+    _Vista.sentencias => [...d.de(Tipo.sentencia), ...?_archivo?.fichas],
     _Vista.jurisprudencia => d.de(Tipo.jurisprudencia),
-    _ => d.fichas.where((f) => f.policial).toList(),
+    _ => [...d.fichas.where((f) => f.policial), ...?_archivo?.fichas.where((f) => f.policial)],
   };
 
   Widget _centrado(Widget w) => Center(
@@ -245,7 +278,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     final ancho = MediaQuery.sizeOf(context).width >= 800;
     final n = NumberFormat.decimalPattern('en');
     final datos = [
-      _dato(n.format(d.de(Tipo.sentencia).length), 'sentencias del Tribunal Constitucional'),
+      _dato(n.format(d.de(Tipo.sentencia).length + (_archivo?.total ?? 0)), 'sentencias'),
       _dato(n.format(d.de(Tipo.jurisprudencia).length), 'criterios de la Suprema Corte'),
       _dato(n.format(d.de(Tipo.noticia).length), 'noticias judiciales'),
     ];
@@ -353,6 +386,8 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
             onSelected: (_) => setState(() {
               _vista = v;
               _tema = _medio = null; // cada sección tiene sus propios temas
+              _dias = _ano = null;
+              _abrirArchivo();
             }),
           ),
       ],
@@ -368,18 +403,18 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
     final fuentes = valores((n) => n.medio);
     final (pista, todos, todas) = switch (_vista) {
-      _Vista.sentencias => ('Buscar por número, parte o tema', 'Todos los procesos', 'Todos los tribunales'),
+      _Vista.sentencias => ('Nombre de una parte o número de sentencia', 'Todos los ámbitos', 'Todos los tribunales'),
       _Vista.jurisprudencia => ('Buscar en los criterios', 'Todas las materias', 'Todas las salas'),
       _Vista.policia => ('Buscar en estos resultados', 'Todos los temas', 'Todas las fuentes'),
       _ => ('Buscar en los titulares', 'Todos los temas', 'Todos los medios'),
     };
-    final activos = _texto.text.isNotEmpty || _tema != null || _medio != null || _dias != null;
+    final activos = _texto.text.isNotEmpty || _tema != null || _medio != null || _dias != null || _ano != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
           controller: _texto,
-          onChanged: (_) => setState(() {}),
+          onChanged: _alEscribir,
           decoration: InputDecoration(
             hintText: pista,
             prefixIcon: const Icon(Icons.search),
@@ -393,12 +428,17 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            _menu<int>('Cualquier fecha', _dias, const {
-              1: 'Hoy',
-              7: 'Últimos 7 días',
-              30: 'Últimos 30 días',
-              90: 'Últimos 90 días',
-            }, (v) => _dias = v),
+            if (_usaArchivo)
+              _menu<int>('Todos los años', _ano, {
+                for (final a in {hoyRD().year, ...?_archivo?.anos.keys, ?_ano}) a: '$a',
+              }, (v) => _ano = v)
+            else
+              _menu<int>('Cualquier fecha', _dias, const {
+                1: 'Hoy',
+                7: 'Últimos 7 días',
+                30: 'Últimos 30 días',
+                90: 'Últimos 90 días',
+              }, (v) => _dias = v),
             _menu<String>(todos, _tema, {for (final x in valores((n) => n.tema)) x: x}, (v) => _tema = v),
             if (fuentes.length > 1) _menu<String>(todas, _medio, {for (final x in fuentes) x: x}, (v) => _medio = v),
             if (activos) TextButton(onPressed: _limpiar, child: const Text('Quitar filtros')),
@@ -406,6 +446,23 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 12),
         Text(total, style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+        if (_usaArchivo && !(_archivo?.completo ?? false))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: _archivoFallo
+                ? TextButton.icon(
+                    onPressed: _abrirArchivo,
+                    icon: const Icon(Icons.refresh, size: 18),
+                    label: const Text('No se pudo cargar todo el archivo. Reintentar'),
+                  )
+                : Row(
+                    children: [
+                      const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+                      const SizedBox(width: 10),
+                      Flexible(child: Text('Cargando sentencias de ${_archivo?.siguiente ?? 'años anteriores'}…')),
+                    ],
+                  ),
+          ),
       ],
     );
   }
@@ -442,12 +499,19 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 }
 
 class _Dia extends StatelessWidget {
-  const _Dia(this.dia);
+  const _Dia(this.dia, {required this.mes});
   final DateTime dia;
+  final bool mes;
   @override
   Widget build(BuildContext context) {
-    final hace = hoyRD().difference(dia).inDays;
-    final f = DateFormat(dia.year == hoyRD().year ? "EEEE d 'de' MMMM" : "EEEE d 'de' MMMM 'de' y").format(dia);
+    final hace = mes ? 2 : hoyRD().difference(dia).inDays;
+    final f = DateFormat(
+      mes
+          ? "MMMM 'de' y"
+          : dia.year == hoyRD().year
+          ? "EEEE d 'de' MMMM"
+          : "EEEE d 'de' MMMM 'de' y",
+    ).format(dia);
     return Padding(
       padding: const EdgeInsets.only(top: 28, bottom: 6),
       child: Text(
@@ -464,8 +528,9 @@ class _Dia extends StatelessWidget {
 
 /// Una sentencia o un criterio jurisprudencial.
 class _FilaDecision extends StatefulWidget {
-  const _FilaDecision(this.f, {super.key});
+  const _FilaDecision(this.f, this.buscado, {super.key});
   final Ficha f;
+  final String buscado;
   @override
   State<_FilaDecision> createState() => _FilaDecisionState();
 }
@@ -478,7 +543,11 @@ class _FilaDecisionState extends State<_FilaDecision> {
     final t = Theme.of(context), c = t.colorScheme, f = widget.f;
     final gris = t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant);
     final cuerpo = t.textTheme.bodyMedium?.copyWith(height: 1.45);
-    final esCriterio = f.tipo == Tipo.jurisprudencia, ancho = MediaQuery.sizeOf(context).width >= 800;
+    final esCriterio = f.tipo == Tipo.jurisprudencia, deArchivo = !esCriterio && f.medio != 'Tribunal Constitucional';
+    // Al buscar se muestra el texto entero: así no queda escondido lo que se marcó.
+    final abierto =
+        _abierto || (widget.buscado.isNotEmpty && coincidencias('${f.resumen} ${f.criterio}', widget.buscado).isNotEmpty);
+    final ancho = MediaQuery.sizeOf(context).width >= 800;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.only(top: 16, bottom: 6),
@@ -488,8 +557,9 @@ class _FilaDecisionState extends State<_FilaDecision> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          Marcado(
             f.titulo,
+            widget.buscado,
             style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.3, color: azul),
           ),
           const SizedBox(height: 4),
@@ -498,35 +568,55 @@ class _FilaDecisionState extends State<_FilaDecision> {
             children: [
               Text(f.medio, style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
               if (!esCriterio) Text(f.tema, style: gris),
+              Text(DateFormat(f.conDia ? "d 'de' MMMM 'de' y" : "MMMM 'de' y").format(f.publicada), style: gris),
+              if (f.detalle.isNotEmpty) Text(f.detalle, style: gris),
               if (f.referencia.isNotEmpty) Text(esCriterio ? f.referencia : 'Exp. ${f.referencia}', style: gris),
             ],
           ),
           const SizedBox(height: 8),
-          if (f.resumen.isNotEmpty)
-            Text(f.resumen, style: cuerpo, maxLines: _abierto ? null : 4, overflow: _abierto ? null : TextOverflow.ellipsis),
-          if (f.criterio.isNotEmpty && (esCriterio || _abierto))
+          if (deArchivo)
+            for (final (que, quien) in [('Recurrente', f.recurrente), ('Recurrido', f.recurrido)])
+              if (quien.isNotEmpty) Marcado(quien, widget.buscado, antes: '$que: ', style: cuerpo),
+          if (deArchivo && f.recurrente.isEmpty && f.recurrido.isEmpty)
+            Text('El documento oficial no muestra aquí los nombres de las partes.', style: gris),
+          if (f.resumen.isNotEmpty) Marcado(f.resumen, widget.buscado, style: cuerpo, maxLines: abierto ? null : 4),
+          if (f.criterio.isNotEmpty && (esCriterio || abierto))
             Padding(
               padding: EdgeInsets.only(top: esCriterio ? 0 : 10),
-              child: Text(
-                esCriterio ? f.criterio : 'Sumario oficial: ${f.criterio}',
+              child: Marcado(
+                f.criterio,
+                widget.buscado,
+                antes: esCriterio ? '' : 'Sumario oficial: ',
                 style: cuerpo,
-                maxLines: _abierto ? null : 5,
-                overflow: _abierto ? null : TextOverflow.ellipsis,
+                maxLines: abierto ? null : 5,
               ),
             ),
           const SizedBox(height: 4),
           Wrap(
             spacing: 4,
             children: [
-              if (_abierto ||
-                  (!esCriterio && f.criterio.isNotEmpty) ||
-                  f.criterio.length + f.resumen.length > (ancho ? 440 : 170))
+              if (abierto == _abierto &&
+                  (_abierto ||
+                      (!esCriterio && f.criterio.isNotEmpty) ||
+                      f.criterio.length + f.resumen.length > (ancho ? 440 : 170)))
                 _boton(
                   _abierto ? 'Ver menos' : (esCriterio || f.criterio.isEmpty ? 'Ver completo' : 'Ver sumario'),
                   _abierto ? Icons.expand_less : Icons.expand_more,
                   () => setState(() => _abierto = !_abierto),
                 ),
-              _boton('Abrir sentencia', Icons.open_in_new, () => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank')),
+              if (f.url.endsWith('consultatsa.poderjudicial.gob.do/'))
+                // El tribunal no deja abrir estos documentos con un enlace directo: hay que buscarlos por número en su página.
+                _boton('Copiar número y buscar en el TSA', Icons.open_in_new, () async {
+                  await Clipboard.setData(ClipboardData(text: f.titulo.split(' ').last));
+                  await launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank');
+                })
+              else
+                _boton(
+                  // El boletín trae todas las del mes y en algunos celulares abre en la primera página.
+                  f.url.contains('#page=') ? 'Abrir boletín, página ${f.url.split('=').last}' : 'Abrir sentencia',
+                  Icons.open_in_new,
+                  () => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank'),
+                ),
               _boton('Copiar cita', Icons.copy, () async {
                 await Clipboard.setData(ClipboardData(text: cita(f)));
                 if (context.mounted) {
@@ -550,9 +640,59 @@ class _FilaDecisionState extends State<_FilaDecision> {
   );
 }
 
+/// Texto con lo buscado resaltado en amarillo.
+class Marcado extends StatelessWidget {
+  const Marcado(this.texto, this.buscado, {super.key, this.antes = '', this.style, this.maxLines, this.overflow});
+  final String texto, buscado, antes;
+  final TextStyle? style;
+  final int? maxLines;
+  final TextOverflow? overflow;
+
+  @override
+  Widget build(BuildContext context) {
+    final tramos = <TextSpan>[
+      if (antes.isNotEmpty)
+        TextSpan(
+          text: antes,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+    ];
+    var i = 0;
+    for (final (a, b) in coincidencias(texto, buscado)) {
+      tramos
+        ..add(TextSpan(text: texto.substring(i, a)))
+        ..add(
+          TextSpan(
+            text: texto.substring(a, b),
+            style: const TextStyle(backgroundColor: Color(0xFFFFEB3B), color: Color(0xFF18202A), fontWeight: FontWeight.w700),
+          ),
+        );
+      i = b;
+    }
+    tramos.add(TextSpan(text: texto.substring(i)));
+    return Text.rich(
+      TextSpan(children: tramos),
+      style: style,
+      maxLines: maxLines,
+      overflow: overflow ?? (maxLines == null ? null : TextOverflow.ellipsis),
+    );
+  }
+}
+
 /// Texto listo para pegar en un escrito.
 String cita(Ficha f) {
-  final fecha = DateFormat("d 'de' MMMM 'de' y", 'es').format(f.publicada);
+  final fecha = DateFormat(f.conDia ? "d 'de' MMMM 'de' y" : "MMMM 'de' y", 'es').format(f.publicada);
+  if (f.tipo == Tipo.sentencia && f.medio != 'Tribunal Constitucional') {
+    final partes = [
+      if (f.recurrente.isNotEmpty) 'Recurrente: ${f.recurrente}.',
+      if (f.recurrido.isNotEmpty) 'Recurrido: ${f.recurrido}.',
+    ];
+    return [
+      '${f.medio.replaceFirst('SCJ', 'Suprema Corte de Justicia')}, ${f.titulo[0].toLowerCase()}${f.titulo.substring(1)}, $fecha.',
+      ...partes,
+      f.url,
+    ].join(' ');
+  }
   return f.tipo == Tipo.jurisprudencia
       ? '«${f.criterio}» (${f.medio.replaceFirst('Suprema Corte', 'Suprema Corte de Justicia')}'
             '${f.referencia.isEmpty ? '' : ', sentencia núm. ${f.referencia}'}, $fecha). ${f.url}'
@@ -562,7 +702,8 @@ String cita(Ficha f) {
 
 /// Un hecho en la lista: su nota más reciente y, si hay más, un botón para verlas.
 class _FilaHecho extends StatefulWidget {
-  const _FilaHecho(this.notas, {super.key});
+  const _FilaHecho(this.notas, this.buscado, {super.key});
+  final String buscado;
   final List<Ficha> notas;
   @override
   State<_FilaHecho> createState() => _FilaHechoState();
@@ -584,7 +725,7 @@ class _FilaHechoState extends State<_FilaHecho> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Fila(portada),
+          _Fila(portada, widget.buscado),
           if (otras.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -616,7 +757,7 @@ class _FilaHechoState extends State<_FilaHecho> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(n.titulo, style: t.textTheme.bodyMedium),
+                              Marcado(n.titulo, widget.buscado, style: t.textTheme.bodyMedium),
                               Text(
                                 '${n.medio}, ${DateFormat("d 'de' MMMM").format(n.publicada)}',
                                 style: t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant),
@@ -636,8 +777,9 @@ class _FilaHechoState extends State<_FilaHecho> {
 }
 
 class _Fila extends StatelessWidget {
-  const _Fila(this.n);
+  const _Fila(this.n, this.buscado);
   final Ficha n;
+  final String buscado;
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context), c = t.colorScheme;
@@ -657,12 +799,17 @@ class _Fila extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(n.titulo, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.3)),
+                    Marcado(
+                      n.titulo,
+                      buscado,
+                      style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.3),
+                    ),
                     if (n.resumen.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
-                        child: Text(
+                        child: Marcado(
                           n.resumen,
+                          buscado,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: t.textTheme.bodyMedium?.copyWith(color: c.onSurfaceVariant),

@@ -29,12 +29,8 @@ class Resumen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _Barras('Sentencias por mes', meses),
-        _Barras(
-          'Sentencias por tipo de proceso',
-          conteo(sentencias.map((n) => n.tema)),
-          alElegir: (t) => alElegir(Tipo.sentencia, t),
-        ),
+        _Barras('Sentencias del Tribunal Constitucional por mes', meses),
+        _Barras('Tipo de proceso ante el Tribunal Constitucional', conteo(sentencias.map((n) => n.detalle))),
         _Barras(
           'Materias con más criterios de la Suprema Corte',
           primeros(criterios.map((n) => n.tema)),

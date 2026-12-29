@@ -41,6 +41,36 @@ final lista = [
   ),
 ];
 
+final filaPN = [
+  'SCJ, Tercera Sala',
+  'SCJ-TS-24-2722',
+  '2024-12-27',
+  'Administrativo y tributario',
+  'José Núñez Peña',
+  'Policía Nacional',
+  'Casa',
+  '0#12', //
+];
+final filaMes = ['SCJ, Segunda Sala', '001-022-2025-SRES-00638', '2025-04', 'Penal', '', '', 'Admisible', '0#7'];
+Future<Archivo> archivo() async => Archivo(
+  {2025: (1, 'a'), 2024: (1, 'b')},
+  (ano, _) async => [
+    Ficha.deArchivo(ano == 2025 ? filaMes : filaPN, ['https://a.do/b.pdf']),
+  ],
+);
+
+/// Texto con fondo amarillo que hay en pantalla.
+List<String> amarillos(WidgetTester t) {
+  final r = <String>[];
+  for (final w in t.widgetList<RichText>(find.byType(RichText))) {
+    w.text.visitChildren((s) {
+      if (s is TextSpan && s.style?.backgroundColor == const Color(0xFFFFEB3B)) r.add(s.text!);
+      return true;
+    });
+  }
+  return r;
+}
+
 void main() {
   setUpAll(() => initializeDateFormatting('es'));
 
@@ -50,6 +80,23 @@ void main() {
     expect(filtrar(lista, texto: 'notificacion plazo').length, 1);
     expect(filtrar(lista, tema: 'Casación').length, 1);
     expect(filtrar(lista, dias: 7, hoy: DateTime.utc(2026, 12, 28)).length, 2);
+  });
+
+  test('marca la parte buscada sin importar tildes ni mayúsculas', () {
+    List<String> m(String t, String b) => [for (final (i, f) in coincidencias(t, b)) t.substring(i, f)];
+    expect(m('Recurso de José Núñez Peña contra la Policía', 'jose nunez'), ['José Núñez']);
+    expect(m('Núñez Peña, José Antonio', 'jose nuñez'), ['Núñez', 'José']);
+    expect(m('Ana Mariana', 'ana'), ['Ana']);
+    expect(m('Lo que sea (S.R.L.)', '(s.r'), ['(S.R']);
+    expect(m('Nada', ''), isEmpty);
+  });
+
+  test('lee las filas del archivo', () {
+    final a = Ficha.deArchivo(filaPN, ['https://a.do/b.pdf']), b = Ficha.deArchivo(filaMes, ['https://a.do/b.pdf']);
+    expect((a.url, a.policial, a.conDia, a.titulo), ('https://a.do/b.pdf#page=12', true, true, 'Sentencia SCJ-TS-24-2722'));
+    expect((b.titulo, b.conDia, b.publicada.month), ('Resolución 001-022-2025-SRES-00638', false, 4));
+    expect(filtrar([a, b], ano: 2024).single, a);
+    expect(cita(a), contains('Recurrente: José Núñez Peña. Recurrido: Policía Nacional. https://a.do/b.pdf#page=12'));
   });
 
   test('agrupa noticias iguales y elige la que tiene foto', () {
@@ -91,7 +138,11 @@ void main() {
     pantalla(t, 1200);
     var veces = 0;
     Datos datos() => Datos(veces++ == 0 ? lista.sublist(1) : lista, DateTime.utc(2026, 12, 28));
-    await t.pumpWidget(MaterialApp(home: Inicio(cargador: () async => datos())));
+    await t.pumpWidget(
+      MaterialApp(
+        home: Inicio(cargador: () async => datos(), archivador: archivo),
+      ),
+    );
     await t.pumpAndSettle();
     expect(find.text('Tribunal aplaza audiencia'), findsNothing);
     await t.pump(const Duration(minutes: 5));
@@ -109,23 +160,39 @@ void main() {
         await t.pumpAndSettle();
       }
 
-      await t.pumpWidget(MaterialApp(home: Inicio(cargador: () async => Datos(lista, DateTime.utc(2026, 12, 28)))));
+      await t.pumpWidget(
+        MaterialApp(
+          home: Inicio(cargador: () async => Datos(lista, DateTime.utc(2026, 12, 28)), archivador: archivo),
+        ),
+      );
       await t.pumpAndSettle();
       expect(find.text(departamento), findsOneWidget);
       expect(find.text('Tribunal aplaza audiencia'), findsOneWidget);
       await ir('Sentencias');
       expect(find.text('Sentencia TC/1553/26'), findsOneWidget);
       expect(find.text('Tribunal aplaza audiencia'), findsNothing);
+      await t.scrollUntilVisible(find.text('Sentencia SCJ-TS-24-2722'), 200, scrollable: find.byType(Scrollable).first);
+      expect(find.text('Sentencia SCJ-TS-24-2722'), findsOneWidget);
+      expect(find.text('El documento oficial no muestra aquí los nombres de las partes.'), findsOneWidget);
+      await t.scrollUntilVisible(find.byType(TextField), -200, scrollable: find.byType(Scrollable).first);
+      await t.enterText(find.byType(TextField), 'jose nunez');
+      await t.pump(const Duration(milliseconds: 300));
+      await t.pumpAndSettle();
+      expect(find.text('Sentencia TC/1553/26'), findsNothing);
+      expect(amarillos(t), ['José Núñez']);
+      await t.enterText(find.byType(TextField), '');
+      await t.pump(const Duration(milliseconds: 300));
       await ir('Jurisprudencia');
       expect(find.text('Casación, Plazo'), findsOneWidget);
       await ir('Policía');
       expect(find.text('Sentencia TC/1553/26'), findsOneWidget);
       expect(find.text('Sentencia TC/1001/26'), findsNothing);
       await t.enterText(find.byType(TextField), 'zzz');
+      await t.pump(const Duration(milliseconds: 300));
       await t.pumpAndSettle();
       expect(find.text('Nada coincide con estos filtros.'), findsOneWidget);
       await ir('Resumen');
-      expect(find.text('Sentencias por mes'), findsOneWidget);
+      expect(find.text('Sentencias del Tribunal Constitucional por mes'), findsOneWidget);
     });
   }
 }

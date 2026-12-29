@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pymupdf
 
+import archivo
+
 RAIZ = Path(__file__).resolve().parent.parent
 CFG = json.loads((RAIZ / "recolector/config.json").read_text(encoding="utf-8"))
 SALIDA = RAIZ / "web/datos/noticias.json"
@@ -452,6 +454,11 @@ def main():
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps({"actualizado": ahora.isoformat(), "tc_leido": tc_leido, "pdfs": pdfs, "noticias": lista},
                                  ensure_ascii=False, indent=0), encoding="utf-8")
+    if toca_tc:
+        try:
+            archivo.actualizar(SALIDA.parent / "archivo", datetime.now(RD).date())
+        except Exception as e:
+            aviso(f"Archivo de sentencias: {type(e).__name__} {e}")
     print(f"{len(lista)} en total ({len(lista) - antes} nuevas), {fallos} de {len(trabajos)} fuentes fallaron.")
 
 

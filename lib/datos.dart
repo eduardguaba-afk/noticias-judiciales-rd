@@ -17,18 +17,62 @@ class Ficha {
       criterio = j['criterio'] as String? ?? '',
       referencia = j['referencia'] as String? ?? '',
       imagen = j['imagen'] as String? ?? '',
-      tema = j['tema'] as String,
+      // En las sentencias se filtra por ámbito; el tipo de proceso va aparte.
+      tema = j['tipo'] == 'sentencia' ? 'Constitucional' : j['tema'] as String,
+      detalle = j['tipo'] == 'sentencia' ? j['tema'] as String : '',
+      recurrente = '',
+      recurrido = '',
+      conDia = true,
       policial = j['policial'] as bool? ?? false,
       publicada = DateTime.parse(j['publicada'] as String).toUtc().subtract(const Duration(hours: 4)); // hora dominicana
 
+  /// Una fila del archivo: [tribunal, número, fecha, ámbito, recurrente, recurrido, detalle, enlace].
+  factory Ficha.deArchivo(List fila, List urls) {
+    final [medio, numero, fecha, tema, rte, rdo, detalle, enlace] = fila.cast<String>();
+    final corte = enlace.indexOf('#');
+    final f = fecha.split('-').map(int.parse).toList();
+    return Ficha._archivo(
+      medio,
+      '${numero.contains('SRES') ? 'Resolución' : 'Sentencia'} ${RegExp(r'^\d+$').hasMatch(numero) ? 'núm. ' : ''}$numero',
+      // «3#1417» es la página 1417 del tercer documento de la lista.
+      corte > 0 ? '${urls[int.parse(enlace.substring(0, corte))]}#page=${enlace.substring(corte + 1)}' : enlace,
+      tema,
+      rte,
+      rdo,
+      detalle,
+      DateTime.utc(f[0], f[1], f.length > 2 ? f[2] : 1),
+      f.length > 2,
+    );
+  }
+
+  Ficha._archivo(
+    this.medio,
+    this.titulo,
+    this.url,
+    this.tema,
+    this.recurrente,
+    this.recurrido,
+    this.detalle,
+    this.publicada,
+    this.conDia,
+  ) : tipo = Tipo.sentencia,
+      resumen = medio == 'Tribunal Constitucional' ? recurrente : '',
+      criterio = '',
+      referencia = '',
+      imagen = '',
+      policial = _policia.hasMatch(sinTildes('$recurrente $recurrido').replaceAll('interior y policia', ''));
+
+  static final _policia = RegExp(r'\bpolici(a|as|al|ales)\b');
+
   final Tipo tipo;
-  final String titulo, url, medio, resumen, criterio, referencia, imagen, tema;
+  final String titulo, url, medio, resumen, criterio, referencia, imagen, tema, detalle, recurrente, recurrido;
+  final bool conDia;
   final bool policial;
   final DateTime publicada;
-  late final String _busqueda = sinTildes('$titulo $medio $referencia $tema $resumen $criterio');
+  late final String _busqueda = sinTildes('$titulo $medio $referencia $tema $detalle $resumen $criterio $recurrente $recurrido');
 
   DateTime get dia => DateTime.utc(publicada.year, publicada.month, publicada.day);
-  bool contiene(String texto) => sinTildes(texto).split(RegExp(r'\s+')).every(_busqueda.contains);
+  bool contiene(List<String> palabras) => palabras.every(_busqueda.contains);
 }
 
 class Datos {
@@ -40,13 +84,29 @@ class Datos {
   List<Ficha> de(Tipo t) => fichas.where((f) => f.tipo == t).toList();
 }
 
-String sinTildes(String t) {
-  const de = 'áéíóúüñ', a = 'aeiouun';
-  var r = t.toLowerCase().trim();
-  for (var i = 0; i < de.length; i++) {
-    r = r.replaceAll(de[i], a[i]);
-  }
-  return r;
+final _conTilde = RegExp('[áéíóúüñ]');
+const _sinTilde = {'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u', 'ñ': 'n'};
+
+/// Minúsculas y sin tildes, con el mismo largo que el original.
+String sinTildes(String t) => t.toLowerCase().replaceAllMapped(_conTilde, (m) => _sinTilde[m[0]]!);
+
+List<String> palabrasDe(String texto) => sinTildes(texto).split(RegExp(r'[\s,;]+')).where((p) => p.isNotEmpty).toList();
+
+/// Los tramos [inicio, fin) de `texto` que coinciden con lo buscado, sin importar tildes ni mayúsculas.
+/// Si aparece la frase completa se marca entera; si no, cada palabra desde su comienzo.
+List<(int, int)> coincidencias(String texto, String buscado) {
+  final palabras = palabrasDe(buscado);
+  final t = sinTildes(texto);
+  if (palabras.isEmpty || t.length != texto.length) return const [];
+  List<(int, int)> buscar(String patron) => [for (final m in RegExp(patron).allMatches(t)) (m.start, m.end)];
+  final patron = palabras.map(RegExp.escape).join(r'[\s,;.]+');
+  final frase = buscar('(?<![a-z0-9])$patron');
+  if (frase.isNotEmpty) return frase;
+  final sueltas = palabras.where((p) => p.length > 2 || palabras.length == 1).map(RegExp.escape).toList()
+    ..sort((a, b) => b.length - a.length);
+  final comienzos = sueltas.isEmpty ? const <(int, int)>[] : buscar('(?<![a-z0-9])(?:${sueltas.join('|')})');
+  // Si solo aparece dentro de otra palabra, se marca ahí: es lo que hizo salir el resultado.
+  return comienzos.isNotEmpty ? comienzos : buscar(patron);
 }
 
 DateTime hoyRD() {
@@ -54,7 +114,8 @@ DateTime hoyRD() {
   return DateTime.utc(a.year, a.month, a.day);
 }
 
-List<Ficha> filtrar(List<Ficha> todas, {String texto = '', String? tema, String? medio, int? dias, DateTime? hoy}) {
+List<Ficha> filtrar(List<Ficha> todas, {String texto = '', String? tema, String? medio, int? dias, int? ano, DateTime? hoy}) {
+  final palabras = palabrasDe(texto);
   final limite = dias == null ? null : (hoy ?? hoyRD()).subtract(Duration(days: dias - 1));
   return todas
       .where(
@@ -62,7 +123,8 @@ List<Ficha> filtrar(List<Ficha> todas, {String texto = '', String? tema, String?
             (tema == null || n.tema == tema) &&
             (medio == null || n.medio == medio) &&
             (limite == null || !n.dia.isBefore(limite)) &&
-            (texto.trim().isEmpty || n.contiene(texto)),
+            (ano == null || n.publicada.year == ano) &&
+            (palabras.isEmpty || n.contiene(palabras)),
       )
       .toList();
 }
@@ -83,12 +145,56 @@ Future<Uri?> buscarVersionNueva() async {
   return r.statusCode == 200 ? direccionNueva(Uri.base, version, r.body.trim()) : null;
 }
 
-Future<Datos> cargar() async {
-  final r = await http
-      .get(Uri.base.resolve('datos/noticias.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 60000}'))
-      .timeout(const Duration(seconds: 40));
+Future<Map<String, dynamic>> _json(String ruta) async {
+  final r = await http.get(Uri.base.resolve(ruta)).timeout(const Duration(seconds: 60));
   if (r.statusCode != 200) throw Exception('Respuesta ${r.statusCode}');
-  final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+  return jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+}
+
+/// El archivo histórico de sentencias, un año por archivo y del más nuevo al más viejo.
+class Archivo {
+  Archivo(this.anos, this._leer);
+
+  /// Año → (cantidad, huella del archivo, para no usar una copia vieja del navegador).
+  final Map<int, (int, String)> anos;
+  final Future<List<Ficha>> Function(int ano, String huella) _leer;
+  final List<Ficha> fichas = [];
+  final Set<int> leidos = {};
+  bool _trabajando = false;
+
+  int get total => anos.values.fold(0, (s, x) => s + x.$1);
+  bool get completo => leidos.length == anos.length;
+  int? get siguiente => anos.keys.where((a) => !leidos.contains(a)).firstOrNull;
+
+  /// Trae los años que faltan y avisa con cada uno. Se detiene si uno falla; al llamarla otra vez, continúa.
+  Future<void> cargar(void Function() alAvanzar) async {
+    if (_trabajando) return;
+    _trabajando = true;
+    try {
+      for (int? a; (a = siguiente) != null;) {
+        fichas.addAll(await _leer(a!, anos[a]!.$2));
+        leidos.add(a);
+        alAvanzar();
+      }
+    } finally {
+      _trabajando = false;
+    }
+  }
+}
+
+Future<Archivo> abrirArchivo() async {
+  final j = await _json('datos/archivo/indice.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 3600000}');
+  return Archivo({for (final [ano as int, n as int, huella as String] in (j['anos'] as List).cast<List>()) ano: (n, huella)}, (
+    ano,
+    huella,
+  ) async {
+    final a = await _json('datos/archivo/$ano.json?v=$huella');
+    return [for (final f in a['filas'] as List) Ficha.deArchivo(f as List, a['urls'] as List)];
+  });
+}
+
+Future<Datos> cargar() async {
+  final j = await _json('datos/noticias.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 60000}');
   return Datos([
     for (final f in j['noticias'] as List) Ficha.deJson(f as Map<String, dynamic>),
   ], DateTime.parse(j['actualizado'] as String).toUtc().subtract(const Duration(hours: 4)));
