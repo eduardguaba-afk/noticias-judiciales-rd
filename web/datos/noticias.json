@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-29T02:23:56.947354+00:00",
+"actualizado": "2026-12-29T02:26:45.910659+00:00",
 "tc_leido": "2026-12-29T01:38:28.525988+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -31,6 +31,19 @@
 "medio": "Remolacha",
 "resumen": "",
 "publicada": "2026-12-28T21:46:46+00:00",
+"tema": "Tribunal Constitucional",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "d7cf8d3402d507fc969e",
+"tipo": "noticia",
+"titulo": "TC ratifica condena contra Turismo y la Armada",
+"url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFByQURLUEpISjFPR3UweGZNMzRhbXJYQi1sQ214aUNSbkZJaDYtLW9xaWJWc3NSMTlxTFdZUkxxVWRpX0IxUnl0QjNNRFFHV1pIMlA1ZS1lQ2prOHRhMkpsYXI5U1V6ZmpqYlVZbklXQnNmWWdtdnMyM2ZNNS10elHSAYQBQVVfeXFMUHBxdWt6VzFHVERpNFBMVGlUWTNNenF3dkk3UGllTS1fUWhIaVliYkVxOGJSb1cwWGxMb3F1NVpKOUtfem9JTjJBNEMtbmw5MjFWekVpTWQtTVdUX2xKVWctV2drRHk1MVNNYkZXdC0yR1FqZGdvZ0pWTWRnTXVLb1pfVUwy?oc=5",
+"medio": "Hoy",
+"resumen": "",
+"publicada": "2026-12-28T21:40:33+00:00",
 "tema": "Tribunal Constitucional",
 "imagen": "",
 "criterio": "",
@@ -16225,7 +16238,7 @@
 "criterio": "",
 "policial": true,
 "referencia": "TC-05-2026-0106",
-"intentos": 3
+"intentos": 4
 },
 {
 "id": "40752c4e4097808ebf24",
@@ -17753,7 +17766,7 @@
 "criterio": "",
 "policial": true,
 "referencia": "TC-05-2025-0183",
-"intentos": 3
+"intentos": 4
 },
 {
 "id": "606d492db59d7d3a0be0",
