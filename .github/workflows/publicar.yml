@@ -1,0 +1,54 @@
+name: Recoger noticias y publicar
+on:
+  schedule:
+    # Cada 40 minutos: 0:17, 0:57, 1:37, 2:17... (cron no admite "cada 40" en una línea)
+    - cron: "17,57 */2 * * *"
+    - cron: "37 1-23/2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recoger noticias
+        run: |
+          pip install -q --break-system-packages pymupdf==1.28.2
+          python3 recolector/test_recolectar.py
+          python3 recolector/recolectar.py
+      - name: Guardar el archivo de noticias
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/datos/noticias.json
+          git diff --cached --quiet || (git commit -m "Actualizar noticias" && git pull --rebase && git push)
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4
+          cache: true
+      - name: Compilar la app
+        # VERSION solo cambia cuando cambia el código, no con cada tanda de noticias.
+        run: |
+          V=$(cat lib/*.dart web/index.html web/manifest.json pubspec.lock | sha256sum | cut -c1-10)
+          flutter build web --release --base-href "/${GITHUB_REPOSITORY#*/}/" --dart-define=VERSION=$V
+          echo "$V" > build/web/version.txt
+          # El navegador guarda los archivos 10 minutos: con ?v= pide los de esta versión.
+          sed -i "s/flutter_bootstrap.js\"/flutter_bootstrap.js?v=$V\"/" build/web/index.html
+          sed -i "s/\"mainJsPath\":\"main.dart.js\"/\"mainJsPath\":\"main.dart.js?v=$V\"/" build/web/flutter_bootstrap.js
+          grep -q "bootstrap.js?v=$V" build/web/index.html && grep -q "main.dart.js?v=$V" build/web/flutter_bootstrap.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+      - id: pages
+        uses: actions/deploy-pages@v4

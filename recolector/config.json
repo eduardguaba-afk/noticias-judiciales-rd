@@ -1,0 +1,43 @@
+{
+  "noticias_desde": "2026-12-01",
+  "sentencias_desde": "2026-01-01",
+  "busquedas": [
+    "\"Suprema Corte de Justicia\" dominicana",
+    "\"Tribunal Constitucional\" dominicana sentencia",
+    "\"Poder Judicial\" dominicana jueces",
+    "tribunal condena prisión \"República Dominicana\"",
+    "\"medida de coerción\" dominicana",
+    "jurisprudencia dominicana sentencia abogados"
+  ],
+  "rss": {
+    "Tribunal Superior Electoral": "https://tse.do/feed/",
+    "Escuela Nacional de la Judicatura": "https://enj.org/feed/",
+    "Ministerio Público": "https://pgr.gob.do/feed/",
+    "Diario Libre": "https://www.diariolibre.com/rss/portada.xml",
+    "El Nacional": "https://elnacional.com.do/feed/",
+    "El Día": "https://eldia.com.do/feed/",
+    "N Digital": "https://n.com.do/feed/",
+    "Al Momento": "https://almomento.net/feed/",
+    "CDN": "https://cdn.com.do/feed/"
+  },
+  "wordpress": {
+    "poderjudicial.gob.do": ["Poder Judicial", ""],
+    "cdn.com.do": ["CDN", "tribunal"],
+    "eldia.com.do": ["El Día", "tribunal"],
+    "elcaribe.com.do": ["El Caribe", "tribunal"],
+    "almomento.net": ["Al Momento", "tribunal"],
+    "ensegundos.do": ["Ensegundos.do", "tribunal"],
+    "proceso.com.do": ["Proceso.com.do", "tribunal"],
+    "elnuevodiario.com.do": ["El Nuevo Diario", "tribunal"]
+  },
+  "oficiales": ["poderjudicial.gob.do", "tse.do", "enj.org", "pgr.gob.do", "tribunalconstitucional.gob.do"],
+  "nombres_medios": {
+    "El Dia.com.do": "El Día", "El Nacional — La voz de todos": "El Nacional", "AlMomento.net": "Al Momento",
+    "Hoy Digital": "Hoy", "Periódico elDinero": "elDinero", "www.superregional.com": "Super Regional"
+  },
+  "dominios_dominicanos": [
+    "diariolibre.com", "listindiario.com", "noticiassin.com", "almomento.net", "remolacha.net", "dr1.com",
+    "dominicantoday.com", "z101digital.com", "rcnoticias.com", "somospueblo.com", "superregional.com", "enj.org"
+  ],
+  "dominios_excluidos": ["facebook.com", "instagram.com", "youtube.com", "tiktok.com", "x.com", "twitter.com", "tc.gob.do", "vlex.com"]
+}

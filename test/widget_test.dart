@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:noticias_judiciales/datos.dart';
+import 'package:noticias_judiciales/hechos.dart';
+import 'package:noticias_judiciales/main.dart';
+
+Ficha f(
+  String tipo,
+  String t,
+  int dia, {
+  String tema = 'Amparo',
+  String medio = 'CDN',
+  bool pn = false,
+  String c = '',
+  String i = '',
+}) => Ficha.deJson({
+  'tipo': tipo,
+  'titulo': t,
+  'url': 'https://a.do/${Uri.encodeComponent(t)}',
+  'medio': medio,
+  'resumen': tipo == 'sentencia' ? 'Recurso de la parte recurrente' : '',
+  'criterio': c,
+  'referencia': tipo == 'noticia' ? '' : 'SCJ-TS-26-0001',
+  'tema': tema,
+  'imagen': i,
+  'policial': pn,
+  'publicada': '2026-12-${dia.toString().padLeft(2, '0')}T12:00:00-04:00',
+});
+final lista = [
+  f('noticia', 'Tribunal aplaza audiencia', 28, tema: 'Juicios y audiencias'),
+  f('sentencia', 'Sentencia TC/1553/26', 27, medio: 'Tribunal Constitucional', pn: true),
+  f('sentencia', 'Sentencia TC/1001/26', 2, medio: 'Tribunal Constitucional', tema: 'Hábeas data'),
+  f(
+    'jurisprudencia',
+    'Casación, Plazo',
+    1,
+    medio: 'Suprema Corte, Tercera Sala',
+    tema: 'Casación',
+    c: 'El plazo corre desde la notificación.',
+  ),
+];
+
+void main() {
+  setUpAll(() => initializeDateFormatting('es'));
+
+  test('filtra por texto sin tildes, número, tema y fecha', () {
+    expect(filtrar(lista, texto: 'habeas').single.titulo, 'Sentencia TC/1001/26');
+    expect(filtrar(lista, texto: 'tc/1553/26').length, 1);
+    expect(filtrar(lista, texto: 'notificacion plazo').length, 1);
+    expect(filtrar(lista, tema: 'Casación').length, 1);
+    expect(filtrar(lista, dias: 7, hoy: DateTime.utc(2026, 12, 28)).length, 2);
+  });
+
+  test('agrupa noticias iguales y elige la que tiene foto', () {
+    final h = agrupar([
+      f('noticia', 'Tribunal condena a Ayuntamiento de San Cristóbal por explosión', 22),
+      f('noticia', 'Condenan al Ayuntamiento de San Cristóbal por la explosión', 22, medio: 'Acento', i: 'https://a.do/f.jpg'),
+      f('noticia', 'Aplazan juicio por robo en Azua', 22),
+    ]);
+    expect(h.map((x) => x.notas.length).toList()..sort(), [1, 2]);
+    expect(Hecho.portada(h.firstWhere((x) => x.notas.length == 2).notas).medio, 'Acento');
+  });
+
+  test('arma la cita', () {
+    expect(
+      cita(lista[3]),
+      startsWith(
+        '«El plazo corre desde la notificación.» (Suprema Corte de Justicia, Tercera Sala, sentencia núm. SCJ-TS-26-0001, '
+        '1 de diciembre de 2026).',
+      ),
+    );
+    expect(cita(lista[1]), contains('sentencia TC/1553/26, expediente SCJ-TS-26-0001, publicada el 27 de diciembre de 2026.'));
+  });
+
+  test('detecta una versión publicada más nueva sin entrar en bucle', () {
+    final u = Uri.parse('https://x.github.io/app/');
+    expect(direccionNueva(u, 'a', 'b').toString(), 'https://x.github.io/app/?v=b');
+    expect(direccionNueva(u, 'a', 'a'), null);
+    expect(direccionNueva(Uri.parse('https://x.github.io/app/?v=b'), 'a', 'b'), null);
+    expect(direccionNueva(u, '', 'b'), null);
+  });
+
+  void pantalla(WidgetTester t, double ancho) {
+    t.view.physicalSize = Size(ancho, 1800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+  }
+
+  testWidgets('trae lo nuevo sola cada 5 minutos', (t) async {
+    pantalla(t, 1200);
+    var veces = 0;
+    Datos datos() => Datos(veces++ == 0 ? lista.sublist(1) : lista, DateTime.utc(2026, 12, 28));
+    await t.pumpWidget(MaterialApp(home: Inicio(cargador: () async => datos())));
+    await t.pumpAndSettle();
+    expect(find.text('Tribunal aplaza audiencia'), findsNothing);
+    await t.pump(const Duration(minutes: 5));
+    await t.pumpAndSettle();
+    expect(find.text('Tribunal aplaza audiencia'), findsOneWidget);
+  });
+
+  for (final ancho in [360.0, 1200.0]) {
+    testWidgets('secciones y búsqueda a $ancho px', (t) async {
+      pantalla(t, ancho);
+      Future<void> ir(String s) async {
+        final b = find.descendant(of: find.byKey(const Key('secciones')), matching: find.text(s));
+        await t.ensureVisible(b);
+        await t.tap(b);
+        await t.pumpAndSettle();
+      }
+
+      await t.pumpWidget(MaterialApp(home: Inicio(cargador: () async => Datos(lista, DateTime.utc(2026, 12, 28)))));
+      await t.pumpAndSettle();
+      expect(find.text(departamento), findsOneWidget);
+      expect(find.text('Tribunal aplaza audiencia'), findsOneWidget);
+      await ir('Sentencias');
+      expect(find.text('Sentencia TC/1553/26'), findsOneWidget);
+      expect(find.text('Tribunal aplaza audiencia'), findsNothing);
+      await ir('Jurisprudencia');
+      expect(find.text('Casación, Plazo'), findsOneWidget);
+      await ir('Policía');
+      expect(find.text('Sentencia TC/1553/26'), findsOneWidget);
+      expect(find.text('Sentencia TC/1001/26'), findsNothing);
+      await t.enterText(find.byType(TextField), 'zzz');
+      await t.pumpAndSettle();
+      expect(find.text('Nada coincide con estos filtros.'), findsOneWidget);
+      await ir('Resumen');
+      expect(find.text('Sentencias por mes'), findsOneWidget);
+    });
+  }
+}
