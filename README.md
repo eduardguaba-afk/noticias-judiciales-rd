@@ -36,3 +36,8 @@ Repositorio público en GitHub con **Settings > Pages > Source: GitHub Actions**
 - Tribunal Constitucional: 2012 a 2025; las de 2026 en adelante están en `noticias.json`.
 - Suprema Corte y TSA recientes que no están en boletines: ficha de la Juristeca, enlace guardado como `@número`.
 - `recolector/archivo.py` revisa cada 3 horas si hay boletines o sentencias nuevas y añade solo lo que falta.
+
+## Conector para la app de Claude (`conector/`)
+
+`servidor.py` es un conector MCP local (Python, sin dependencias): busca sentencias, leyes, criterios y estadísticas en las fichas ya publicadas y
+devuelve número y enlace. No lee el texto completo. Se registra en `claude_desktop_config.json`, sección `mcpServers`. `probar.py` hace consultas reales.

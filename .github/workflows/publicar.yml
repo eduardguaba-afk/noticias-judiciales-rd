@@ -28,6 +28,7 @@ jobs:
           python3 recolector/test_recolectar.py
           python3 recolector/test_archivo.py
           python3 recolector/test_juristeca.py
+          python3 conector/test_servidor.py
           python3 recolector/recolectar.py
       - name: Guardar el archivo de noticias
         run: |
