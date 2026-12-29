@@ -35,6 +35,7 @@ Repositorio público en GitHub con **Settings > Pages > Source: GitHub Actions**
 - Tribunal Superior Administrativo: 1996 a 2024. Los documentos de 2023 y 2024 solo se abren desde su buscador, por número.
 - Tribunal Constitucional: 2012 a 2025; las de 2026 en adelante están en `noticias.json`.
 - Suprema Corte y TSA recientes que no están en boletines: ficha de la Juristeca, enlace guardado como `@número`.
+- Juzgados penales, cortes de apelación y Tierras desde 2024: `web/datos/juristeca/`, un archivo por mes; la app carga solo los grupos que se eligen.
 - `recolector/archivo.py` revisa cada 3 horas si hay boletines o sentencias nuevas y añade solo lo que falta.
 
 ## Conector para la app de Claude (`conector/`)

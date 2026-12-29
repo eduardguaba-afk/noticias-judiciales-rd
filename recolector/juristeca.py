@@ -64,7 +64,7 @@ def fallos(registros, minimo=30):
     return {"salas": lista(salas), "jueces": lista(jueces)}
 
 
-GRUPOS = {"penal": "Penal", "cortes": "Cortes de apelación"}
+GRUPOS = {"penal": "Penal", "cortes": "Cortes de apelación y Tierras"}
 
 
 def grupo(x):
@@ -73,7 +73,7 @@ def grupo(x):
         return None
     if "Penal" in (x[3] or []) and not re.search(r"(?i)corte de apelaci|corte de trabajo", x[4] or ""):
         return "penal"
-    return "cortes" if re.search(r"(?i)^cortes?\b|corte de (apelaci|trabajo)", x[4] or "") else None
+    return "cortes" if re.search(r"(?i)^cortes?\b|corte de (apelaci|trabajo)|^tribunal superior de tierras", x[4] or "") else None
 
 
 def guardar_grupos(carpeta, filas):
