@@ -84,7 +84,13 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     _abrirVersionNueva();
     _abrirArchivo();
     Libreta.abrir().then((l) => mounted ? setState(() => _libreta = l) : null).ignore();
-    leerLeyes().then((j) => mounted ? setState(() => _normas = (j['leyes'] as List).length) : null).ignore();
+    leerLeyes()
+        .then(
+          (j) => mounted
+              ? setState(() => _normas = (j['leyes'] as List).length + ((j['policia'] ?? const []) as List).length)
+              : null,
+        )
+        .ignore();
     widget.agrupador().then((g) => mounted ? setState(() => _grupos = g) : null).ignore();
   }
 
@@ -247,7 +253,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                     'Sentencias',
                     'Por parte, número, tribunal y año. El nombre buscado sale en amarillo.',
                   ),
-                  (_Vista.leyes, Icons.menu_book, 'Leyes y códigos', 'Constitución, códigos y leyes con su texto oficial.'),
+                  (_Vista.leyes, Icons.menu_book, 'Leyes y decretos', 'Constitución, códigos, leyes y decretos policiales.'),
                   (_Vista.fallos, Icons.balance, 'Cómo fallan', 'Qué decide cada sala y cada juez, en porcentajes.'),
                   (
                     _Vista.jurisprudencia,

@@ -68,6 +68,7 @@ class _CargaState extends State<_Carga> {
 const _principales = [
   'Constitución de la República Dominicana 2024',
   'Ley núm. 590-16 ',
+  'Decreto núm. 20-22 ',
   'Ley núm. 74-25,',
   'Ley núm. 97-25 ',
   'Ley núm. 107-13,',
@@ -85,10 +86,17 @@ class Leyes extends StatefulWidget {
 class _LeyesState extends State<Leyes> {
   late String _buscado = widget.inicial;
   int _cuantas = 40;
+  bool _policia = false;
 
   @override
   Widget build(BuildContext context) => _Carga(widget.leer, (j) {
-    final todas = [for (final x in j['leyes'] as List) (x[0] as String, x[2] as String)];
+    // 'policia': decretos y reglamentos policiales, [título, año, enlace, grupo].
+    final policia = [for (final x in (j['policia'] ?? const []) as List) (x[0] as String, x[2] as String, x[3] as String)];
+    final todas = [
+      for (final x in policia) (x.$1, x.$2),
+      if (!_policia)
+        for (final x in j['leyes'] as List) (x[0] as String, x[2] as String),
+    ];
     final palabras = palabrasDe(_buscado);
     final lista = todas.where((l) => palabras.every(sinTildes(l.$1).contains)).toList();
     final gris = Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
@@ -101,9 +109,21 @@ class _LeyesState extends State<Leyes> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (policia.isNotEmpty) ...[
+          SegmentedButton(
+            segments: const [
+              ButtonSegment(value: false, label: Text('Todas')),
+              ButtonSegment(value: true, label: Text('Decretos policiales')),
+            ],
+            selected: {_policia},
+            showSelectedIcon: false,
+            onSelectionChanged: (s) => setState(() => _policia = s.first),
+          ),
+          const SizedBox(height: 12),
+        ],
         TextFormField(
           initialValue: widget.inicial,
-          decoration: _buscador('Número o tema de la ley'),
+          decoration: _buscador(_policia ? 'Número o tema del decreto' : 'Número o tema de la norma'),
           onChanged: (t) => setState(() {
             _buscado = t;
             _cuantas = 40;
@@ -113,16 +133,24 @@ class _LeyesState extends State<Leyes> {
         Text(
           lista.length == 1
               ? '1 norma'
-              : '${_miles.format(lista.length)} normas. El texto se abre en la Juristeca, la base oficial.',
+              : '${_miles.format(lista.length)} normas. El texto se abre en la web oficial que lo publica.',
           style: gris,
         ),
-        if (palabras.isEmpty) ...[
+        if (_policia) Text('Los avisos de derogación salen de los propios decretos; confirma siempre la vigencia.', style: gris),
+        if (_policia && palabras.isEmpty)
+          for (final g in {for (final x in policia) x.$3}) ...[
+            _Titulo(g),
+            for (final x in policia.where((x) => x.$3 == g)) fila((x.$1, x.$2)),
+          ]
+        else if (palabras.isEmpty) ...[
           const _Titulo('Las más usadas'),
           for (final p in _principales) ...todas.where((l) => l.$1.startsWith(p)).take(1).map(fila),
-          const _Titulo('Todas, de la más nueva a la más antigua'),
-        ],
-        for (final l in lista.take(_cuantas)) fila(l),
-        if (lista.length > _cuantas) TextButton(onPressed: () => setState(() => _cuantas += 100), child: const Text('Ver más')),
+          const _Titulo('Leyes, de la más nueva a la más antigua'),
+          for (final l in lista.skip(policia.length).take(_cuantas)) fila(l),
+        ] else
+          for (final l in lista.take(_cuantas)) fila(l),
+        if (!(_policia && palabras.isEmpty) && lista.length - (palabras.isEmpty ? policia.length : 0) > _cuantas)
+          TextButton(onPressed: () => setState(() => _cuantas += 100), child: const Text('Ver más')),
       ],
     );
   });

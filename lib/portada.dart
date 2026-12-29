@@ -5,8 +5,9 @@ import 'datos.dart';
 
 const _azul = Color(0xFF003670), _dorado = Color(0xFFFFCC00), _claro = Color(0xFFC9D9EA);
 
-/// «590-16», «ley de armas», «código penal»: eso se busca en las leyes; lo demás, en las sentencias.
-bool pideLey(String t) => RegExp(r'^\s*((ley|codigo|constitucion)\b|\d{1,4}-\d{2}\s*$)').hasMatch(sinTildes(t));
+/// «590-16», «ley de armas», «código penal», «decreto 20-22»: eso se busca en las leyes; lo demás, en las sentencias.
+bool pideLey(String t) =>
+    RegExp(r'^\s*((ley|codigo|constitucion|decreto|reglamento)\b|\d{1,4}-\d{2}\s*$)').hasMatch(sinTildes(t));
 
 /// Franja azul de entrada: nombre, buscador y cuánto hay dentro.
 class Entrada extends StatefulWidget {

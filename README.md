@@ -8,6 +8,7 @@ App web (Flutter) con sentencias, jurisprudencia y noticias judiciales de Repúb
 - **Jurisprudencia**: índice de los PDF «Principales Decisiones» de la Suprema Corte de Justicia, desde 2025. Solo se publica un criterio
   si su texto aparece en la sentencia citada; los que no pasan esa comprobación se omiten.
 - **Leyes** y **Cómo fallan**: Juristeca, base oficial de la Escuela Nacional de la Judicatura (ficha y enlace, no el texto).
+- **Decretos policiales** (clave `policia` de `leyes.json`): PDF de Presidencia, Interior y Policía, Policía Nacional, COREPOL y SIPEN. Lista hecha a mano, cotejada con cada PDF; no se actualiza sola. La Consultoría Jurídica bloquea las consultas automáticas.
 - **Mi agenda**: audiencias, plazos y alertas; se guardan solo en el navegador de cada persona.
 - **Noticias**: Poder Judicial, TSE, ENJ, Ministerio Público, medios dominicanos y Google Noticias.
 - **Policía**: todo lo anterior que menciona a la Policía.

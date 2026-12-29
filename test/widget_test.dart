@@ -108,7 +108,7 @@ void main() {
   });
 
   test('la portada distingue leyes de sentencias', () {
-    for (final x in ['590-16', 'Ley 590-16', 'código penal', 'Constitución']) {
+    for (final x in ['590-16', 'Ley 590-16', 'decreto 20-22', 'Reglamento uso de la fuerza', 'código penal', 'Constitución']) {
       expect(pideLey(x), isTrue, reason: x);
     }
     for (final x in ['José Leyba', 'SCJ-SS-25-0094', 'amparo', '030-2024-SSEN-00409']) {
@@ -140,6 +140,28 @@ void main() {
     await t.pump();
     expect(find.text('1 norma'), findsOneWidget);
     expect(amarillos(t), ['Policía']);
+    await poner(
+      Leyes(
+        key: const Key('decretos'),
+        leer: () async => {
+          'leyes': [
+            ['Ley núm. 5-23 de Comercio Marítimo', 2023, 'v'],
+          ],
+          'policia': [
+            ['Decreto núm. 20-22 que establece el Reglamento', 2022, 'w', 'Reglamentos'],
+            ['Decreto núm. 104-22 que coloca en retiro', 2022, 'x', 'Retiros'],
+          ],
+        },
+      ),
+    );
+    expect(find.text('3 normas. El texto se abre en la web oficial que lo publica.'), findsOneWidget);
+    await t.tap(find.text('Decretos policiales'));
+    await t.pump();
+    expect(find.text('Retiros'), findsOneWidget);
+    expect(find.textContaining('Comercio'), findsNothing);
+    await t.enterText(find.byType(TextField), '104-22');
+    await t.pump();
+    expect(find.text('1 norma'), findsOneWidget);
     await poner(
       Fallos(
         leer: () async => {

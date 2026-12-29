@@ -155,7 +155,8 @@ def ficha(f):
 
 def buscar_leyes(consulta, limite=15):
     ts = terminos(consulta)
-    h = [x for x in leer("leyes.json")["leyes"] if all(t in llano(x[0]) for t in ts)]
+    j = leer("leyes.json")
+    h = [x[:3] for x in j.get("policia", []) + j["leyes"] if all(t in llano(x[0]) for t in ts)]
     return {"aviso": "Es el título y el enlace; abre la norma para leer sus artículos y comprobar si fue modificada.", "total": len(h),
             "leyes": [{"titulo": t, "ano": a, "enlace": u} for t, a, u in h[:limite]]}
 
@@ -193,7 +194,7 @@ HERRAMIENTAS = {
         ano_desde={"type": "integer"}, ano_hasta={"type": "integer"},
         incluir_juzgados={"type": "boolean", "default": False, "description": "Añade juzgados penales y cortes de apelación desde 2024. Tarda más."},
         limite=_limite(15, 50))),
-    "buscar_leyes": (buscar_leyes, "Busca leyes, códigos y constituciones dominicanas por número o tema; da título y enlace oficial.",
+    "buscar_leyes": (buscar_leyes, "Busca leyes, códigos, constituciones y decretos y reglamentos de la Policía Nacional por número o tema; da título y enlace oficial.",
         _esquema(["consulta"], consulta=_texto("Ej.: «590-16», «código procesal penal»."), limite=_limite(15, 50))),
     "como_fallan": (como_fallan, "Cuántas veces cada sala o juez ponente acogió, rechazó, declaró inadmisible, etc.", _esquema(["consulta"],
         consulta=_texto("Nombre del juez, sala o materia. Ej.: «tercera sala laboral»."),
