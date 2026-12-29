@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-29T16:19:47.633623+00:00",
+"actualizado": "2026-12-29T17:56:38.479235+00:00",
 "tc_leido": "2026-12-29T15:57:12.122376+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,45 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "f251ad920e7240d665aa",
+"tipo": "noticia",
+"titulo": "Remiten a la Procuraduría listado de menores intoxicados con alcohol en Navidad",
+"url": "https://cdn.com.do/nacionales/remiten-a-procuraduria-lista-de-menores-intoxicados-por-alcohol/",
+"medio": "CDN",
+"resumen": "La información fue ofrecida por Yocasta Lara, directora de Centros Hospitalarios del Servicio Nacional de Salud, quien dijo que recibieron 9 casos.",
+"publicada": "2026-12-29T17:30:55+00:00",
+"tema": "Ministerio Público",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "f7f01229280e654ac06c",
+"tipo": "noticia",
+"titulo": "Ministerio Público investiga amenazas contra juez que varió prisión preventiva a imputados del caso SeNaSa",
+"url": "https://eldia.com.do/ministerio-publico-investiga-amenazas-contra-el-juez-raymundo-mejia-tras-denuncia/",
+"medio": "El Día",
+"resumen": "Santo Domingo.- El Ministerio Público inició este martes una investigación sobre las amenazas recibidas por el juez del Primer Juzgado de la Instrucción del Distrito Nacional, Raymundo Mejía, luego de que este…",
+"publicada": "2026-12-29T17:10:17+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/05/juez-caso-jet-set-300x170.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "c5423d7cbb7485798870",
+"tipo": "noticia",
+"titulo": "Procuradora General recibió visita de estudiantes de derecho de la Universidad de Nebraska",
+"url": "https://pgr.gob.do/procuradora-general-recibio-visita-de-estudiantes-de-derecho-de-la-universidad-de-nebraska/",
+"medio": "Ministerio Público",
+"resumen": "“Casi siempre, las personas que adquieren resultados extraordinarios, tienen algo en común: hacen esfuerzos extraordinarios”, recordó Yeni Berenice Reynoso al dirigirse a los estudiantes de la universidad estadounidense…",
+"publicada": "2026-12-29T16:54:21+00:00",
+"tema": "Ministerio Público",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
 {
 "id": "5fc6e9396fae27ecb861",
 "tipo": "noticia",
@@ -46,6 +85,19 @@
 "publicada": "2026-12-29T14:49:57+00:00",
 "tema": "Corrupción administrativa",
 "imagen": "https://proceso.com.do/wp-content/uploads/2026/12/JUEZ-RAYMUNDO-MEJIA-DEMANDARA-A-TOLENTINO-367x215.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "ed3f9a61ae949f465590",
+"tipo": "noticia",
+"titulo": "Juez Raymundo Mejía: 'La afectación es a la institución del juez y a la figura del Poder Judicial'",
+"url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSkFDMXFkckhmVmloQ2thLVBfNDZvTF9IZFg0c2xraG94NjhXMFdRS21PaFBqT3VyY2JJV3ZvdW1wek9YR09JeHZFYWU0RF85ZVhXcGNVSWEtQVhMVmlDTy15eTZOU0syUGhQbTdoSkllMVc3c2Z5bUhIdkx2M1ZvSlV3enJDc3lHdWhpaWpZUWVHN1g0QTIwOW9VVm5wU2Z4Q1BlRWdNWXlkTDhoc21SVUZlT2Zxd1FzR3V0NldDR0lNSk5CUDB6aUlla1ZIMmpUS0tDVTlUX3XSAdgBQVVfeXFMTUpBQzFxZHJIZlZpaENrYS1QXzQ2b0xfSGRYNHNsa2hveDY4VzBXUUttT2hQak91cmNiSVd2b3VtcHpPWEdPSXh2RWFlNERfOWVYV3BjVUlhLUFYTFZpQ08teXk2TlNLMlBoUG03aEpJZTFXN3NmeW1ISHZMdjNWb0pVd3pyQ3N5R3VoaWlqWVFlRzdYNEEyMDlvVVZucFNmeENQZUVnTVl5ZEw4aHNtUlVGZU9mcXdRc0d1dDZXQ0dJTUpOQlAwemlJZWtWSDJqVEtLQ1U5VF91?oc=5",
+"medio": "Acento",
+"resumen": "",
+"publicada": "2026-12-29T14:19:01+00:00",
+"tema": "Suprema Corte y Poder Judicial",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
@@ -479,6 +531,19 @@
 "publicada": "2026-12-29T11:58:22-04:00",
 "tema": "Condenas y absoluciones",
 "imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/uploads/2026/05/04/69f894df4a400.jpeg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "0ed3c3fed35f8b243b3b",
+"tipo": "noticia",
+"titulo": "“Eso del código 29 va a desaparecer”: juez accionará contra Tolentino",
+"url": "https://www.diariolibre.com/actualidad/justicia/2026/12/29/eso-del-codigo-29-va-a-desaparecer-juez-accionara-contra-tolentino/3761224",
+"medio": "Diario Libre",
+"resumen": "Tras la publicación de una imagen del juez Raymundo Mejía acompañada del característico reloj que el comunicador Ramón Tolentino suele utilizar para señalar a presuntos delincuentes, quienes luego aparecen muertos en…",
+"publicada": "2026-12-29T11:56:00+00:00",
+"tema": "Leyes y códigos",
+"imagen": "https://resources.diariolibre.com/images/2026/12/29/eso-del-codigo-29-va-a-desaparecer-juez-accionara-contra-tolentino-5eb1acd0-focus-0-0-400-300.jpg",
 "criterio": "",
 "policial": false
 },
