@@ -192,12 +192,35 @@ def leer_archivo(carpeta):
 
 def clave(f):
     """Los números sueltos («núm. 26») se repiten en cada mes y sala; los modernos (SCJ-SS-24-0845) son únicos."""
+    if f[7].startswith("@"):  # ficha de la Juristeca: su identificador es único
+        return ("Juristeca", f[7])
     if f[0].startswith("SCJ"):
         return ("SCJ", f[1]) if "-" in f[1] else ("SCJ", f[1], f[2], f[0], f[4], f[5])
     return f[0].split(",")[0], f[1], f[2][:4], f[7] if f[7] != TSA else f[4]
 
 
+def misma(f):
+    """Para reconocer en la Juristeca una decisión que ya se tiene. En el TSA el mismo número existe en varias salas."""
+    n = re.sub(r"\W|^0+", "", f[1].upper())
+    if f[0].startswith("SCJ"):  # «10-2025» lo usan a la vez el Pleno y las Salas Reunidas; los largos son únicos
+        return ("SCJ", n) if len(n) > 9 else ("SCJ", n, f[2])
+    return f[0], n, f[2][:4]
+
+
+def anadir_nuevas(archivo, filas):
+    """Suma a `archivo` las filas de la Juristeca que no estén ya; devuelve cuántas. Nunca quita ni cambia lo que hay."""
+    hay, antes = {misma(f) for f in archivo.values()}, len(archivo)
+    for f in filas:
+        if misma(f) not in hay:
+            hay.add(misma(f))
+            archivo[clave(f)] = f
+    return len(archivo) - antes
+
+
 def guardar_archivo(carpeta, filas):
+    filas = list(filas)
+    completas = {misma(f) for f in filas if not f[7].startswith("@")}  # el boletín trae las partes: sustituye a la ficha
+    filas = [f for f in filas if not f[7].startswith("@") or misma(f) not in completas]
     carpeta.mkdir(parents=True, exist_ok=True)
     anos = {}
     for f in filas:
@@ -283,6 +306,47 @@ def actualizar(carpeta, hoy):
     if len(todas) > antes or leidos != indice["boletines"]:
         escribir_indice(carpeta, guardar_archivo(carpeta, todas.values()), leidos)
     print(f"Archivo: {len(todas)} sentencias ({len(todas) - antes} nuevas).")
+
+
+def actualizar_juristeca(datos, hoy):
+    """Una vez al día: lo nuevo de la Suprema Corte y el TSA va al archivo; lo de juzgados y cortes, a su mes."""
+    import juristeca
+
+    marca = datos / "juristeca" / "leido.txt"
+    if not marca.exists() or marca.read_text() == str(hoy):
+        return
+    archivo, grupos = leer_archivo(datos / "archivo"), {}
+    enlaces = {f[7] for f in archivo.values()}
+    for a in (datos / "juristeca").glob("*-*-*.json"):
+        g, mes = a.stem.split("-", 1)
+        if int(mes[:4]) >= hoy.year - 1:
+            grupos[g, mes] = {f[7]: f for f in json.loads(a.read_text(encoding="utf-8"))["filas"]}
+            enlaces |= grupos[g, mes].keys()
+    conocidos = {int(e[1:]) for e in enlaces if e.startswith("@")}
+    nuevos = juristeca.novedades(hoy.year, conocidos)
+    if hoy.month == 1:
+        nuevos += juristeca.novedades(hoy.year - 1, conocidos)
+    principales, tocados = [], {}
+    for x in nuevos:
+        f, g = juristeca.fila(x), juristeca.grupo(x)
+        if not f:
+            continue
+        if g:
+            mes = f[2][:7]
+            if (g, mes) not in grupos:
+                viejo = datos / "juristeca" / f"{g}-{mes}.json"
+                grupos[g, mes] = {y[7]: y for y in json.loads(viejo.read_text(encoding="utf-8"))["filas"]} if viejo.exists() else {}
+            grupos[g, mes][f[7]] = f
+            tocados[g, mes] = grupos[g, mes]
+        elif x[4] != juristeca.TC:
+            principales.append(f)
+    if tocados:
+        juristeca.guardar_grupos(datos / "juristeca", tocados)
+    if anadir_nuevas(archivo, principales):
+        leidos = json.loads((datos / "archivo/indice.json").read_text(encoding="utf-8"))["boletines"]
+        escribir_indice(datos / "archivo", guardar_archivo(datos / "archivo", archivo.values()), leidos)
+    marca.write_text(str(hoy))
+    print(f"Juristeca: {len(nuevos)} decisiones nuevas.")
 
 
 def escribir_indice(carpeta, anos, boletines):

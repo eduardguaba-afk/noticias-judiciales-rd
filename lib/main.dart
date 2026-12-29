@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'datos.dart';
 import 'hechos.dart';
+import 'herramientas.dart';
 import 'resumen.dart';
 
 const departamento = 'Departamento de Litigación y Defensoría Policial';
@@ -43,12 +44,13 @@ class App extends StatelessWidget {
       MaterialApp(title: 'Monitor judicial RD', debugShowCheckedModeBanner: false, theme: _tema(), home: const Inicio());
 }
 
-enum _Vista { noticias, sentencias, jurisprudencia, policia, resumen }
+enum _Vista { noticias, sentencias, jurisprudencia, policia, leyes, fallos, agenda, resumen }
 
 class Inicio extends StatefulWidget {
-  const Inicio({super.key, this.cargador = cargar, this.archivador = abrirArchivo});
+  const Inicio({super.key, this.cargador = cargar, this.archivador = abrirArchivo, this.agrupador = abrirGrupos});
   final Future<Datos> Function() cargador;
   final Future<Archivo> Function() archivador;
+  final Future<List<Grupo>> Function() agrupador;
   @override
   State<Inicio> createState() => _InicioState();
 }
@@ -63,6 +65,10 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   bool _archivoFallo = false;
   Timer? _espera;
   String _buscado = '';
+  Libreta? _libreta;
+  List<Grupo> _grupos = [];
+  final Map<String, List<Ficha>> _anadidos = {};
+  String? _trayendo;
 
   Timer? _reloj;
   DateTime _ultima = DateTime.now();
@@ -74,6 +80,26 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     _reloj = Timer.periodic(const Duration(minutes: 5), (_) => _renovar());
     _abrirVersionNueva();
     _abrirArchivo();
+    Libreta.abrir().then((l) => mounted ? setState(() => _libreta = l) : null).ignore();
+    widget.agrupador().then((g) => mounted ? setState(() => _grupos = g) : null).ignore();
+  }
+
+  Future<void> _traer(Grupo g) async {
+    setState(() => _trayendo = g.clave);
+    try {
+      _anadidos[g.clave] = await g.leer();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No se pudo cargar ${g.nombre}. Inténtalo otra vez.')));
+      }
+    }
+    if (mounted) setState(() => _trayendo = null);
+  }
+
+  /// Todas las sentencias cargadas, sin repetir las que vienen por dos fuentes.
+  Iterable<Ficha> _sentencias(Datos d) sync* {
+    yield* d.de(Tipo.sentencia);
+    yield* _archivo?.fichas ?? const <Ficha>[];
   }
 
   bool get _usaArchivo => _vista == _Vista.sentencias || _vista == _Vista.policia;
@@ -82,7 +108,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     try {
       final a = _archivo ??= await widget.archivador();
       if (mounted) setState(() => _archivoFallo = false);
-      if (_usaArchivo) {
+      if (_usaArchivo || _vista == _Vista.agenda) {
         await a.cargar(() {
           if (mounted) setState(() {});
         });
@@ -222,6 +248,25 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                 }),
               ),
             )
+          else if (_vista == _Vista.leyes)
+            _franja(const Leyes())
+          else if (_vista == _Vista.fallos)
+            _franja(const Fallos())
+          else if (_vista == _Vista.agenda)
+            _franja(
+              _libreta == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : Agenda(
+                      libreta: _libreta!,
+                      listo: _archivo?.completo ?? false,
+                      contar: (t) => filtrar(_sentencias(d), texto: t).length,
+                      alVer: (t) => setState(() {
+                        _limpiar();
+                        _texto.text = _buscado = t;
+                        _vista = _Vista.sentencias;
+                      }),
+                    ),
+            )
           else ...[
             _franja(_filtros(base, total)),
             if (filas.isEmpty)
@@ -257,7 +302,11 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
   List<Ficha> _base(Datos d) => switch (_vista) {
     _Vista.noticias => d.de(Tipo.noticia),
-    _Vista.sentencias => [...d.de(Tipo.sentencia), ...?_archivo?.fichas],
+    _Vista.sentencias =>
+      _anadidos.isEmpty
+          ? _sentencias(d).toList()
+          : (_anadidos.values.expand((x) => x).followedBy(_sentencias(d)).toList()
+              ..sort((a, b) => b.publicada.compareTo(a.publicada))),
     _Vista.jurisprudencia => d.de(Tipo.jurisprudencia),
     _ => [...d.fichas.where((f) => f.policial), ...?_archivo?.fichas.where((f) => f.policial)],
   };
@@ -375,6 +424,9 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
           (_Vista.sentencias, 'Sentencias'),
           (_Vista.jurisprudencia, 'Jurisprudencia'),
           (_Vista.policia, 'Policía'),
+          (_Vista.leyes, 'Leyes'),
+          (_Vista.fallos, 'Cómo fallan'),
+          (_Vista.agenda, 'Mi agenda'),
           (_Vista.resumen, 'Resumen'),
         ])
           ChoiceChip(
@@ -441,10 +493,12 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
               }, (v) => _dias = v),
             _menu<String>(todos, _tema, {for (final x in valores((n) => n.tema)) x: x}, (v) => _tema = v),
             if (fuentes.length > 1) _menu<String>(todas, _medio, {for (final x in fuentes) x: x}, (v) => _medio = v),
+            if (_vista == _Vista.sentencias && _buscado.isNotEmpty && _libreta != null) _seguir(total),
             if (activos) TextButton(onPressed: _limpiar, child: const Text('Quitar filtros')),
           ],
         ),
         const SizedBox(height: 12),
+        if (_vista == _Vista.sentencias && _grupos.isNotEmpty) _juzgados(),
         Text(total, style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
         if (_usaArchivo && !(_archivo?.completo ?? false))
           Padding(
@@ -466,6 +520,59 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
       ],
     );
   }
+
+  Widget _seguir(String total) {
+    final l = _libreta!, siguiendo = l.alertas.containsKey(_buscado);
+    return TextButton.icon(
+      icon: Icon(siguiendo ? Icons.notifications_active : Icons.notifications_none, size: 20),
+      label: Text(siguiendo ? 'Siguiendo' : 'Seguir'),
+      // Sin el archivo completo la cuenta saldría corta y luego daría avisos falsos.
+      onPressed: !(_archivo?.completo ?? false)
+          ? null
+          : () async {
+              final d = await _datos;
+              setState(
+                () => siguiendo
+                    ? l.alertas.remove(_buscado)
+                    : l.alertas[_buscado] = filtrar(_sentencias(d), texto: _buscado).length,
+              );
+              await l.guardar();
+            },
+    );
+  }
+
+  Widget _juzgados() => ExpansionTile(
+    tilePadding: EdgeInsets.zero,
+    shape: const Border(),
+    title: const Text('Añadir juzgados y cortes de apelación'),
+    subtitle: Text(
+      _anadidos.isEmpty
+          ? 'Elige qué cargar'
+          : '${_anadidos.length} ${_anadidos.length == 1 ? 'grupo añadido' : 'grupos añadidos'}',
+    ),
+    childrenPadding: const EdgeInsets.only(bottom: 16),
+    expandedCrossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text(
+        'Los tribunales ocultan aquí los nombres de las personas: busca por número, expediente, juez o tipo de proceso.',
+      ),
+      const SizedBox(height: 10),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final g in _grupos)
+            FilterChip(
+              label: Text(
+                '${g.nombre} (${NumberFormat.decimalPattern('en').format(g.cantidad)})${_trayendo == g.clave ? '…' : ''}',
+              ),
+              selected: _anadidos.containsKey(g.clave),
+              onSelected: _trayendo != null ? null : (si) => si ? _traer(g) : setState(() => _anadidos.remove(g.clave)),
+            ),
+        ],
+      ),
+    ],
+  );
 
   Widget _menu<T>(String todos, T? valor, Map<T, String> opciones, void Function(T?) poner) {
     final c = Theme.of(context).colorScheme;
@@ -569,7 +676,7 @@ class _FilaDecisionState extends State<_FilaDecision> {
               Text(f.medio, style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
               if (!esCriterio) Text(f.tema, style: gris),
               Text(DateFormat(f.conDia ? "d 'de' MMMM 'de' y" : "MMMM 'de' y").format(f.publicada), style: gris),
-              if (f.detalle.isNotEmpty) Text(f.detalle, style: gris),
+              if (f.detalle.isNotEmpty) Marcado(f.detalle, widget.buscado, style: gris),
               if (f.referencia.isNotEmpty) Text(esCriterio ? f.referencia : 'Exp. ${f.referencia}', style: gris),
             ],
           ),

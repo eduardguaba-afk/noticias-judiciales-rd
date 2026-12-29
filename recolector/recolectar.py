@@ -459,6 +459,10 @@ def main():
             archivo.actualizar(SALIDA.parent / "archivo", datetime.now(RD).date())
         except Exception as e:
             aviso(f"Archivo de sentencias: {type(e).__name__} {e}")
+        try:
+            archivo.actualizar_juristeca(SALIDA.parent, datetime.now(RD).date())
+        except Exception as e:  # si el sitio limita el acceso, se deja para mañana
+            aviso(f"Juristeca: {type(e).__name__} {e}")
     print(f"{len(lista)} en total ({len(lista) - antes} nuevas), {fallos} de {len(trabajos)} fuentes fallaron.")
 
 

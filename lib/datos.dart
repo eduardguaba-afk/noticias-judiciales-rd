@@ -29,13 +29,17 @@ class Ficha {
   /// Una fila del archivo: [tribunal, número, fecha, ámbito, recurrente, recurrido, detalle, enlace].
   factory Ficha.deArchivo(List fila, List urls) {
     final [medio, numero, fecha, tema, rte, rdo, detalle, enlace] = fila.cast<String>();
-    final corte = enlace.indexOf('#');
+    final corte = enlace.indexOf('#'), juristeca = enlace.startsWith('@');
     final f = fecha.split('-').map(int.parse).toList();
     return Ficha._archivo(
       medio,
       '${numero.contains('SRES') ? 'Resolución' : 'Sentencia'} ${RegExp(r'^\d+$').hasMatch(numero) ? 'núm. ' : ''}$numero',
       // «3#1417» es la página 1417 del tercer documento de la lista.
-      corte > 0 ? '${urls[int.parse(enlace.substring(0, corte))]}#page=${enlace.substring(corte + 1)}' : enlace,
+      juristeca
+          ? 'https://juristeca.edu.do/base/domenj/documents/${enlace.substring(1)}'
+          : corte > 0
+          ? '${urls[int.parse(enlace.substring(0, corte))]}#page=${enlace.substring(corte + 1)}'
+          : enlace,
       tema,
       rte,
       rdo,
@@ -114,7 +118,7 @@ DateTime hoyRD() {
   return DateTime.utc(a.year, a.month, a.day);
 }
 
-List<Ficha> filtrar(List<Ficha> todas, {String texto = '', String? tema, String? medio, int? dias, int? ano, DateTime? hoy}) {
+List<Ficha> filtrar(Iterable<Ficha> todas, {String texto = '', String? tema, String? medio, int? dias, int? ano, DateTime? hoy}) {
   final palabras = palabrasDe(texto);
   final limite = dias == null ? null : (hoy ?? hoyRD()).subtract(Duration(days: dias - 1));
   return todas
@@ -191,6 +195,31 @@ Future<Archivo> abrirArchivo() async {
     final a = await _json('datos/archivo/$ano.json?v=$huella');
     return [for (final f in a['filas'] as List) Ficha.deArchivo(f as List, a['urls'] as List)];
   });
+}
+
+Future<Map<String, dynamic>> leerLeyes() => _json('datos/leyes.json');
+Future<Map<String, dynamic>> leerFallos() => _json('datos/fallos.json');
+
+/// Decisiones de juzgados, cortes y tribunales de 2024 en adelante, tomadas de la Juristeca. Son muchas: se traen por grupos.
+class Grupo {
+  Grupo(this.clave, this.nombre, this.meses);
+  final String clave, nombre;
+
+  /// [archivo, cantidad, huella] de cada mes, del más nuevo al más viejo.
+  final List meses;
+  int get cantidad => meses.fold(0, (s, m) => s + (m[1] as int));
+  Future<List<Ficha>> leer() async {
+    final partes = await Future.wait([for (final m in meses) _json('datos/juristeca/${m[0]}.json?v=${m[2]}')]);
+    return [
+      for (final j in partes)
+        for (final f in j['filas'] as List) Ficha.deArchivo(f as List, const []),
+    ];
+  }
+}
+
+Future<List<Grupo>> abrirGrupos() async {
+  final j = await _json('datos/juristeca/indice.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 3600000}');
+  return [for (final [c as String, n as String, m as List] in (j['grupos'] as List).cast<List>()) Grupo(c, n, m)];
 }
 
 Future<Datos> cargar() async {

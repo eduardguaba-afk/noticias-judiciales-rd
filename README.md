@@ -7,6 +7,8 @@ App web (Flutter) con sentencias, jurisprudencia y noticias judiciales de Repúb
 - **Sentencias**: lista pública del Tribunal Constitucional (se consulta cada 3 horas).
 - **Jurisprudencia**: índice de los PDF «Principales Decisiones» de la Suprema Corte de Justicia, desde 2025. Solo se publica un criterio
   si su texto aparece en la sentencia citada; los que no pasan esa comprobación se omiten.
+- **Leyes** y **Cómo fallan**: Juristeca, base oficial de la Escuela Nacional de la Judicatura (ficha y enlace, no el texto).
+- **Mi agenda**: audiencias, plazos y alertas; se guardan solo en el navegador de cada persona.
 - **Noticias**: Poder Judicial, TSE, ENJ, Ministerio Público, medios dominicanos y Google Noticias.
 - **Policía**: todo lo anterior que menciona a la Policía.
 - El buscador de sentencias de la Suprema Corte devolvía cero resultados el 28-12-2026. Se consulta en cada vuelta: si vuelve, sus
@@ -32,4 +34,5 @@ Repositorio público en GitHub con **Settings > Pages > Source: GitHub Actions**
   tiene). Desde 2025 la propia Corte oculta parte de los nombres; se respeta.
 - Tribunal Superior Administrativo: 1996 a 2024. Los documentos de 2023 y 2024 solo se abren desde su buscador, por número.
 - Tribunal Constitucional: 2012 a 2025; las de 2026 en adelante están en `noticias.json`.
+- Suprema Corte y TSA recientes que no están en boletines: ficha de la Juristeca, enlace guardado como `@número`.
 - `recolector/archivo.py` revisa cada 3 horas si hay boletines o sentencias nuevas y añade solo lo que falta.

@@ -53,6 +53,26 @@ class Pruebas(unittest.TestCase):
             self.assertEqual(len(r), 7)
             self.assertIn("https://a.do/2.pdf#1", {f[7] for f in r.values()})
 
+    def test_juristeca_no_junta_salas_ni_repite(self):
+        def tsa(sala, n, enlace):
+            return [f"TSA, {sala}", n, "2024-05-02", "Administrativo y tributario", "", "", "", enlace]
+
+        d = {a.clave(f): f for f in [tsa("Primera Sala", "030-2024-SSEN-00409", "u1"), tsa("Tercera Sala", "030-2024-SSEN-00409", "u2")]}
+        self.assertEqual(len(d), 2)
+        nuevas = [tsa("Primera Sala", "0030-2024-SSEN-00409", "@1"), tsa("Segunda Sala", "0030-2024-SSEN-00409", "@2")]
+        self.assertEqual(a.anadir_nuevas(d, nuevas), 1)
+        self.assertEqual(sorted(f[7] for f in d.values()), ["@2", "u1", "u2"])
+
+    def test_el_boletin_sustituye_a_la_ficha(self):
+        def scj(sala, n, dia, enlace):
+            return [f"SCJ, {sala}", n, f"2025-09-{dia}", "Penal", "", "", "", enlace]
+
+        filas = [scj("Segunda Sala", "SCJ-SS-25-0900", "30", "@1"), scj("Segunda Sala", "SCJ-SS-25-0900", "30", "https://x/b.pdf#3"),
+                 scj("Pleno", "10-2025", "04", "@2"), scj("Salas Reunidas", "10-2025", "18", "@3")]
+        with tempfile.TemporaryDirectory() as t:
+            a.guardar_archivo(Path(t), filas)
+            self.assertEqual(sorted(f[7] for f in a.leer_archivo(Path(t)).values()), ["@2", "@3", "https://x/b.pdf#3"])
+
 
 if __name__ == "__main__":
     unittest.main()

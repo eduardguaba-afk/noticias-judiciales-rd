@@ -27,6 +27,7 @@ jobs:
           pip install -q --break-system-packages pymupdf==1.28.2
           python3 recolector/test_recolectar.py
           python3 recolector/test_archivo.py
+          python3 recolector/test_juristeca.py
           python3 recolector/recolectar.py
       - name: Guardar el archivo de noticias
         run: |

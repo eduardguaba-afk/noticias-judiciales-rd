@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:noticias_judiciales/datos.dart';
+import 'package:noticias_judiciales/herramientas.dart';
 import 'package:noticias_judiciales/hechos.dart';
 import 'package:noticias_judiciales/main.dart';
 
@@ -72,6 +74,81 @@ List<String> amarillos(WidgetTester t) {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('agenda: añade una audiencia, la conserva y la borra', (t) async {
+    final l = await Libreta.abrir();
+    await initializeDateFormatting('es');
+    l.alertas['policia'] = 3;
+    String? visto;
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: Agenda(libreta: l, listo: true, contar: (_) => 5, alVer: (x) => visto = x),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('2 nuevas desde la última vez'), findsOneWidget);
+    await t.tap(find.text('policia'));
+    expect((visto, l.alertas['policia']), ('policia', 5));
+    await t.tap(find.text('Añadir audiencia o plazo'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), 'Caso Pérez');
+    await t.pump();
+    await t.tap(find.text('Guardar'));
+    await t.pumpAndSettle();
+    expect(find.text('Caso Pérez'), findsOneWidget);
+    expect((await Libreta.abrir()).fechas.single.$3, 'Caso Pérez');
+    await t.tap(find.byTooltip('Borrar'));
+    await t.pumpAndSettle();
+    expect((await Libreta.abrir()).fechas, isEmpty);
+  });
+
+  testWidgets('leyes y cómo fallan', (t) async {
+    Future<void> poner(Widget w) async {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: w)),
+        ),
+      );
+      await t.pumpAndSettle();
+    }
+
+    await poner(
+      Leyes(
+        leer: () async => {
+          'leyes': [
+            ['Ley núm. 590-16 Orgánica de la Policía Nacional', 2016, 'u'],
+            ['Ley núm. 5-23 de Comercio Marítimo', 2023, 'v'],
+          ],
+        },
+      ),
+    );
+    await t.enterText(find.byType(TextField), 'policia');
+    await t.pump();
+    expect(find.text('1 norma'), findsOneWidget);
+    expect(amarillos(t), ['Policía']);
+    await poner(
+      Fallos(
+        leer: () async => {
+          'nota': 'N.',
+          'salas': [
+            [
+              'Sala Uno',
+              'Penal',
+              40,
+              {'Rechaza': 30, 'Acoge': 10},
+            ],
+          ],
+          'jueces': [],
+        },
+      ),
+    );
+    expect(find.text('75 %'), findsOneWidget);
+  });
+
   setUpAll(() => initializeDateFormatting('es'));
 
   test('filtra por texto sin tildes, número, tema y fecha', () {
@@ -140,7 +217,15 @@ void main() {
     Datos datos() => Datos(veces++ == 0 ? lista.sublist(1) : lista, DateTime.utc(2026, 12, 28));
     await t.pumpWidget(
       MaterialApp(
-        home: Inicio(cargador: () async => datos(), archivador: archivo),
+        home: Inicio(
+          cargador: () async => datos(),
+          archivador: archivo,
+          agrupador: () async => [
+            Grupo('penal-2026', 'Penal 2026', [
+              ['penal-2026-12', 65686, 'x'],
+            ]),
+          ],
+        ),
       ),
     );
     await t.pumpAndSettle();
@@ -162,7 +247,15 @@ void main() {
 
       await t.pumpWidget(
         MaterialApp(
-          home: Inicio(cargador: () async => Datos(lista, DateTime.utc(2026, 12, 28)), archivador: archivo),
+          home: Inicio(
+            cargador: () async => Datos(lista, DateTime.utc(2026, 12, 28)),
+            archivador: archivo,
+            agrupador: () async => [
+              Grupo('penal-2026', 'Penal 2026', [
+                ['penal-2026-12', 65686, 'x'],
+              ]),
+            ],
+          ),
         ),
       );
       await t.pumpAndSettle();
