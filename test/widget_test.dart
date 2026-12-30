@@ -334,6 +334,7 @@ void main() {
       expect(find.byKey(const Key('buscador')), findsOneWidget);
       final agenda = find.descendant(of: find.byType(SliverToBoxAdapter), matching: find.text('Mi agenda'));
       await t.ensureVisible(agenda);
+      await t.pumpAndSettle();
       await t.tap(agenda);
       await t.pumpAndSettle();
       expect(find.text('Audiencias y plazos'), findsOneWidget);

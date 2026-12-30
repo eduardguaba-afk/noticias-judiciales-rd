@@ -22,19 +22,20 @@ Future<void> main() async {
   runApp(const App());
 }
 
-// Los mismos colores institucionales del monitor de noticias policiales.
-const azul = Color(0xFF003670), dorado = Color(0xFFFFCC00);
+// Blanco, dorado, casi negro y crema. El dorado va en fondos y líneas; para letras se usa el bronce, que sí se lee sobre blanco.
+const tinta = Color(0xFF222222), dorado = Color(0xFFD99B29), bronce = Color(0xFF875800), crema = Color(0xFFFAF5EF);
 
 ThemeData _tema() {
-  final c = ColorScheme.fromSeed(seedColor: azul).copyWith(
-    primary: azul,
-    secondaryContainer: azul,
-    onSecondaryContainer: Colors.white,
+  final c = ColorScheme.fromSeed(seedColor: dorado).copyWith(
+    primary: bronce,
+    onPrimary: Colors.white,
+    secondaryContainer: dorado,
+    onSecondaryContainer: tinta,
     surface: Colors.white,
-    surfaceContainer: const Color(0xFFF5F7FA),
-    onSurface: const Color(0xFF18202A),
-    onSurfaceVariant: const Color(0xFF55606E),
-    outlineVariant: const Color(0xFFDDE2E8),
+    surfaceContainer: crema,
+    onSurface: tinta,
+    onSurfaceVariant: const Color(0xFF636363),
+    outlineVariant: const Color(0xFFE6DDD0),
   );
   return ThemeData(colorScheme: c, scaffoldBackgroundColor: c.surface);
 }
@@ -247,7 +248,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => Title(
     title: _vista == _Vista.inicio ? 'Monitor judicial RD' : '${_vista.titulo} | Monitor judicial RD',
-    color: azul,
+    color: tinta,
     child: Scaffold(
       endDrawer: MenuLateral(secciones: _Vista.secciones, actual: _vista, alAbrir: _ir),
       body: SafeArea(
@@ -413,17 +414,14 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     _abrirArchivo();
   });
 
-  Widget _entrada(Datos d) => ColoredBox(
-    color: azul,
-    child: Column(
-      children: [
-        Ancho(
+  Widget _entrada(Datos d) => Stack(
+    children: [
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 48),
+        color: tinta,
+        child: Ancho(
           child: Entrada(
-            cifras: [
-              (d.de(Tipo.sentencia).length + (_archivo?.total ?? 0), 'sentencias'),
-              if (_normas > 0) (_normas, 'leyes y normas'),
-              (d.de(Tipo.jurisprudencia).length, 'criterios'),
-            ],
             alBuscar: (t) {
               _limpiar();
               final ley = pideLey(t);
@@ -432,13 +430,20 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
             },
           ),
         ),
-        const SizedBox(
-          height: 5,
-          width: double.infinity,
-          child: ColoredBox(color: dorado),
+      ),
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        child: Ancho(
+          child: Cifras([
+            (d.de(Tipo.sentencia).length + (_archivo?.total ?? 0), 'sentencias'),
+            if (_normas > 0) (_normas, 'leyes y normas'),
+            (d.de(Tipo.jurisprudencia).length, 'criterios'),
+          ]),
         ),
-      ],
-    ),
+      ),
+    ],
   );
 
   /// Franja con el título de cada sección.
@@ -459,7 +464,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                 children: [
                   Text(
                     _vista.titulo,
-                    style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700, color: azul),
+                    style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700, color: tinta),
                   ),
                   const SizedBox(height: 6),
                   Text(_vista.para, style: t.textTheme.bodyLarge),
@@ -468,7 +473,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                 ],
               ),
             ),
-            IconButton(onPressed: _recargar, color: azul, icon: const Icon(Icons.refresh), tooltip: 'Volver a cargar'),
+            IconButton(onPressed: _recargar, color: bronce, icon: const Icon(Icons.refresh), tooltip: 'Volver a cargar'),
           ],
         ),
       ),
@@ -656,7 +661,7 @@ class _Dia extends StatelessWidget {
             : hace == 1
             ? 'Ayer'
             : f[0].toUpperCase() + f.substring(1),
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: azul),
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: tinta),
       ),
     );
   }
@@ -696,7 +701,7 @@ class _FilaDecisionState extends State<_FilaDecision> {
           Marcado(
             f.titulo,
             widget.buscado,
-            style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.3, color: azul),
+            style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.3, color: bronce),
           ),
           const SizedBox(height: 4),
           Wrap(
@@ -999,7 +1004,7 @@ class _Miniatura extends StatelessWidget {
         child: Container(
           width: chico ? 96 : 144,
           height: chico ? 76 : 96,
-          color: const Color(0xFFE6EDF5),
+          color: const Color(0xFFF3E9DA),
           child: n.imagen.isEmpty
               ? icono
               // <img> del navegador: las fotos de otros sitios no permiten leerse desde Flutter.

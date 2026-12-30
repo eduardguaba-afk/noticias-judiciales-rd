@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
-    "theme_color": "#003670",
+    "theme_color": "#222222",
     "description": "Sentencias, jurisprudencia y noticias judiciales de República Dominicana.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,

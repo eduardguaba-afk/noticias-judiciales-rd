@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'main.dart' show Inicio, azul, departamento, dorado;
+import 'main.dart' show Inicio, bronce, departamento, dorado, tinta;
 
-const _claro = Color(0xFFC9D9EA);
+/// Texto secundario sobre fondo oscuro.
+const claro = Color(0xFFD9D3CA);
 
 /// Todo el sitio va alineado a este ancho.
 class Ancho extends StatelessWidget {
@@ -77,7 +78,9 @@ class Barra<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme, ancho = MediaQuery.sizeOf(context).width >= 1100;
     return Material(
-      color: azul,
+      color: Colors.white,
+      elevation: 3,
+      shadowColor: const Color(0x663B2A10),
       child: Ancho(
         child: SizedBox(
           height: ancho ? 76 : 64,
@@ -91,7 +94,7 @@ class Barra<T> extends StatelessWidget {
                     constraints: const BoxConstraints(maxWidth: 230),
                     child: Text(
                       departamento,
-                      style: t.titleSmall?.copyWith(color: dorado, fontWeight: FontWeight.w700, height: 1.25),
+                      style: t.titleSmall?.copyWith(color: tinta, fontWeight: FontWeight.w700, height: 1.25),
                     ),
                   ),
                 ),
@@ -122,7 +125,7 @@ class Barra<T> extends StatelessWidget {
                               child: Text(
                                 nombre,
                                 style: t.bodyMedium?.copyWith(
-                                  color: Colors.white,
+                                  color: v == actual ? bronce : tinta,
                                   fontWeight: v == actual ? FontWeight.w700 : FontWeight.w500,
                                 ),
                               ),
@@ -136,7 +139,7 @@ class Barra<T> extends StatelessWidget {
                 IconButton(
                   onPressed: () => Scaffold.of(context).openEndDrawer(),
                   tooltip: 'Menú',
-                  color: Colors.white,
+                  color: tinta,
                   iconSize: 28,
                   icon: const Icon(Icons.menu),
                 ),
@@ -157,6 +160,7 @@ class MenuLateral<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Drawer(
+    backgroundColor: Colors.white,
     shape: const RoundedRectangleBorder(),
     child: SafeArea(
       child: ListView(
@@ -177,7 +181,7 @@ class MenuLateral<T> extends StatelessWidget {
           for (final (v, nombre) in secciones)
             ListTile(
               title: Text(nombre),
-              titleTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(color: azul, fontWeight: FontWeight.w600),
+              titleTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(color: tinta, fontWeight: FontWeight.w600),
               selected: v == actual,
               selectedTileColor: Theme.of(context).colorScheme.surfaceContainer,
               onTap: () {
@@ -222,7 +226,7 @@ class Pie<T> extends StatelessWidget {
             onTap: abrir,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 7),
-              child: Text(nombre, style: t.bodyMedium?.copyWith(color: _claro)),
+              child: Text(nombre, style: t.bodyMedium?.copyWith(color: claro)),
             ),
           ),
       ],
@@ -243,7 +247,7 @@ class Pie<T> extends StatelessWidget {
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Text(x, style: t.bodyMedium?.copyWith(color: _claro, height: 1.45)),
+            child: Text(x, style: t.bodyMedium?.copyWith(color: claro, height: 1.45)),
           ),
       ],
     );
@@ -256,7 +260,7 @@ class Pie<T> extends StatelessWidget {
       margin: const EdgeInsets.only(top: 56),
       padding: const EdgeInsets.symmetric(vertical: 40),
       decoration: const BoxDecoration(
-        color: azul,
+        color: tinta,
         border: Border(top: BorderSide(color: dorado, width: 5)),
       ),
       child: Ancho(
