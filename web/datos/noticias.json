@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-30T14:11:44.424667+00:00",
-"tc_leido": "2026-12-30T14:11:44.424667+00:00",
+"actualizado": "2026-12-30T17:15:39.402880+00:00",
+"tc_leido": "2026-12-30T17:15:39.402880+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -10,6 +10,32 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "01597ebad3f0abe4d239",
+"tipo": "noticia",
+"titulo": "Cuando el código «29» se convierte en sentencia de muerte",
+"url": "https://eldia.com.do/cuando-el-codigo-29-se-convierte-en-sentencia-de-muerte/",
+"medio": "El Día",
+"resumen": "La reciente controversia entre el juez Raimundo Mejía y un comunicador, a raíz de una publicación en la que alega el uso de la expresión \"poner en 29″ tras una decisión vinculada al caso de Senasa, obliga a detenerse y…",
+"publicada": "2026-12-30T16:20:03+00:00",
+"tema": "Leyes y códigos",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/05/Dr.-Eduardo-Tavarez-Guerrero8-275x300.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "942bd1e022b824ef3e58",
+"tipo": "noticia",
+"titulo": "Prisión preventiva para hombre acusado de matar a su expareja",
+"url": "https://www.diariolibre.com/actualidad/justicia/2026/12/30/prision-preventiva-para-hombre-acusado-de-matar-a-su-expareja/3762163",
+"medio": "Diario Libre",
+"resumen": "El Juzgado de Atención Permanente de Santiago impuso tres meses de prisión preventiva a un hombre acusado de matar a tiros a su expareja y herir al actual compañero sentimental de la víctima durante un ataque ocurrido…",
+"publicada": "2026-12-30T11:14:00+00:00",
+"tema": "Medidas de coerción",
+"imagen": "https://resources.diariolibre.com/images/2026/12/30/prision-preventiva-para-hombre-acusado-de-matar-a-su-expareja-1d527771-focus-0-0-400-300.jpg",
+"criterio": "",
+"policial": false
+},
 {
 "id": "05f795d23be054acc660",
 "tipo": "noticia",
@@ -1217,6 +1243,19 @@
 "publicada": "2026-12-28T20:14:35+00:00",
 "tema": "Otras",
 "imagen": "https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/Guido-Gomez-Mazara-y-Justiniano-Montero-Montero-junto-a-personalidades-Foto-Prensa-Indotel.jpeg?fit=400%2C267&quality=100&ssl=1",
+"criterio": "",
+"policial": false
+},
+{
+"id": "431dd3fe9ff36f1e7e23",
+"tipo": "noticia",
+"titulo": "Colesdom evalúa acudir a organismos internacionales tras fallo del Tribunal Constitucional",
+"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPal9ReUcwTmN5OWpTSHNJYjNvb0FCMkJ5OW9JNW1fNy1RckRnRHlCcU5jOFREYjZ0UEMyLVp0NUJVNmJCbmluZmpucjRaYWJxRTg3ZGZ0aG5PV1BSUXNHN3dpREh1dkFzQXJ2YzM5MEFVREE1bWlTR193NU5qLWV0SlBiNkdVblM3aE5lLS1qbUxGRGVQLW84cl96d29ya01mcXVVQTM5Nkh5aGhFVUpSVFdsd3NwNktTZUhIei1yTkpkVDlnNnRsdg?oc=5",
+"medio": "Super Regional",
+"resumen": "",
+"publicada": "2026-12-28T20:00:26+00:00",
+"tema": "Tribunal Constitucional",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
