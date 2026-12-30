@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-30T17:15:39.402880+00:00",
-"tc_leido": "2026-12-30T17:15:39.402880+00:00",
+"actualizado": "2026-12-30T20:45:26.863541+00:00",
+"tc_leido": "2026-12-30T20:45:26.863541+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -10,6 +10,32 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "24b9828c2e3b673cc4dc",
+"tipo": "noticia",
+"titulo": "Caso Onco14: juez mantiene prisión preventiva y arresto domiciliario a dos imputados",
+"url": "https://eldia.com.do/juez-mantiene-prision-a-presunto-cabecilla-de-la-red-de-corrupcion-del-caso-onco14-y-arresto-domiciliario-a-su-expareja/",
+"medio": "El Día",
+"resumen": "Un juez del Juzgado de la Instrucción de Santiago ratificó las medidas de coerción impuestas a dos imputados de la estructura de corrupción del caso Onco14, por presunta sustracción de millones de pesos del Patronato…",
+"publicada": "2026-12-30T19:05:57+00:00",
+"tema": "Medidas de coerción",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/12/lawyer-holds-gavel-justice-and-Depositphotos_121588206_L-588x330-1-300x168.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "1cfd28438bb5c6b8dfee",
+"tipo": "noticia",
+"titulo": "Dictan tres meses de prisión preventiva a hombre acusado de matar a su expareja en Santiago",
+"url": "https://eldia.com.do/juez-dicta-tres-meses-de-prision-preventiva-a-hombre-imputado-de-matar-a-su-expareja-y-herir-a-otra-persona-en-santiago/",
+"medio": "El Día",
+"resumen": "Este artículo fue publicado originalmente en El Día . Un juez de la Oficina Judicial de Servicios de Atención Permanente de Santiago dictó tres meses de prisión preventiva como medida de coerción a Radhamés de la Rosa…",
+"publicada": "2026-12-30T18:59:00+00:00",
+"tema": "Medidas de coerción",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/12/images-12.webp",
+"criterio": "",
+"policial": false
+},
 {
 "id": "01597ebad3f0abe4d239",
 "tipo": "noticia",
@@ -254,6 +280,19 @@
 "publicada": "2026-12-29T17:10:17+00:00",
 "tema": "Corrupción administrativa",
 "imagen": "https://eldia.com.do/wp-content/uploads/2026/05/juez-caso-jet-set-300x170.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "a958cd81187417edf917",
+"tipo": "noticia",
+"titulo": "Ministerio Público investiga amenazas contra el juez Raymundo Mejía tras denuncia",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMHJWS244ckpZZ3hKMmlzUVA1UFJEOTdxd2sxYXVmUTVFTE9OSElFaUE1QmN6RHZENlk0cEpXZkZjTTBUUG80R2JuazVhT1NRbFJtdHFDcXlEN2VmT2JpLVVoNElySEJad01zYW0yeXVvcDFWU1ZYVXI2TF9FdFY3RFE5TGJfN09jYUJnaEV4VmJSZ0QtOHc0MDNIT0pTRk52QWxwYlBB?oc=5",
+"medio": "El Día",
+"resumen": "",
+"publicada": "2026-12-29T17:10:17+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
@@ -1208,6 +1247,19 @@
 "policial": false
 },
 {
+"id": "7ddba6301e2c76fb91d8",
+"tipo": "noticia",
+"titulo": "Habilitan conexión a internet gratuita en sedes judiciales del país",
+"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMmRHZF9RTmtWaFFiY2tVcUJvTTktMmEzekRXVDkxVDFFbXY2RS02a1VNTXl4TVVWVlVZN3UweS1od0ZDSnBTd0ZJRjFlbk1XaV9MOVJCRHZjUmJMRGR3d3FZNzlTNTRfbk15cUNheS1yTXBraloybDU4T3BhY2RybC1acXdPckFNZXRBTHpqSHN6OHA5Rm5Ka0tsNWZXbmZxekpEU2swa251QQ?oc=5",
+"medio": "Super Regional",
+"resumen": "",
+"publicada": "2026-12-28T21:00:21+00:00",
+"tema": "Otras",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
 "id": "828f052c9ed4c5fb4ee2",
 "tipo": "noticia",
 "titulo": "Condenan a 20 años de prisión a joven por robo agravado en Hato Mayor",
@@ -1243,6 +1295,19 @@
 "publicada": "2026-12-28T20:14:35+00:00",
 "tema": "Otras",
 "imagen": "https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/Guido-Gomez-Mazara-y-Justiniano-Montero-Montero-junto-a-personalidades-Foto-Prensa-Indotel.jpeg?fit=400%2C267&quality=100&ssl=1",
+"criterio": "",
+"policial": false
+},
+{
+"id": "36d968ba5873516b0afc",
+"tipo": "noticia",
+"titulo": "Condenan a 20 años de prisión a dos hombres por robos a mano armada",
+"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONUdtSXVkaTZkekNPTFFfY0FfUmY5dF8zbVV5M2kzNTVIOHFfNHhhczgtVWUydWNJQUxsWUctejlFcFVvRUM4RWNiWTZhSEgtSlIxaC10UDVpcXFHQk1OWi1SeG00a0FJUTFRdWVsRFN2eTBoZGdBV25PMHdZeEo5OXpEd3NqR3hWOUZldEs0dVgydkFodkhpdjVwZXJWdjZQYzFlQUlOd01rSTdJQU5WLUdPWdIBswFBVV95cUxONUdtSXVkaTZkekNPTFFfY0FfUmY5dF8zbVV5M2kzNTVIOHFfNHhhczgtVWUydWNJQUxsWUctejlFcFVvRUM4RWNiWTZhSEgtSlIxaC10UDVpcXFHQk1OWi1SeG00a0FJUTFRdWVsRFN2eTBoZGdBV25PMHdZeEo5OXpEd3NqR3hWOUZldEs0dVgydkFodkhpdjVwZXJWdjZQYzFlQUlOd01rSTdJQU5WLUdPWQ?oc=5",
+"medio": "Acento",
+"resumen": "",
+"publicada": "2026-12-28T20:00:29+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
