@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-30T06:10:17.784217+00:00",
+"actualizado": "2026-12-30T08:29:38.166660+00:00",
 "tc_leido": "2026-12-30T06:10:17.784217+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -37,6 +37,32 @@
 "policial": false
 },
 {
+"id": "c2ba7144f98d6e9890ef",
+"tipo": "noticia",
+"titulo": "MP deposita acusación formal contra Santiago Hazim y demás imputados en caso SeNaSa",
+"url": "https://elnuevodiario.com.do/mp-deposita-acusacion-formal-contra-santiago-hazim-y-demas-imputados-en-caso-senasa/",
+"medio": "El Nuevo Diario",
+"resumen": "EL NUEVO DIARIO, SANTO DOMINGO. – El Ministerio Público depositó formalmente este martes la acusación contra Santiago Marcelo F. Hazim Albainy y otros siete imputados en el caso de corrupción administrativa relacionado…",
+"publicada": "2026-12-30T03:26:30+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/Ministerio-Publico-deposita-acusacion-contra-Hazim-y-demas-imputados-en-caso-SeNaSa.jpg.jpeg?fit=400%2C340&quality=100&ssl=1",
+"criterio": "",
+"policial": false
+},
+{
+"id": "d0b818ad2f17a86034ea",
+"tipo": "noticia",
+"titulo": "Caso SeNaSa: el Ministerio Público pide juicio y decomiso de bienes",
+"url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5SWXZNUHZ3TTNsMjZUZTVoT0xaelJZR21sWW12RkV6VWlwRFVhN09sUno1MVpqZDRoOE9Rem5qZmQwSFp1VE5nN1NDVFZEc2xyQnpnOHZJVV93Q09GMlBQS1dzNA?oc=5",
+"medio": "noticia.do",
+"resumen": "",
+"publicada": "2026-12-30T02:24:36+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
 "id": "47beae599c07497e31f1",
 "tipo": "noticia",
 "titulo": "Pepca solicita enviar a juicio a Santiago Hazim y otros siete imputados por caso SeNaSa",
@@ -59,6 +85,19 @@
 "publicada": "2026-12-30T00:02:00+00:00",
 "tema": "Ministerio Público",
 "imagen": "https://resources.diariolibre.com/images/2026/12/30/imagen-el-ingreso-real-per-capita-del-hogar-fue-de-rd144868-en-2025-4d9bb361-focus-0-0-896-504-d05d6f41-focus-0-0-400-300.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "94c1ce403af2fc8b5f65",
+"tipo": "noticia",
+"titulo": "Juez presenta denuncia contra Ramón Tolentino ante Ministerio Público",
+"url": "https://www.diariolibre.com/actualidad/justicia/2026/12/30/juez-presenta-denuncia-contra-ramon-tolentino-ante-ministerio-publico/3761556",
+"medio": "Diario Libre",
+"resumen": "El juez Raymundo Mejía presentó el pasado lunes una denuncia ante el Ministerio Público contra el comunicador Ramón Tolentino , luego de que este difundiera su imagen acompañada del reloj que suele emplear para señalar…",
+"publicada": "2026-12-30T00:01:00+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "https://resources.diariolibre.com/images/2026/12/29/juez-presenta-denuncia-contra-ramon-tolentino-ante-ministerio-publico-75ab1742-focus-0-0-400-300.jpg",
 "criterio": "",
 "policial": false
 },
@@ -98,19 +137,6 @@
 "publicada": "2026-12-29T23:10:45+00:00",
 "tema": "Corrupción administrativa",
 "imagen": "https://proceso.com.do/wp-content/uploads/2026/12/IMG-20261229-WA0079-367x215.jpg",
-"criterio": "",
-"policial": false
-},
-{
-"id": "c2ba7144f98d6e9890ef",
-"tipo": "noticia",
-"titulo": "MP deposita acusación formal contra Santiago Hazim y demás imputados en caso SeNaSa",
-"url": "https://elnuevodiario.com.do/mp-deposita-acusacion-formal-contra-santiago-hazim-y-demas-imputados-en-caso-senasa/",
-"medio": "El Nuevo Diario",
-"resumen": "EL NUEVO DIARIO, SANTO DOMINGO. – El Ministerio Público depositó formalmente este martes la acusación contra Santiago Marcelo F. Hazim Albainy y otros siete imputados en el caso de corrupción administrativa relacionado…",
-"publicada": "2026-12-29T22:56:30+00:00",
-"tema": "Corrupción administrativa",
-"imagen": "https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/Ministerio-Publico-deposita-acusacion-contra-Hazim-y-demas-imputados-en-caso-SeNaSa.jpg.jpeg?fit=400%2C340&quality=100&ssl=1",
 "criterio": "",
 "policial": false
 },
