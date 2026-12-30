@@ -6,7 +6,7 @@
   import { agrupar, porImportancia } from '../lib/hechos';
   import { archivo, datos, leer } from '../lib/estado.svelte';
   import { revelar } from '../lib/movimiento';
-  import { enlace, ir } from '../lib/ruta.svelte';
+  import { buscar, enlace } from '../lib/ruta.svelte';
   import { SECCIONES } from '../lib/secciones';
   import { diaMes, miles } from '../lib/textos';
   import Esqueleto from '../piezas/Esqueleto.svelte';
@@ -19,7 +19,6 @@
   leer('leyes').then((j) => (normas = j.leyes.length + j.policia.length), () => {});
   archivo.indice().catch(() => {});
 
-  const buscar = (q: string) => q.trim() && ir(pideLey(q) ? 'leyes' : 'sentencias', { q: q.trim() });
   // Lo más importante de los últimos tres días que tenga foto.
   const destacadas = $derived(
     datos.fase === 'listo' ? porImportancia(agrupar(datos.noticias.filter((f) => f.imagen && f.publicada > hoyRD() - 2 * DIA))).slice(0, 3) : [],

@@ -37,23 +37,17 @@ mark { background: #ffeb3b; color: #18202a; font-weight: 700; }
 /* Barra y menú */
 .barra { position: sticky; top: 0; z-index: 10; background: #fff; transition: box-shadow .2s; view-transition-name: barra; }
 .barra.sombra { box-shadow: 0 2px 8px #3b2a1033; }
-.barra .ancho { display: flex; align-items: center; justify-content: space-between; height: var(--barra); }
-.marca { display: flex; align-items: center; gap: 12px; max-width: 262px; font-size: .875rem; font-weight: 700; line-height: 1.25; }
-.barra nav { display: none; }
+.arriba { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
+.marca { display: flex; align-items: center; gap: 12px; max-width: 270px; font-size: .875rem; font-weight: 700; line-height: 1.25; }
+.marca small, .arriba .buscador, .agendar, .menu { display: none; }
 .abre-menu { margin-right: -8px; }
-.barra nav ul { display: flex; }
-.barra nav a { position: relative; display: flex; align-items: center; height: var(--barra); padding-inline: 11px; font-size: .9375rem; font-weight: 500; transition: color .15s; }
-.barra nav a::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: var(--dorado); transform: scaleX(0); transition: transform .25s var(--sale); }
-/* Al cambiar de sección, la línea dorada viaja de un nombre al otro. */
-.barra nav a[aria-current]::after { view-transition-name: linea; }
-.barra nav a[aria-current] { color: var(--bronce); font-weight: 700; }
-.barra nav a[aria-current]::after { transform: none; }
 .lateral { margin: 0 0 0 auto; width: min(304px, 85vw); height: 100dvh; max-height: none; padding: 0; border: 0; background: #fff; color: inherit; transform: translateX(100%); transition: transform .25s var(--sale), overlay .25s allow-discrete, display .25s allow-discrete; }
 .lateral[open] { transform: none; }
 @starting-style { .lateral[open] { transform: translateX(100%); } }
 .lateral > div { min-height: 100%; padding-block: 8px; }
 .lateral .icono { margin: 0 8px 0 auto; }
-.lateral a { display: block; padding: 13px 16px; font-weight: 600; }
+.lateral a { display: flex; align-items: center; gap: 14px; padding: 13px 16px; font-weight: 600; }
+.lateral a svg { color: var(--bronce); }
 .lateral a[aria-current] { background: var(--crema); color: var(--bronce); }
 dialog::backdrop { background: #0008; opacity: 0; transition: opacity .2s, overlay .2s allow-discrete, display .2s allow-discrete; }
 dialog[open]::backdrop { opacity: 1; }
@@ -280,9 +274,9 @@ footer :focus-visible { outline-color: var(--dorado); }
   .tomos a:hover { transform: translateY(-3px); }
   .mas:hover { text-decoration: underline; text-underline-offset: 3px; }
   .icono:hover, .acciones button:hover:enabled, .acciones a:hover, .simple:hover { background: #87580014; }
-  .barra nav a:hover { color: var(--bronce); }
-  .barra nav a:hover::after { transform: scaleX(.5); }
-  .barra nav a[aria-current]:hover::after { transform: none; }
+  .menu a:hover, .menu a:hover svg { color: var(--bronce); }
+  .menu a:not([aria-current]):hover::after { transform: scaleX(.5); }
+  .agendar:hover { background: var(--tinta); color: #fff; }
   .tarjetas a:hover { transform: translateY(-4px); box-shadow: 0 14px 32px #3b2a1033; }
   .tarjetas a:hover > svg { transform: translateX(5px); }
   .entrada form button:hover { transform: scale(1.06); }
@@ -346,10 +340,30 @@ footer :focus-visible { outline-color: var(--dorado); }
   .dos-columnas { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; }
 }
 @media (min-width: 1100px) {
-  :root { --barra: 76px; }
-  .barra nav { display: block; }
+  /* Dos niveles: al bajar, el nombre se va con la página y el menú se queda fijo. */
+  :root { --barra: 54px; --arriba: 88px; }
+  .barra { top: calc(-1 * var(--arriba)); }
+  .arriba { height: var(--arriba); }
+  .marca { flex: 1; max-width: none; gap: 16px; font-family: var(--serif); font-size: 1.1875rem; }
+  .marca .emblema { width: 48px; height: 48px; }
+  .marca small { display: block; margin-top: 2px; color: var(--gris); font: 400 .875rem/1.3 'Roboto Variable', Roboto, sans-serif; }
+  .arriba .buscador { display: flex; width: 280px; height: 44px; border-color: var(--linea); border-radius: 22px; background: var(--crema); }
+  .agendar { display: flex; align-items: center; gap: 8px; height: 44px; padding-inline: 20px; border: 1px solid var(--tinta); border-radius: 22px; font-weight: 600; transition: background .15s, color .15s; }
+  .agendar[aria-current] { background: var(--tinta); color: #fff; }
   .abre-menu { display: none; }
+  .menu { display: block; height: var(--barra); border-block: 1px solid var(--linea); }
+  .menu ul { display: flex; justify-content: space-between; margin-inline: -12px; }
+  .menu a { position: relative; display: flex; align-items: center; gap: 8px; height: calc(var(--barra) - 2px); padding-inline: 12px; font-size: .9375rem; font-weight: 500; white-space: nowrap; transition: color .15s; }
+  .menu svg { color: var(--gris); transition: color .15s; }
+  .menu a::after { content: ''; position: absolute; inset: auto 0 -1px; height: 4px; background: var(--dorado); transform: scaleX(0); transition: transform .25s var(--sale); }
+  .menu a[aria-current] { color: var(--bronce); font-weight: 700; }
+  .menu a[aria-current] svg { color: var(--bronce); }
+  /* Al cambiar de sección, la línea dorada viaja de un nombre al otro. */
+  .menu a[aria-current]::after { transform: none; view-transition-name: linea; }
 }
+/* Monitores grandes: más ancho y letra un poco mayor. */
+@media (min-width: 1280px) { .ancho { max-width: 1272px; } }
+@media (min-width: 1700px) { :root { font-size: 17px; } .ancho { max-width: 1432px; } }
 @media (max-width: 599px) { .tarjetas a > svg { display: none; } }
 @media (max-width: 959px) { .ultimas li:nth-child(n + 4) { display: none; } }
 

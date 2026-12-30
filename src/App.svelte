@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { mdiArrowUp, mdiClose, mdiMenu, mdiRefresh, mdiScaleBalance } from '@mdi/js';
+  import { mdiArrowUp, mdiCalendarText, mdiClose, mdiMagnify, mdiMenu, mdiRefresh, mdiScaleBalance } from '@mdi/js';
   import { fade, fly } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
   import { archivo, aviso, datos, versionNueva } from './lib/estado.svelte';
-  import { enlace, ruta, vigilarRuta } from './lib/ruta.svelte';
+  import { buscar, enlace, ruta, vigilarRuta } from './lib/ruta.svelte';
   import { DEPARTAMENTO, FUENTES, SECCIONES, SITIO } from './lib/secciones';
   import { diaMes, hora } from './lib/textos';
   import Icono from './piezas/Icono.svelte';
@@ -17,6 +17,7 @@
   const s = $derived(SECCIONES.find((x) => x.id === ruta.vista)!);
   let menu: HTMLDialogElement;
   let y = $state(0);
+  let texto = $state('');
   const ms = $derived(prefersReducedMotion.current ? 0 : 200);
 
   vigilarRuta();
@@ -46,24 +47,30 @@
 <svelte:window bind:scrollY={y} />
 <svelte:head><title>{ruta.vista === 'inicio' ? SITIO : `${s.titulo} | ${SITIO}`}</title></svelte:head>
 
-{#snippet enlaces(alPulsar?: () => void)}
-  {#each SECCIONES as x (x.id)}<li><a href={enlace(x.id)} aria-current={x.id === ruta.vista ? 'page' : undefined} onclick={alPulsar}>{x.menu}</a></li>{/each}
+{#snippet enlaces(secciones: readonly (typeof SECCIONES)[number][], iconos = false, alPulsar?: () => void)}
+  {#each secciones as x (x.id)}<li><a href={enlace(x.id)} aria-current={x.id === ruta.vista ? 'page' : undefined} onclick={alPulsar}>{#if iconos}<Icono d={x.icono} t={20} />{/if}{x.menu}</a></li>{/each}
 {/snippet}
 
 <button type="button" class="saltar" onclick={() => document.querySelector<HTMLElement>('main h1')?.focus()}>Saltar al contenido</button>
 <div class={['barra', { sombra: y > 4 }]}>
-  <div class="ancho">
-    <a class="marca" href={enlace('inicio')}><span class="emblema"><Icono d={mdiScaleBalance} t={24} /></span><span>{DEPARTAMENTO}</span></a>
-    <nav aria-label="Secciones"><ul>{@render enlaces()}</ul></nav>
+  <div class="ancho arriba">
+    <a class="marca" href={enlace('inicio')}><span class="emblema"><Icono d={mdiScaleBalance} t={26} /></span><span>{DEPARTAMENTO}<small>{SITIO}</small></span></a>
+    {#if !['inicio', 'sentencias', 'leyes'].includes(ruta.vista)}
+      <form class="buscador" role="search" onsubmit={(e) => { e.preventDefault(); buscar(texto); texto = ''; }}>
+        <Icono d={mdiMagnify} t={20} /><input type="search" enterkeyhint="search" autocomplete="off" aria-label="Buscar en todo el sitio" placeholder="Nombre, sentencia o ley" bind:value={texto} />
+      </form>
+    {/if}
+    <a class="agendar" href={enlace('agenda')} aria-current={ruta.vista === 'agenda' ? 'page' : undefined}><Icono d={mdiCalendarText} t={20} />Mi agenda</a>
     <button type="button" class="icono abre-menu" aria-label="Menú" aria-haspopup="dialog" onclick={() => menu.showModal()}><Icono d={mdiMenu} t={28} /></button>
   </div>
+  <div class="menu"><nav class="ancho" aria-label="Secciones"><ul>{@render enlaces(SECCIONES.filter((x) => x.id !== 'agenda'), true)}</ul></nav></div>
 </div>
 <!-- Tocar fuera del menú lo cierra; con el teclado se cierra con Escape. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <dialog bind:this={menu} class="lateral" aria-label="Menú" onclick={(e) => e.target === menu && menu.close()}>
   <div>
     <button type="button" class="icono" aria-label="Cerrar el menú" onclick={() => menu.close()}><Icono d={mdiClose} /></button>
-    <nav aria-label="Secciones"><ul>{@render enlaces(() => menu.close())}</ul></nav>
+    <nav aria-label="Secciones"><ul>{@render enlaces(SECCIONES, true, () => menu.close())}</ul></nav>
   </div>
 </dialog>
 
@@ -99,7 +106,7 @@
       <p>Lee siempre el documento completo antes de citarlo y confirma si la norma sigue vigente. Los nombres aparecen como los publicó cada tribunal.</p>
       <p>Los titulares y las fotos pertenecen a cada medio. Una noticia sobre un arresto o una acusación no prueba culpabilidad.</p>
     </section>
-    <nav aria-labelledby="pie-secciones"><h3 id="pie-secciones">Secciones</h3><ul>{@render enlaces()}</ul></nav>
+    <nav aria-labelledby="pie-secciones"><h3 id="pie-secciones">Secciones</h3><ul>{@render enlaces(SECCIONES)}</ul></nav>
     <nav aria-labelledby="pie-fuentes"><h3 id="pie-fuentes">Fuentes oficiales</h3><ul>{#each FUENTES as [n, u] (u)}<li><a href={u} target="_blank" rel="noopener">{n}</a></li>{/each}</ul></nav>
   </div>
 </footer>

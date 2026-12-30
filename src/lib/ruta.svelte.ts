@@ -1,4 +1,5 @@
 import { flushSync, tick } from 'svelte';
+import { pideLey } from './datos';
 import { SECCIONES, type Vista } from './secciones';
 
 /** Lo que se está viendo: sección, búsqueda y filtros. Todo va en la dirección, así se puede compartir y «Atrás» lo recuerda. */
@@ -45,6 +46,11 @@ export function filtrarPor(cambios: Partial<Omit<Ruta, 'vista'>>) {
 
 export const ir = (vista: Vista, filtros?: Partial<Omit<Ruta, 'vista'>>) => {
   location.hash = enlace(vista, filtros);
+};
+
+/** Desde cualquier buscador general: las leyes van a Leyes y lo demás a Sentencias. */
+export const buscar = (q: string) => {
+  if (q.trim()) ir(pideLey(q) ? 'leyes' : 'sentencias', { q: q.trim() });
 };
 
 /** Cuántas filas y qué altura tenía cada página, para volver al mismo punto con «Atrás». */
