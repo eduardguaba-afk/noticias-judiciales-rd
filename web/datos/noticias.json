@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-30T20:45:26.863541+00:00",
+"actualizado": "2026-12-30T22:54:36.056210+00:00",
 "tc_leido": "2026-12-30T20:45:26.863541+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,32 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "520bacb3486e762d74d6",
+"tipo": "noticia",
+"titulo": "Tribunal ratifica medidas de coerción a imputados a partir de la Operación Onco14",
+"url": "https://pgr.gob.do/tribunal-ratifica-medidas-de-coercion-a-imputados-a-partir-de-la-operacion-onco14/",
+"medio": "Ministerio Público",
+"resumen": "Héctor Antonio Lora Cruceta y Dilcia Isabel Vargas Sánchez deberán seguir en prisión preventiva y arresto domiciliario SANTO DOMINGO (República Dominicana). – Al responder a la solicitud del Ministerio Público, la…",
+"publicada": "2026-12-30T22:54:32+00:00",
+"tema": "Medidas de coerción",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "6d8062e2f91bdf1b3fa9",
+"tipo": "noticia",
+"titulo": "Prisión preventiva a acusado de feminicidio en Navarrete; familiares denuncian negligencia",
+"url": "https://cdn.com.do/nacionales/regionales/dictan-tres-meses-de-prision-preventiva-a-acusado-de-feminicidio-en-navarrete/",
+"medio": "CDN",
+"resumen": "Un tribunal impuso tres meses de prisión preventiva al acusado de matar a tiros a su expareja y herir al compañero de ella en Navarrete.",
+"publicada": "2026-12-30T20:53:27+00:00",
+"tema": "Medidas de coerción",
+"imagen": "https://cdn.com.do/wp-content/uploads/2026/12/Prision-preventiva-a-acusado-de-feminicidio--480x270.webp",
+"criterio": "",
+"policial": false
+},
 {
 "id": "24b9828c2e3b673cc4dc",
 "tipo": "noticia",
@@ -33,6 +59,32 @@
 "publicada": "2026-12-30T18:59:00+00:00",
 "tema": "Medidas de coerción",
 "imagen": "https://eldia.com.do/wp-content/uploads/2026/12/images-12.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "8535bed09d6a6765f32f",
+"tipo": "noticia",
+"titulo": "Oncológico de Santiago: juez mantiene medidas a dos imputados",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9sTks2MEtaRjN3QktZYXhDUDV6QnJucktCVnh2TjBNUXVlb0N4OTBqMjRQcHhnbTdLVGpEN1RtN1V4dmtyNEI3VkxaeTVnWi1LZnpiWnlIY2tFdmM0eGNGMElNdExGNENQQmc?oc=5",
+"medio": "noticia.do",
+"resumen": "",
+"publicada": "2026-12-30T18:02:35+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "a82669bfe7eef18713b1",
+"tipo": "noticia",
+"titulo": "Condenan matrimonio por mantener a 84 perros en la miseria",
+"url": "https://www.diariolibre.com/mundo/europa/2026/12/30/condenan-matrimonio-por-mantener-a-84-perros-en-la-miseria/3762536",
+"medio": "Diario Libre",
+"resumen": "Un tribunal británico condenó este miércoles a un matrimonio a penas de prisión en suspenso por delitos contra el bienestar animal por mantener a 84 perros en condiciones de insalubridad extrema. La organización…",
+"publicada": "2026-12-30T17:53:00+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "https://resources.diariolibre.com/images/2026/12/18/condena-de-30-anos-por-violencia-de-genero-en-caso-de-german-87bff943-focus-0-0-400-300.jpg",
 "criterio": "",
 "policial": false
 },
@@ -292,6 +344,19 @@
 "resumen": "",
 "publicada": "2026-12-29T17:10:17+00:00",
 "tema": "Juicios y audiencias",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "07e0e264bf3926dbd9fb",
+"tipo": "noticia",
+"titulo": "República Dominicana | Indotel lleva internet gratuito a cuatro sedes judiciales del país",
+"url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTFRCTnVVM0FrVTNWTWdSWXRSRG5VcVkyQUJoZ1ZWaXJIVVYtbm1MZWQxcmFycERzSE90TGd1U2tyd0JfcmhmOUxJQXFzanUxV1BvWG9vcDVxQ0R2YXZQZExBd0NNdUJfRG5RZWRxODFZWk1xLTRaTmdYOGhKUUJ4NHhFNVVGNDJDd0Y4YnYwYWxOajFGZm84?oc=5",
+"medio": "DPL News",
+"resumen": "",
+"publicada": "2026-12-29T16:54:29+00:00",
+"tema": "Otras",
 "imagen": "",
 "criterio": "",
 "policial": false
@@ -1203,6 +1268,19 @@
 "resumen": "",
 "publicada": "2026-12-28T23:01:16+00:00",
 "tema": "Condenas y absoluciones",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "979d94f2769ef3f58887",
+"tipo": "noticia",
+"titulo": "Usuarios del sistema de justicia tendrán acceso gratuito a internet en sedes judiciales",
+"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRmRXblVVLUJpWE10WHMxcGdQOFVBZ2o2SWl0SmNxTUdnM25lR3EzRkdXMHBadEdDUk4zSmcwbkZFTkpYN3pobDRvZHdMdUdkTkplUXItWlRfXzVIcml5UUo0dlRoRHVkOG94SHR1b0dJZzdyZVpuTlBLcE9Ia2swRDIyQTM5WTNackVVSzF0ZG05T3MzcERwLWl4RDMyc1BCMGdJSEIwM2VVWXQzeXN3UWowcnN6Q3pJN0VLck9PeG5oWjAzcHlZVnJEUDI?oc=5",
+"medio": "El Atlantico",
+"resumen": "",
+"publicada": "2026-12-28T22:28:12+00:00",
+"tema": "Otras",
 "imagen": "",
 "criterio": "",
 "policial": false
