@@ -7,9 +7,25 @@ class Hecho {
   Hecho(this.notas);
   final List<Ficha> notas;
 
+  /// Suma por cobertura, por mencionar al director y por el tema de más peso.
+  late final int puntos =
+      min(notas.map((n) => n.medio).toSet().length - 1, 5) * 3 +
+      (notas.any((n) => n.sobreDirector) ? 3 : 0) +
+      notas.map((n) => pesoTema[n.tema] ?? 0).reduce(max);
+  bool get importante => puntos >= 6;
+
   /// La nota que representa al hecho: la más nueva con foto o, si ninguna tiene, la más nueva.
   static Ficha portada(List<Ficha> notas) => notas.firstWhere((n) => n.imagen.isNotEmpty, orElse: () => notas.first);
 }
+
+const pesoTema = {
+  'Muertes y uso de la fuerza': 6,
+  'Agentes muertos o heridos': 6,
+  'Corrupción y disciplina': 6,
+  'Corrupción administrativa': 4,
+  'Reforma y formación': 4,
+  'Nombramientos': 4,
+};
 
 const _vacias = {
   'de', 'del', 'la', 'el', 'los', 'las', 'un', 'una', 'en', 'y', 'a', 'al', 'por', 'para', 'con', 'que', 'se', 'su',
@@ -79,3 +95,10 @@ List<(Hecho, List<Ficha>)> visibles(List<Hecho> hechos, Set<Ficha> filtradas) =>
   for (final h in hechos)
     if (h.notas.where(filtradas.contains).toList() case final v when v.isNotEmpty) (h, v),
 ]..sort((a, b) => b.$2.first.publicada.compareTo(a.$2.first.publicada));
+
+/// Solo los hechos importantes, de mayor a menor peso.
+List<(Hecho, List<Ficha>)> porImportancia(List<(Hecho, List<Ficha>)> xs) =>
+    xs.where((x) => x.$1.importante).toList()..sort((a, b) {
+      final p = b.$1.puntos - a.$1.puntos;
+      return p != 0 ? p : b.$2.first.publicada.compareTo(a.$2.first.publicada);
+    });

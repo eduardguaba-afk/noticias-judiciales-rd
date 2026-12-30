@@ -269,6 +269,51 @@ void main() {
     expect(find.text('Tribunal aplaza audiencia'), findsOneWidget);
   });
 
+  Map<String, dynamic> nota(String t, String url, int hora, {String tema = 'Otras', bool? dir, String medio = 'CDN'}) => {
+    'tipo': 'noticia', 'titulo': t, 'url': url, 'medio': medio, 'tema': tema, 'sobre_director': ?dir,
+    'publicada': hoyRD().add(Duration(hours: 4 + hora)).toIso8601String(), //
+  };
+
+  testWidgets('Noticias une policiales y judiciales sin repetir', (t) async {
+    pantalla(t, 360);
+    final unidas = unir(
+      [nota('Corte confirma condena', 'https://a.do/1', 1), nota('Juicio al exagente', 'https://a.do/2', 2)],
+      [
+        nota('Juicio al exagente', 'https://a.do/2', 2, dir: false),
+        nota('Director visita Santiago', 'https://a.do/3', 3, dir: true, tema: 'Institucional y otras'),
+        nota('Muere hombre en operativo', 'https://a.do/4', 4, dir: false, tema: 'Muertes y uso de la fuerza'),
+      ],
+    );
+    expect(unidas.length, 4);
+    final director = Director.deJson({'nombre': 'Ana Paz', 'rango': 'General', 'desde': '2026-08-16', 'decreto': '557-26'});
+    await t.pumpWidget(
+      MaterialApp(
+        home: Inicio(
+          cargador: () async => Datos([for (final x in unidas) Ficha.deJson(x)], hoyRD(), director: director),
+          archivador: archivo,
+          agrupador: () async => const [],
+          ruta: '/noticias',
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    const titulos = ['Corte confirma condena', 'Juicio al exagente', 'Director visita Santiago', 'Muere hombre en operativo'];
+    Future<void> ver(String clase, List<int> cuales) async {
+      await t.tap(find.descendant(of: find.byKey(const Key('clases')), matching: find.text(clase)));
+      await t.pumpAndSettle();
+      for (final (i, x) in titulos.indexed) {
+        expect(find.text(x), cuales.contains(i) ? findsOneWidget : findsNothing, reason: '$clase: $x');
+      }
+    }
+
+    await ver('Todas', [0, 1, 2, 3]);
+    await ver('Policiales', [1, 2, 3]);
+    await ver('Judiciales', [0, 1]);
+    await ver('Director de la Policía', [2]);
+    expect(find.textContaining('Ana Paz', findRichText: true), findsWidgets);
+    await ver('Importantes', [3]);
+  });
+
   testWidgets('cada sección tiene su dirección y «Atrás» vuelve a la anterior', (t) async {
     pantalla(t, 1200);
     final rutas = <String>[];
@@ -283,14 +328,14 @@ void main() {
     );
     await t.pumpWidget(sitio('/policia'));
     await t.pumpAndSettle();
-    expect(find.text('Decisiones y noticias que mencionan a la Policía.'), findsOneWidget);
+    expect(find.text('Decisiones de los tribunales que mencionan a la Policía.'), findsOneWidget);
     await t.tap(find.text('Noticias').first);
     await t.pumpAndSettle();
     expect(rutas, ['/noticias']);
     await t.pumpWidget(sitio('/noticias'));
     await t.pumpWidget(sitio('/policia'));
     await t.pumpAndSettle();
-    expect(find.text('Decisiones y noticias que mencionan a la Policía.'), findsOneWidget);
+    expect(find.text('Decisiones de los tribunales que mencionan a la Policía.'), findsOneWidget);
     await t.pumpWidget(sitio('/no-existe'));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('buscador')), findsOneWidget);

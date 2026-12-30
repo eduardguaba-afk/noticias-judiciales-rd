@@ -70,8 +70,8 @@ enum _Vista {
     Icons.format_quote,
   ),
   fallos('Cómo fallan', 'Cómo fallan', 'Qué decide cada sala y cada juez, en porcentajes.', Icons.balance),
-  policia('Policía', 'Policía', 'Decisiones y noticias que mencionan a la Policía.', Icons.local_police),
-  noticias('Noticias', 'Noticias', 'Lo que publican los tribunales y la prensa.', Icons.newspaper),
+  policia('Policía', 'Policía', 'Decisiones de los tribunales que mencionan a la Policía.', Icons.local_police),
+  noticias('Noticias', 'Noticias', 'Policiales y judiciales, de la prensa y de las instituciones.', Icons.newspaper),
   agenda('Mi agenda', 'Mi agenda', 'Tus audiencias, plazos y alertas, solo en tu dispositivo.', Icons.event_note),
   resumen('Resumen', 'Resumen', 'Los temas y materias que más se repiten.', Icons.bar_chart);
 
@@ -82,6 +82,25 @@ enum _Vista {
   String get ruta => this == inicio ? '/' : '/$name';
   static _Vista de(String ruta) => values.firstWhere((v) => v.ruta == ruta, orElse: () => inicio);
   static final secciones = [for (final v in values) (v, v.menu)];
+}
+
+/// Lo que se puede ver dentro de Noticias.
+enum _Clase {
+  todas('Todas'),
+  policiales('Policiales'),
+  judiciales('Judiciales'),
+  director('Director de la Policía'),
+  importantes('Importantes');
+
+  const _Clase(this.nombre);
+  final String nombre;
+
+  bool incluye(Ficha f) => switch (this) {
+    policiales => f.policial,
+    judiciales => f.judicial,
+    director => f.sobreDirector,
+    _ => true,
+  };
 }
 
 class Inicio extends StatefulWidget {
@@ -108,6 +127,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   late Future<Datos> _datos = widget.cargador();
   final _texto = TextEditingController();
   late _Vista _vista = _Vista.de(widget.ruta);
+  _Clase _clase = _Clase.todas;
   int _normas = 0;
   String _ley = '';
   String? _tema, _medio;
@@ -166,6 +186,9 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     yield* d.de(Tipo.sentencia);
     yield* _archivo?.fichas ?? const <Ficha>[];
   }
+
+  /// En «Importantes» manda el peso del hecho y no la fecha.
+  bool get _porPeso => _vista == _Vista.noticias && _clase == _Clase.importantes;
 
   bool get _usaArchivo => _vista == _Vista.sentencias || _vista == _Vista.policia;
 
@@ -277,7 +300,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
   Widget _contenido(Datos d) {
     final base = _base(d);
-    final lista = filtrar(base, texto: _buscado, tema: _tema, medio: _medio, dias: _dias, ano: _ano);
+    final lista = filtrar(base, texto: _buscado, tema: _tema, medio: _medio, dias: _dias ?? (_porPeso ? 7 : null), ano: _ano);
     // Las noticias que cuentan lo mismo van juntas; las sentencias y los criterios, uno por uno.
     final filas = <Object>[];
     DateTime? dia;
@@ -288,10 +311,11 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
     var hechos = 0;
     if (_vista == _Vista.noticias) {
-      final v = visibles(d.hechos, lista.toSet());
+      var v = visibles(d.hechos, lista.toSet());
+      if (_porPeso) v = porImportancia(v);
       hechos = v.length;
       for (final h in v) {
-        agregar(h.$2.first.dia, h.$2);
+        _porPeso ? filas.add(h.$2) : agregar(h.$2.first.dia, h.$2);
       }
     } else {
       // Las decisiones van por mes: de algunas solo se conoce el mes.
@@ -301,6 +325,8 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     }
     final n = NumberFormat.decimalPattern('en').format(lista.length), uno = lista.length == 1;
     final total = switch (_vista) {
+      _Vista.noticias when _porPeso =>
+        '$hechos ${hechos == 1 ? 'hecho importante' : 'hechos importantes'}, de mayor a menor peso',
       _Vista.noticias =>
         '$n ${uno ? 'noticia' : 'noticias'}${hechos < lista.length ? ' sobre ${NumberFormat.decimalPattern('en').format(hechos)} hechos' : ''}',
       _Vista.sentencias => '$n ${uno ? 'sentencia' : 'sentencias'}',
@@ -357,6 +383,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                     ),
             )
           else ...[
+            if (_vista == _Vista.noticias) _franja(_clases(d)),
             _franja(_filtros(base, total)),
             if (filas.isEmpty)
               _franja(SizedBox(height: 220, child: _Aviso('Nada coincide con estos filtros.', 'Quitar filtros', _limpiar)))
@@ -365,7 +392,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                 itemCount: filas.length,
                 itemBuilder: (_, i) => _centrado(switch (filas[i]) {
                   DateTime f => _Dia(f, mes: _vista != _Vista.noticias),
-                  List<Ficha> v => _FilaHecho(v, _buscado, key: ValueKey(v.first.url)),
+                  List<Ficha> v => _FilaHecho(v, _buscado, key: ValueKey(v.first.url), conFecha: _porPeso),
                   Ficha f when f.tipo == Tipo.noticia => _FilaHecho([f], _buscado, key: ValueKey(f.url)),
                   Ficha f => _FilaDecision(f, _buscado, key: ValueKey('${f.url}${f.titulo}')),
                   _ => const SizedBox(),
@@ -386,14 +413,14 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
   List<Ficha> _base(Datos d) => switch (_vista) {
     _Vista.inicio || _Vista.leyes || _Vista.fallos || _Vista.agenda || _Vista.resumen => const [],
-    _Vista.noticias => d.de(Tipo.noticia),
+    _Vista.noticias => d.de(Tipo.noticia).where(_clase.incluye).toList(),
     _Vista.sentencias =>
       _anadidos.isEmpty
           ? _sentencias(d).toList()
           : (_anadidos.values.expand((x) => x).followedBy(_sentencias(d)).toList()
               ..sort((a, b) => b.publicada.compareTo(a.publicada))),
     _Vista.jurisprudencia => d.de(Tipo.jurisprudencia),
-    _ => [...d.fichas.where((f) => f.policial), ...?_archivo?.fichas.where((f) => f.policial)],
+    _ => [...d.fichas.where((f) => f.policial && f.tipo != Tipo.noticia), ...?_archivo?.fichas.where((f) => f.policial)],
   };
 
   Widget _centrado(Widget w) => Ancho(lectura: true, child: w);
@@ -408,6 +435,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
 
   void _mostrar(_Vista v) => setState(() {
     _vista = v;
+    _clase = _Clase.todas;
     _tema = _medio = null; // cada sección tiene sus propios temas
     _dias = _ano = null;
     _ley = '';
@@ -480,6 +508,68 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     );
   }
 
+  Widget _clases(Datos d) {
+    final t = Theme.of(context), x = d.director;
+    final gris = t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            key: const Key('clases'),
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final c in _Clase.values)
+                ChoiceChip(
+                  label: Text(c.nombre),
+                  selected: c == _clase,
+                  showCheckmark: false,
+                  onSelected: (_) => setState(() {
+                    _clase = c;
+                    _tema = _medio = null; // cada grupo tiene los suyos
+                    if (_porPeso && _dias == 7) _dias = null;
+                  }),
+                ),
+            ],
+          ),
+          if (x == null)
+            TextButton.icon(
+              onPressed: _recargar,
+              icon: const Icon(Icons.refresh, size: 18),
+              label: const Text('No se pudieron cargar las noticias policiales. Reintentar'),
+            )
+          else if (_clase == _Clase.director)
+            Padding(
+              padding: const EdgeInsets.only(top: 14),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${x.rango} ${x.nombre}. ',
+                      style: const TextStyle(fontWeight: FontWeight.w700, color: tinta),
+                    ),
+                    TextSpan(
+                      text:
+                          'Decreto ${x.decreto}, desde el ${DateFormat("d 'de' MMMM 'de' y").format(x.desde)}: '
+                          '${hoyRD().difference(x.desde).inDays} días en el cargo.',
+                    ),
+                  ],
+                ),
+                style: gris,
+              ),
+            )
+          else if (_porPeso)
+            Padding(
+              padding: const EdgeInsets.only(top: 14),
+              child: Text('El orden se calcula solo, según el tema y cuántos medios lo publicaron. Puede fallar.', style: gris),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _filtros(List<Ficha> base, String total) {
     final t = Theme.of(context);
     List<String> valores(String Function(Ficha) f) {
@@ -491,7 +581,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     final (pista, todos, todas) = switch (_vista) {
       _Vista.sentencias => ('Nombre de una parte o número de sentencia', 'Todos los ámbitos', 'Todos los tribunales'),
       _Vista.jurisprudencia => ('Buscar en los criterios', 'Todas las materias', 'Todas las salas'),
-      _Vista.policia => ('Buscar en estos resultados', 'Todos los temas', 'Todas las fuentes'),
+      _Vista.policia => ('Buscar en estos resultados', 'Todos los temas', 'Todos los tribunales'),
       _ => ('Buscar en los titulares', 'Todos los temas', 'Todos los medios'),
     };
     final activos = _texto.text.isNotEmpty || _tema != null || _medio != null || _dias != null || _ano != null;
@@ -519,9 +609,9 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                 for (final a in {hoyRD().year, ...?_archivo?.anos.keys, ?_ano}) a: '$a',
               }, (v) => _ano = v)
             else
-              _menu<int>('Cualquier fecha', _dias, const {
+              _menu<int>(_porPeso ? 'Última semana' : 'Cualquier fecha', _dias, {
                 1: 'Hoy',
-                7: 'Últimos 7 días',
+                if (!_porPeso) 7: 'Últimos 7 días',
                 30: 'Últimos 30 días',
                 90: 'Últimos 90 días',
               }, (v) => _dias = v),
@@ -843,7 +933,8 @@ String cita(Ficha f) {
 
 /// Un hecho en la lista: su nota más reciente y, si hay más, un botón para verlas.
 class _FilaHecho extends StatefulWidget {
-  const _FilaHecho(this.notas, this.buscado, {super.key});
+  const _FilaHecho(this.notas, this.buscado, {super.key, this.conFecha = false});
+  final bool conFecha;
   final String buscado;
   final List<Ficha> notas;
   @override
@@ -866,7 +957,7 @@ class _FilaHechoState extends State<_FilaHecho> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Fila(portada, widget.buscado),
+          _Fila(portada, widget.buscado, widget.conFecha),
           if (otras.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -918,9 +1009,10 @@ class _FilaHechoState extends State<_FilaHecho> {
 }
 
 class _Fila extends StatelessWidget {
-  const _Fila(this.n, this.buscado);
+  const _Fila(this.n, this.buscado, this.conFecha);
   final Ficha n;
   final String buscado;
+  final bool conFecha;
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context), c = t.colorScheme;
@@ -962,7 +1054,7 @@ class _Fila extends StatelessWidget {
                       children: [
                         Text(n.medio, style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
                         Text(
-                          DateFormat('h:mm a').format(n.publicada),
+                          DateFormat(conFecha ? "d 'de' MMMM" : 'h:mm a').format(n.publicada),
                           style: t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant),
                         ),
                         Text(n.tema, style: t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant)),
@@ -985,6 +1077,14 @@ const _iconos = {
   'Corrupción administrativa': Icons.request_quote_outlined,
   'Medidas de coerción': Icons.lock_outline,
   'Leyes y códigos': Icons.menu_book_outlined,
+  'Institucional y otras': Icons.local_police_outlined,
+  'Operativos y capturas': Icons.local_police_outlined,
+  'Seguridad ciudadana': Icons.shield_outlined,
+  'Reforma y formación': Icons.school_outlined,
+  'Nombramientos': Icons.badge_outlined,
+  'Muertes y uso de la fuerza': Icons.report_outlined,
+  'Agentes muertos o heridos': Icons.report_outlined,
+  'Corrupción y disciplina': Icons.request_quote_outlined,
 };
 
 /// Foto de la nota o, si el medio no la ofrece, el icono de su tema.

@@ -43,3 +43,9 @@ Repositorio público en GitHub con **Settings > Pages > Source: GitHub Actions**
 
 `servidor.py` es un conector MCP local (Python, sin dependencias): busca sentencias, leyes, criterios y estadísticas en las fichas ya publicadas y
 devuelve número y enlace. No lee el texto completo. Se registra en `claude_desktop_config.json`, sección `mcpServers`. `probar.py` hace consultas reales.
+
+## Noticias policiales
+
+La sección Noticias junta las de este recolector con las que publica
+[noticias-policia-rd](https://github.com/eduardguaba-afk/noticias-policia-rd). La app lee ese archivo en vivo, así que
+aquel repositorio y su página deben seguir activos. Si no responde, se muestran solo las judiciales y un aviso.
