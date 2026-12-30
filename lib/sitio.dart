@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'movimiento.dart';
 import 'main.dart' show Inicio, bronce, departamento, dorado, tinta;
 
 /// Texto secundario sobre fondo oscuro.
@@ -112,14 +113,16 @@ class Barra<T> extends StatelessWidget {
                         for (final (v, nombre) in secciones)
                           InkWell(
                             onTap: () => alAbrir(v),
-                            child: Container(
+                            child: AnimatedContainer(
+                              duration: quieto(context) ? Duration.zero : const Duration(milliseconds: 220),
+                              curve: Curves.easeOut,
                               height: 76,
                               padding: const EdgeInsets.symmetric(horizontal: 11),
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 border: Border(
                                   top: const BorderSide(color: Colors.transparent, width: 4),
-                                  bottom: BorderSide(color: v == actual ? dorado : Colors.transparent, width: 4),
+                                  bottom: BorderSide(color: v == actual ? dorado : dorado.withValues(alpha: 0), width: 4),
                                 ),
                               ),
                               child: Text(

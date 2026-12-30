@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import 'datos.dart';
+import 'movimiento.dart';
 
 /// Cuenta repeticiones, de mayor a menor.
 Map<String, int> conteo(Iterable<String> xs) {
@@ -76,13 +77,16 @@ class _Barras extends StatelessWidget {
                       flex: 6,
                       child: Align(
                         alignment: Alignment.centerLeft,
-                        child: FractionallySizedBox(
-                          widthFactor: e.value / maximo,
-                          child: Container(
-                            height: 14,
-                            decoration: BoxDecoration(
-                              color: c.primary,
-                              borderRadius: const BorderRadius.horizontal(right: Radius.circular(4)),
+                        child: Crece(
+                          e.value / maximo,
+                          builder: (v) => FractionallySizedBox(
+                            widthFactor: v,
+                            child: Container(
+                              height: 14,
+                              decoration: BoxDecoration(
+                                color: c.primary,
+                                borderRadius: const BorderRadius.horizontal(right: Radius.circular(4)),
+                              ),
                             ),
                           ),
                         ),

@@ -6,7 +6,8 @@
     "background_color": "#FFFFFF",
     "theme_color": "#222222",
     "description": "Sentencias, jurisprudencia y noticias judiciales de República Dominicana.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
+    "lang": "es",
     "prefer_related_applications": false,
     "icons": [
         {

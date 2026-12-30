@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -10,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'datos.dart';
 import 'hechos.dart';
 import 'herramientas.dart';
+import 'movimiento.dart';
 import 'portada.dart';
 import 'resumen.dart';
 import 'sitio.dart';
@@ -54,6 +56,9 @@ class _AppState extends State<App> {
     title: 'Monitor judicial RD',
     debugShowCheckedModeBanner: false,
     theme: _tema(),
+    locale: const Locale('es'), // calendario y avisos del sistema en español
+    supportedLocales: const [Locale('es')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
     routerDelegate: _rutas,
     routeInformationParser: const LectorDeRutas(),
   );
@@ -127,6 +132,8 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   late Future<Datos> _datos = widget.cargador();
   final _texto = TextEditingController();
   late _Vista _vista = _Vista.de(widget.ruta);
+  final _scroll = ScrollController();
+  final _buscador = GlobalKey();
   _Clase _clase = _Clase.todas;
   int _normas = 0;
   String _ley = '';
@@ -247,6 +254,7 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   void dispose() {
     _reloj?.cancel();
     _espera?.cancel();
+    _scroll.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _texto.dispose();
     super.dispose();
@@ -283,18 +291,65 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                 future: _datos,
                 builder: (context, s) {
                   if (s.connectionState != ConnectionState.done && !s.hasData) {
-                    return const Center(child: CircularProgressIndicator());
+                    return _cargando();
                   }
                   if (s.hasError) {
                     return _Aviso('No se pudieron cargar los datos. Revisa tu conexión.', 'Reintentar', _recargar);
                   }
-                  return _contenido(s.data!);
+                  return Stack(children: [_contenido(s.data!), _volverArriba()]);
                 },
               ),
             ),
           ],
         ),
       ),
+    ),
+  );
+
+  /// Mientras llegan los datos el buscador ya está puesto, y lo que se escriba en él no se pierde.
+  Widget _cargando() => SingleChildScrollView(
+    physics: const NeverScrollableScrollPhysics(),
+    child: Column(
+      children: [
+        if (_vista == _Vista.inicio) _cabecera(),
+        const Ancho(lectura: true, child: Esqueleto()),
+      ],
+    ),
+  );
+
+  Widget _volverArriba() => Positioned(
+    right: 16,
+    bottom: 16,
+    child: ListenableBuilder(
+      listenable: _scroll,
+      builder: (context, _) {
+        final lejos = _scroll.positions.length == 1 && _scroll.offset > 900;
+        final ms = Duration(milliseconds: quieto(context) ? 0 : 200);
+        return ExcludeSemantics(
+          excluding: !lejos,
+          child: ExcludeFocus(
+            excluding: !lejos,
+            child: IgnorePointer(
+              ignoring: !lejos,
+              child: AnimatedScale(
+                scale: lejos ? 1 : 0,
+                duration: ms,
+                curve: Curves.easeOut,
+                child: FloatingActionButton.small(
+                  heroTag: null,
+                  onPressed: () => quieto(context)
+                      ? _scroll.jumpTo(0)
+                      : _scroll.animateTo(0, duration: const Duration(milliseconds: 450), curve: Curves.easeInOutCubic),
+                  tooltip: 'Volver arriba',
+                  backgroundColor: dorado,
+                  foregroundColor: tinta,
+                  child: const Icon(Icons.arrow_upward),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     ),
   );
 
@@ -334,79 +389,84 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
       _ => '$n ${uno ? 'resultado' : 'resultados'} que ${uno ? 'menciona' : 'mencionan'} a la Policía',
     };
     return SelectionArea(
-      child: CustomScrollView(
-        key: ValueKey(_vista), // cada sección empieza arriba
-        slivers: [
-          SliverToBoxAdapter(child: _vista == _Vista.inicio ? _entrada(d) : _encabezado(d)),
-          if (_vista == _Vista.inicio)
-            _franja(
-              ancha: true,
-              Portada<_Vista>(
-                secciones: [for (final v in _Vista.values.skip(1)) (v, v.icono, v.titulo, v.para)],
-                alAbrir: _ir,
-                ultimas: d.de(Tipo.sentencia).take(6).toList(),
-                alLeer: (f) => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank'),
+      child: Aparece(
+        key: ValueKey(_vista),
+        sube: 10,
+        child: CustomScrollView(
+          key: ValueKey(_vista), // cada sección empieza arriba
+          controller: _scroll,
+          slivers: [
+            SliverToBoxAdapter(child: _vista == _Vista.inicio ? _entrada(d) : _encabezado(d)),
+            if (_vista == _Vista.inicio)
+              _franja(
+                ancha: true,
+                Portada<_Vista>(
+                  secciones: [for (final v in _Vista.values.skip(1)) (v, v.icono, v.titulo, v.para)],
+                  alAbrir: _ir,
+                  ultimas: d.de(Tipo.sentencia).take(6).toList(),
+                  alLeer: (f) => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank'),
+                ),
+              )
+            else if (_vista == _Vista.resumen)
+              _franja(
+                Resumen(
+                  datos: d,
+                  alElegir: (tipo, t) {
+                    _limpiar();
+                    _ir(switch (tipo) {
+                      Tipo.sentencia => _Vista.sentencias,
+                      Tipo.jurisprudencia => _Vista.jurisprudencia,
+                      Tipo.noticia => _Vista.noticias,
+                    });
+                    setState(() => _tema = t);
+                  },
+                ),
+              )
+            else if (_vista == _Vista.leyes)
+              _franja(Leyes(key: ValueKey(_ley), inicial: _ley))
+            else if (_vista == _Vista.fallos)
+              _franja(const Fallos())
+            else if (_vista == _Vista.agenda)
+              _franja(
+                _libreta == null
+                    ? const Center(child: CircularProgressIndicator())
+                    : Agenda(
+                        libreta: _libreta!,
+                        listo: _archivo?.completo ?? false,
+                        contar: (t) => filtrar(_sentencias(d), texto: t).length,
+                        alVer: (t) {
+                          _limpiar();
+                          _ir(_Vista.sentencias);
+                          setState(() => _texto.text = _buscado = t);
+                        },
+                      ),
+              )
+            else ...[
+              if (_vista == _Vista.noticias) _franja(_clases(d)),
+              _franja(_filtros(base, total)),
+              if (filas.isEmpty)
+                _franja(SizedBox(height: 220, child: _Aviso('Nada coincide con estos filtros.', 'Quitar filtros', _limpiar)))
+              else
+                SliverList.builder(
+                  itemCount: filas.length,
+                  itemBuilder: (_, i) => _centrado(switch (filas[i]) {
+                    DateTime f => _Dia(f, mes: _vista != _Vista.noticias),
+                    List<Ficha> v => _FilaHecho(v, _buscado, key: ValueKey(v.first.url), conFecha: _porPeso),
+                    Ficha f when f.tipo == Tipo.noticia => _FilaHecho([f], _buscado, key: ValueKey(f.url)),
+                    Ficha f => _FilaDecision(f, _buscado, key: ValueKey('${f.url}${f.titulo}')),
+                    _ => const SizedBox(),
+                  }),
+                ),
+            ],
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Pie(secciones: _Vista.secciones, alAbrir: _ir),
               ),
-            )
-          else if (_vista == _Vista.resumen)
-            _franja(
-              Resumen(
-                datos: d,
-                alElegir: (tipo, t) {
-                  _limpiar();
-                  _ir(switch (tipo) {
-                    Tipo.sentencia => _Vista.sentencias,
-                    Tipo.jurisprudencia => _Vista.jurisprudencia,
-                    Tipo.noticia => _Vista.noticias,
-                  });
-                  setState(() => _tema = t);
-                },
-              ),
-            )
-          else if (_vista == _Vista.leyes)
-            _franja(Leyes(key: ValueKey(_ley), inicial: _ley))
-          else if (_vista == _Vista.fallos)
-            _franja(const Fallos())
-          else if (_vista == _Vista.agenda)
-            _franja(
-              _libreta == null
-                  ? const Center(child: CircularProgressIndicator())
-                  : Agenda(
-                      libreta: _libreta!,
-                      listo: _archivo?.completo ?? false,
-                      contar: (t) => filtrar(_sentencias(d), texto: t).length,
-                      alVer: (t) {
-                        _limpiar();
-                        _ir(_Vista.sentencias);
-                        setState(() => _texto.text = _buscado = t);
-                      },
-                    ),
-            )
-          else ...[
-            if (_vista == _Vista.noticias) _franja(_clases(d)),
-            _franja(_filtros(base, total)),
-            if (filas.isEmpty)
-              _franja(SizedBox(height: 220, child: _Aviso('Nada coincide con estos filtros.', 'Quitar filtros', _limpiar)))
-            else
-              SliverList.builder(
-                itemCount: filas.length,
-                itemBuilder: (_, i) => _centrado(switch (filas[i]) {
-                  DateTime f => _Dia(f, mes: _vista != _Vista.noticias),
-                  List<Ficha> v => _FilaHecho(v, _buscado, key: ValueKey(v.first.url), conFecha: _porPeso),
-                  Ficha f when f.tipo == Tipo.noticia => _FilaHecho([f], _buscado, key: ValueKey(f.url)),
-                  Ficha f => _FilaDecision(f, _buscado, key: ValueKey('${f.url}${f.titulo}')),
-                  _ => const SizedBox(),
-                }),
-              ),
-          ],
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: Pie(secciones: _Vista.secciones, alAbrir: _ir),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -442,23 +502,26 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     _abrirArchivo();
   });
 
+  Widget _cabecera() => Container(
+    width: double.infinity,
+    margin: const EdgeInsets.only(bottom: 48),
+    color: tinta,
+    child: Ancho(
+      child: Entrada(
+        key: _buscador,
+        alBuscar: (t) {
+          _limpiar();
+          final ley = pideLey(t);
+          _ir(ley ? _Vista.leyes : _Vista.sentencias);
+          setState(() => ley ? _ley = t : _texto.text = _buscado = t);
+        },
+      ),
+    ),
+  );
+
   Widget _entrada(Datos d) => Stack(
     children: [
-      Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(bottom: 48),
-        color: tinta,
-        child: Ancho(
-          child: Entrada(
-            alBuscar: (t) {
-              _limpiar();
-              final ley = pideLey(t);
-              _ir(ley ? _Vista.leyes : _Vista.sentencias);
-              setState(() => ley ? _ley = t : _texto.text = _buscado = t);
-            },
-          ),
-        ),
-      ),
+      _cabecera(),
       Positioned(
         left: 0,
         right: 0,
@@ -490,9 +553,12 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    _vista.titulo,
-                    style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700, color: tinta),
+                  Semantics(
+                    headingLevel: 1,
+                    child: Text(
+                      _vista.titulo,
+                      style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700, color: tinta),
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(_vista.para, style: t.textTheme.bodyLarge),
@@ -785,80 +851,82 @@ class _FilaDecisionState extends State<_FilaDecision> {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.outlineVariant)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Marcado(
-            f.titulo,
-            widget.buscado,
-            style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.3, color: bronce),
-          ),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 14,
-            children: [
-              Text(f.medio, style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
-              if (!esCriterio) Text(f.tema, style: gris),
-              Text(DateFormat(f.conDia ? "d 'de' MMMM 'de' y" : "MMMM 'de' y").format(f.publicada), style: gris),
-              if (f.detalle.isNotEmpty) Marcado(f.detalle, widget.buscado, style: gris),
-              if (f.referencia.isNotEmpty) Text(esCriterio ? f.referencia : 'Exp. ${f.referencia}', style: gris),
-            ],
-          ),
-          const SizedBox(height: 8),
-          if (deArchivo)
-            for (final (que, quien) in [('Recurrente', f.recurrente), ('Recurrido', f.recurrido)])
-              if (quien.isNotEmpty) Marcado(quien, widget.buscado, antes: '$que: ', style: cuerpo),
-          if (deArchivo && f.recurrente.isEmpty && f.recurrido.isEmpty)
-            Text('El documento oficial no muestra aquí los nombres de las partes.', style: gris),
-          if (f.resumen.isNotEmpty) Marcado(f.resumen, widget.buscado, style: cuerpo, maxLines: abierto ? null : 4),
-          if (f.criterio.isNotEmpty && (esCriterio || abierto))
-            Padding(
-              padding: EdgeInsets.only(top: esCriterio ? 0 : 10),
-              child: Marcado(
-                f.criterio,
-                widget.buscado,
-                antes: esCriterio ? '' : 'Sumario oficial: ',
-                style: cuerpo,
-                maxLines: abierto ? null : 5,
-              ),
+      child: Despliega(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Marcado(
+              f.titulo,
+              widget.buscado,
+              style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, height: 1.3, color: bronce),
             ),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 4,
-            children: [
-              if (abierto == _abierto &&
-                  (_abierto ||
-                      (!esCriterio && f.criterio.isNotEmpty) ||
-                      f.criterio.length + f.resumen.length > (ancho ? 440 : 170)))
-                _boton(
-                  _abierto ? 'Ver menos' : (esCriterio || f.criterio.isEmpty ? 'Ver completo' : 'Ver sumario'),
-                  _abierto ? Icons.expand_less : Icons.expand_more,
-                  () => setState(() => _abierto = !_abierto),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 14,
+              children: [
+                Text(f.medio, style: t.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+                if (!esCriterio) Text(f.tema, style: gris),
+                Text(DateFormat(f.conDia ? "d 'de' MMMM 'de' y" : "MMMM 'de' y").format(f.publicada), style: gris),
+                if (f.detalle.isNotEmpty) Marcado(f.detalle, widget.buscado, style: gris),
+                if (f.referencia.isNotEmpty) Text(esCriterio ? f.referencia : 'Exp. ${f.referencia}', style: gris),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (deArchivo)
+              for (final (que, quien) in [('Recurrente', f.recurrente), ('Recurrido', f.recurrido)])
+                if (quien.isNotEmpty) Marcado(quien, widget.buscado, antes: '$que: ', style: cuerpo),
+            if (deArchivo && f.recurrente.isEmpty && f.recurrido.isEmpty)
+              Text('El documento oficial no muestra aquí los nombres de las partes.', style: gris),
+            if (f.resumen.isNotEmpty) Marcado(f.resumen, widget.buscado, style: cuerpo, maxLines: abierto ? null : 4),
+            if (f.criterio.isNotEmpty && (esCriterio || abierto))
+              Padding(
+                padding: EdgeInsets.only(top: esCriterio ? 0 : 10),
+                child: Marcado(
+                  f.criterio,
+                  widget.buscado,
+                  antes: esCriterio ? '' : 'Sumario oficial: ',
+                  style: cuerpo,
+                  maxLines: abierto ? null : 5,
                 ),
-              if (f.url.endsWith('consultatsa.poderjudicial.gob.do/'))
-                // El tribunal no deja abrir estos documentos con un enlace directo: hay que buscarlos por número en su página.
-                _boton('Copiar número y buscar en el TSA', Icons.open_in_new, () async {
-                  await Clipboard.setData(ClipboardData(text: f.titulo.split(' ').last));
-                  await launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank');
-                })
-              else
-                _boton(
-                  // El boletín trae todas las del mes y en algunos celulares abre en la primera página.
-                  f.url.contains('#page=') ? 'Abrir boletín, página ${f.url.split('=').last}' : 'Abrir sentencia',
-                  Icons.open_in_new,
-                  () => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank'),
-                ),
-              _boton('Copiar cita', Icons.copy, () async {
-                await Clipboard.setData(ClipboardData(text: cita(f)));
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(const SnackBar(content: Text('Cita copiada')));
-                }
-              }),
-            ],
-          ),
-        ],
+              ),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 4,
+              children: [
+                if (abierto == _abierto &&
+                    (_abierto ||
+                        (!esCriterio && f.criterio.isNotEmpty) ||
+                        f.criterio.length + f.resumen.length > (ancho ? 440 : 170)))
+                  _boton(
+                    _abierto ? 'Ver menos' : (esCriterio || f.criterio.isEmpty ? 'Ver completo' : 'Ver sumario'),
+                    _abierto ? Icons.expand_less : Icons.expand_more,
+                    () => setState(() => _abierto = !_abierto),
+                  ),
+                if (f.url.endsWith('consultatsa.poderjudicial.gob.do/'))
+                  // El tribunal no deja abrir estos documentos con un enlace directo: hay que buscarlos por número en su página.
+                  _boton('Copiar número y buscar en el TSA', Icons.open_in_new, () async {
+                    await Clipboard.setData(ClipboardData(text: f.titulo.split(' ').last));
+                    await launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank');
+                  })
+                else
+                  _boton(
+                    // El boletín trae todas las del mes y en algunos celulares abre en la primera página.
+                    f.url.contains('#page=') ? 'Abrir boletín, página ${f.url.split('=').last}' : 'Abrir sentencia',
+                    Icons.open_in_new,
+                    () => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank'),
+                  ),
+                _boton('Copiar cita', Icons.copy, () async {
+                  await Clipboard.setData(ClipboardData(text: cita(f)));
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(const SnackBar(content: Text('Cita copiada')));
+                  }
+                }),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -972,36 +1040,39 @@ class _FilaHechoState extends State<_FilaHecho> {
                 ),
               ),
             ),
-          if (_abierto)
-            Padding(
-              padding: const EdgeInsets.only(left: 20, bottom: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final n in otras)
-                    Semantics(
-                      link: true,
-                      child: InkWell(
-                        onTap: () => launchUrl(Uri.parse(n.url), webOnlyWindowName: '_blank'),
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Marcado(n.titulo, widget.buscado, style: t.textTheme.bodyMedium),
-                              Text(
-                                '${n.medio}, ${DateFormat("d 'de' MMMM").format(n.publicada)}',
-                                style: t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant),
+          Despliega(
+            child: _abierto
+                ? Padding(
+                    padding: const EdgeInsets.only(left: 20, bottom: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final n in otras)
+                          Semantics(
+                            link: true,
+                            child: InkWell(
+                              onTap: () => launchUrl(Uri.parse(n.url), webOnlyWindowName: '_blank'),
+                              child: Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Marcado(n.titulo, widget.buscado, style: t.textTheme.bodyMedium),
+                                    Text(
+                                      '${n.medio}, ${DateFormat("d 'de' MMMM").format(n.publicada)}',
+                                      style: t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
+                      ],
                     ),
-                ],
-              ),
-            ),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
         ],
       ),
     );

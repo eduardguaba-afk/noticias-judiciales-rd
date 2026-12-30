@@ -1,65 +1,82 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Sentencias, jurisprudencia y noticias judiciales de República Dominicana. Recopilación automática, no oficial.">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Judicial RD">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monitor judicial RD</title>
+  <meta name="description" content="Sentencias, jurisprudencia, leyes, decretos y noticias policiales y judiciales de República Dominicana. Recopilación automática, no oficial.">
+  <link rel="canonical" href="https://eduardguaba-afk.github.io/noticias-judiciales-rd/">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <!-- El programa se empieza a bajar a la vez que esta página -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="main.dart.js" as="script">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Judicial RD">
+
   <!-- Vista previa al compartir el link -->
   <meta property="og:title" content="Monitor judicial RD">
   <meta property="og:description" content="Sentencias, leyes, decretos y noticias judiciales de República Dominicana, con el enlace al documento oficial.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Monitor judicial RD">
+  <meta property="og:locale" content="es_DO">
   <meta property="og:url" content="https://eduardguaba-afk.github.io/noticias-judiciales-rd/">
   <meta property="og:image" content="https://eduardguaba-afk.github.io/noticias-judiciales-rd/icons/Icon-512.png">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="manifest" href="manifest.json">
+  <meta name="twitter:card" content="summary">
+
+  <style>
+    /* Lo primero que se ve, mientras baja el programa: la misma barra y la misma cabecera. */
+    body { margin: 0; background: #fff; }
+    #espera { position: fixed; inset: 0; z-index: 9; background: #fff; color: #222; font-family: Roboto, system-ui, sans-serif; transition: opacity .25s; }
+    #espera header { height: 64px; display: flex; align-items: center; padding: 0 max(16px, calc((100% - 1120px) / 2)); font-size: 14px; font-weight: 700; line-height: 1.25; }
+    #espera header span { max-width: 230px; }
+    #espera main { background: #222; color: #fff; text-align: center; padding: 40px 16px 88px; }
+    #espera h1 { font-size: 28px; line-height: 1.15; margin: 0 auto 14px; max-width: 760px; }
+    #espera p { margin: 0 auto; color: #D9D3CA; line-height: 1.5; max-width: 760px; }
+    #espera p a { color: #D99B29; }
+    #linea { width: 180px; height: 4px; margin: 36px auto 14px; border-radius: 2px; background: #444; overflow: hidden; }
+    #linea i { display: block; width: 40%; height: 100%; border-radius: 2px; background: #D99B29; animation: pasa 1.2s ease-in-out infinite alternate; }
+    @keyframes pasa { to { transform: translateX(150%); } }
+    #espera.seccion main { background: #FAF5EF; }
+    #espera.seccion p { color: #636363; }
+    #espera.seccion h1, #espera.seccion h1 + p { display: none; }
+    @media (min-width: 800px) { #espera main { padding: 80px 16px 112px; } #espera h1 { font-size: 36px; } }
+    @media (min-width: 1100px) { #espera header { height: 76px; } }
+    @media (prefers-reduced-motion: reduce) { #linea i { animation: none; width: 100%; } #espera { transition: none; } }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="espera">
+    <header><span>Departamento de Litigación y Defensoría Policial</span></header>
+    <main>
+      <h1>Encuentra la sentencia que tu caso necesita</h1>
+      <p>Decisiones de los tribunales dominicanos y leyes, con el enlace al documento oficial.</p>
+      <div id="linea"><i></i></div>
+      <p id="aviso" role="status">Cargando…</p>
+      <noscript><p>Este sitio necesita JavaScript. Actívalo en tu navegador y vuelve a abrirlo.</p></noscript>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var e = document.getElementById('espera'), a = document.getElementById('aviso');
+      if (location.hash.length > 2) e.className = 'seccion'; // link directo a una sección
+      var t = setTimeout(function () {
+        a.innerHTML = 'Está tardando más de lo normal. <a href="">Volver a intentar</a>';
+        a.querySelector('a').onclick = function (x) { x.preventDefault(); location.reload(); };
+      }, 25000);
+      addEventListener('flutter-first-frame', function () {
+        clearTimeout(t);
+        e.style.opacity = 0;
+        setTimeout(function () { e.remove(); }, 260);
+      }, { once: true });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

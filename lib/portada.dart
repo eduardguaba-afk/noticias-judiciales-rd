@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import 'datos.dart';
+import 'movimiento.dart';
 import 'main.dart' show bronce, crema, dorado, tinta;
 import 'sitio.dart' show claro;
 
@@ -41,13 +42,16 @@ class _EntradaState extends State<Entrada> {
         padding: EdgeInsets.only(top: ancho ? 80 : 40, bottom: ancho ? 112 : 88),
         child: Column(
           children: [
-            Text(
-              'Encuentra la sentencia que tu caso necesita',
-              textAlign: TextAlign.center,
-              style: (ancho ? t.displaySmall : t.headlineMedium)?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-                height: 1.15,
+            Semantics(
+              headingLevel: 1,
+              child: Text(
+                'Encuentra la sentencia que tu caso necesita',
+                textAlign: TextAlign.center,
+                style: (ancho ? t.displaySmall : t.headlineMedium)?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  height: 1.15,
+                ),
               ),
             ),
             const SizedBox(height: 14),
@@ -114,6 +118,12 @@ class Cifras extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme, ancho = MediaQuery.sizeOf(context).width >= 800;
+    final n = NumberFormat.decimalPattern('en');
+    final cifra = (ancho ? t.headlineMedium : t.titleLarge)?.copyWith(
+      fontWeight: FontWeight.w700,
+      color: tinta,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20),
       decoration: const BoxDecoration(color: crema, borderRadius: BorderRadius.all(Radius.circular(16)), boxShadow: _sombra),
@@ -130,9 +140,16 @@ class Cifras extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Column(
                     children: [
-                      Text(
-                        NumberFormat.decimalPattern('en').format(c),
-                        style: (ancho ? t.headlineMedium : t.titleLarge)?.copyWith(fontWeight: FontWeight.w700, color: tinta),
+                      // El ancho lo reserva la cifra final, para que nada se mueva mientras sube.
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Visibility.maintain(visible: false, child: Text(n.format(c), style: cifra)),
+                          Crece(
+                            c.toDouble(),
+                            builder: (v) => Text(n.format(v.round()), semanticsLabel: n.format(c), style: cifra),
+                          ),
+                        ],
                       ),
                       Text(que, style: t.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                     ],
@@ -161,9 +178,12 @@ class Portada<T> extends StatelessWidget {
     final t = Theme.of(context).textTheme, gris = Theme.of(context).colorScheme.onSurfaceVariant;
     Widget titulo(String x) => Padding(
       padding: const EdgeInsets.only(top: 40, bottom: 12),
-      child: Text(
-        x,
-        style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: tinta),
+      child: Semantics(
+        headingLevel: 2,
+        child: Text(
+          x,
+          style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: tinta),
+        ),
       ),
     );
     Widget parrafo(String x) => Padding(
@@ -245,7 +265,10 @@ class Portada<T> extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: 24,
                     children: [
-                      for (final s in secciones.skip(i).take(columnas)) Expanded(child: _tarjeta(context, s, columnas == 1)),
+                      for (final (j, s) in secciones.skip(i).take(columnas).indexed)
+                        Expanded(
+                          child: Aparece(orden: i + j, child: _tarjeta(context, s, columnas == 1)),
+                        ),
                     ],
                   ),
                 ),
@@ -294,27 +317,19 @@ class Portada<T> extends StatelessWidget {
         ),
       ],
     );
-    return DecoratedBox(
-      decoration: const BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(16)), boxShadow: _sombra),
-      child: Material(
-        color: Colors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(16)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => alAbrir(v),
-          child: Padding(
-            padding: EdgeInsets.all(enFila ? 16 : 24),
-            child: enFila
-                ? Row(
-                    children: [
-                      dibujo,
-                      const SizedBox(width: 16),
-                      Expanded(child: letras),
-                    ],
-                  )
-                : Column(children: [dibujo, const SizedBox(height: 14), letras]),
-          ),
-        ),
+    return Tarjeta(
+      alTocar: () => alAbrir(v),
+      child: Padding(
+        padding: EdgeInsets.all(enFila ? 16 : 24),
+        child: enFila
+            ? Row(
+                children: [
+                  dibujo,
+                  const SizedBox(width: 16),
+                  Expanded(child: letras),
+                ],
+              )
+            : Column(children: [dibujo, const SizedBox(height: 14), letras]),
       ),
     );
   }

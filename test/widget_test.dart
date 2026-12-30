@@ -6,6 +6,7 @@ import 'package:noticias_judiciales/datos.dart';
 import 'package:noticias_judiciales/herramientas.dart';
 import 'package:noticias_judiciales/hechos.dart';
 import 'package:noticias_judiciales/main.dart';
+import 'package:noticias_judiciales/movimiento.dart';
 import 'package:noticias_judiciales/portada.dart';
 
 Ficha f(
@@ -273,6 +274,37 @@ void main() {
     'tipo': 'noticia', 'titulo': t, 'url': url, 'medio': medio, 'tema': tema, 'sobre_director': ?dir,
     'publicada': hoyRD().add(Duration(hours: 4 + hora)).toIso8601String(), //
   };
+
+  testWidgets('volver arriba sale al bajar, y sin animaciones todo aparece de una vez', (t) async {
+    pantalla(t, 360);
+    t.view.physicalSize = const Size(360, 640);
+    t.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Inicio(
+          cargador: () async => Datos(lista, DateTime.utc(2026, 12, 28)),
+          archivador: archivo,
+          agrupador: () async => const [],
+        ),
+      ),
+    );
+    await t.pump();
+    await t.pump();
+    for (final x in t.widgetList<FadeTransition>(
+      find.descendant(of: find.byType(Aparece), matching: find.byType(FadeTransition)),
+    )) {
+      expect(x.opacity.value, 1);
+    }
+    final boton = find.byTooltip('Volver arriba').hitTestable();
+    expect(boton, findsNothing);
+    await t.drag(find.byType(CustomScrollView), const Offset(0, -1200));
+    await t.pumpAndSettle();
+    await t.tap(boton);
+    await t.pumpAndSettle();
+    expect(boton, findsNothing);
+    expect(find.byKey(const Key('buscador')).hitTestable(), findsOneWidget);
+  });
 
   testWidgets('Noticias une policiales y judiciales sin repetir', (t) async {
     pantalla(t, 360);
