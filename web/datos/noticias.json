@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-29T23:55:16.381872+00:00",
+"actualizado": "2026-12-30T00:17:10.441668+00:00",
 "tc_leido": "2026-12-29T23:30:38.757003+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,19 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "47beae599c07497e31f1",
+"tipo": "noticia",
+"titulo": "Pepca solicita enviar a juicio a Santiago Hazim y otros siete imputados por caso SeNaSa",
+"url": "https://eldia.com.do/pepca-solicita-enviar-a-juicio-a-santiago-hazim-y-otros-siete-imputados-por-caso-senasa/",
+"medio": "El Día",
+"resumen": "Este artículo fue publicado originalmente en El Día . Santo Domingo.- El Ministerio Público depositó este martes la acusación formal contra el exdirector del Seguro Nacional de Salud (SeNaSa), Santiago Hazim, y otros…",
+"publicada": "2026-12-30T00:04:53+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/09/Implicados-en-Caso-Senasa-a-la-salida-de-la-sala-de-audiencia.-Olga-Verges.webp",
+"criterio": "",
+"policial": false
+},
 {
 "id": "49c38377ee162348ca5c",
 "tipo": "noticia",
@@ -46,6 +59,19 @@
 "publicada": "2026-12-29T23:10:45+00:00",
 "tema": "Corrupción administrativa",
 "imagen": "https://proceso.com.do/wp-content/uploads/2026/12/IMG-20261229-WA0079-367x215.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "c2ba7144f98d6e9890ef",
+"tipo": "noticia",
+"titulo": "MP deposita acusación formal contra Santiago Hazim y demás imputados en caso SeNaSa",
+"url": "https://elnuevodiario.com.do/mp-deposita-acusacion-formal-contra-santiago-hazim-y-demas-imputados-en-caso-senasa/",
+"medio": "El Nuevo Diario",
+"resumen": "EL NUEVO DIARIO, SANTO DOMINGO. – El Ministerio Público depositó formalmente este martes la acusación contra Santiago Marcelo F. Hazim Albainy y otros siete imputados en el caso de corrupción administrativa relacionado…",
+"publicada": "2026-12-29T22:56:30+00:00",
+"tema": "Corrupción administrativa",
+"imagen": "https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/Ministerio-Publico-deposita-acusacion-contra-Hazim-y-demas-imputados-en-caso-SeNaSa.jpg.jpeg?fit=400%2C340&quality=100&ssl=1",
 "criterio": "",
 "policial": false
 },
