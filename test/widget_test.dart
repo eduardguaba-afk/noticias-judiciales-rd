@@ -261,7 +261,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await t.tap(find.text('Noticias'));
+    await t.tap(find.text('Noticias').first);
     await t.pumpAndSettle();
     expect(find.text('Tribunal aplaza audiencia'), findsNothing);
     await t.pump(const Duration(minutes: 5));
@@ -269,10 +269,41 @@ void main() {
     expect(find.text('Tribunal aplaza audiencia'), findsOneWidget);
   });
 
+  testWidgets('cada sección tiene su dirección y «Atrás» vuelve a la anterior', (t) async {
+    pantalla(t, 1200);
+    final rutas = <String>[];
+    Widget sitio(String ruta) => MaterialApp(
+      home: Inicio(
+        cargador: () async => Datos(lista, DateTime.utc(2026, 12, 28)),
+        archivador: archivo,
+        agrupador: () async => const [],
+        ruta: ruta,
+        alNavegar: rutas.add,
+      ),
+    );
+    await t.pumpWidget(sitio('/policia'));
+    await t.pumpAndSettle();
+    expect(find.text('Decisiones y noticias que mencionan a la Policía.'), findsOneWidget);
+    await t.tap(find.text('Noticias').first);
+    await t.pumpAndSettle();
+    expect(rutas, ['/noticias']);
+    await t.pumpWidget(sitio('/noticias'));
+    await t.pumpWidget(sitio('/policia'));
+    await t.pumpAndSettle();
+    expect(find.text('Decisiones y noticias que mencionan a la Policía.'), findsOneWidget);
+    await t.pumpWidget(sitio('/no-existe'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('buscador')), findsOneWidget);
+  });
+
   for (final ancho in [360.0, 1200.0]) {
     testWidgets('secciones y búsqueda a $ancho px', (t) async {
       pantalla(t, ancho);
       Future<void> ir(String s) async {
+        if (ancho < 1100) {
+          await t.tap(find.byTooltip('Menú'));
+          await t.pumpAndSettle();
+        }
         final b = find.descendant(of: find.byKey(const Key('secciones')), matching: find.text(s));
         await t.ensureVisible(b);
         await t.tap(b);
@@ -301,8 +332,9 @@ void main() {
       expect(amarillos(t), ['José Núñez']);
       await ir('Inicio');
       expect(find.byKey(const Key('buscador')), findsOneWidget);
-      await t.ensureVisible(find.text('Cómo fallan').last);
-      await t.tap(find.text('Mi agenda').last);
+      final agenda = find.descendant(of: find.byType(SliverToBoxAdapter), matching: find.text('Mi agenda'));
+      await t.ensureVisible(agenda);
+      await t.tap(agenda);
       await t.pumpAndSettle();
       expect(find.text('Audiencias y plazos'), findsOneWidget);
       await ir('Sentencias');

@@ -11,8 +11,7 @@ bool pideLey(String t) =>
 
 /// Franja azul de entrada: nombre, buscador y cuánto hay dentro.
 class Entrada extends StatefulWidget {
-  const Entrada({super.key, required this.departamento, required this.cifras, required this.alBuscar});
-  final String departamento;
+  const Entrada({super.key, required this.cifras, required this.alBuscar});
   final List<(int, String)> cifras;
   final void Function(String) alBuscar;
   @override
@@ -37,15 +36,9 @@ class _EntradaState extends State<Entrada> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme, ancho = MediaQuery.sizeOf(context).width >= 800;
     final n = NumberFormat.decimalPattern('en');
-    return Column(
+    final texto = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(height: ancho ? 56 : 32),
-        Text(
-          widget.departamento,
-          style: t.titleMedium?.copyWith(color: _dorado, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 12),
         Text(
           'Encuentra la sentencia que tu caso necesita',
           style: (ancho ? t.displaySmall : t.headlineMedium)?.copyWith(
@@ -108,26 +101,49 @@ class _EntradaState extends State<Entrada> {
               ),
           ],
         ),
-        const SizedBox(height: 28),
-        Wrap(
-          spacing: 40,
-          runSpacing: 16,
+      ],
+    );
+    final cifras = [
+      for (final (c, que) in widget.cifras)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final (c, que) in widget.cifras)
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    n.format(c),
-                    style: t.headlineSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
-                  ),
-                  Text(que, style: t.bodySmall?.copyWith(color: _claro)),
-                ],
-              ),
+            Text(
+              n.format(c),
+              style: (ancho ? t.headlineMedium : t.headlineSmall)?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+            ),
+            Text(que, style: t.bodyMedium?.copyWith(color: _claro)),
           ],
         ),
-        SizedBox(height: ancho ? 48 : 32),
-      ],
+    ];
+    if (!ancho) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            texto,
+            const SizedBox(height: 28),
+            Wrap(spacing: 32, runSpacing: 16, children: cifras),
+          ],
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 72),
+      child: Row(
+        children: [
+          Expanded(child: texto),
+          Container(
+            margin: const EdgeInsets.only(left: 64),
+            padding: const EdgeInsets.only(left: 32),
+            decoration: const BoxDecoration(
+              border: Border(left: BorderSide(color: Color(0xFF2F5F92))),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 24, children: cifras),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -158,7 +174,67 @@ class Portada<T> extends StatelessWidget {
     );
     return LayoutBuilder(
       builder: (_, c) {
-        final dos = c.maxWidth >= 640, w = dos ? (c.maxWidth - 32) / 2 : c.maxWidth;
+        final columnas = c.maxWidth >= 960 ? 4 : (c.maxWidth >= 600 ? 2 : 1), w = (c.maxWidth - 32 * (columnas - 1)) / columnas;
+        final novedades = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (ultimas.isNotEmpty) ...[
+              titulo('Últimas del Tribunal Constitucional'),
+              for (final f in ultimas.take(columnas == 4 ? 6 : 3))
+                InkWell(
+                  onTap: () => alLeer(f),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: f.titulo,
+                                style: const TextStyle(fontWeight: FontWeight.w700, color: _azul),
+                              ),
+                              TextSpan(
+                                text: '   ${DateFormat("d 'de' MMMM").format(f.publicada)}',
+                                style: TextStyle(color: gris),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(f.resumen, maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodyMedium),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ],
+        );
+        final ayuda = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            titulo('De dónde sale'),
+            parrafo(
+              'Suprema Corte de Justicia, Tribunal Constitucional, Tribunal Superior Administrativo y Juristeca, la base de la '
+              'Escuela Nacional de la Judicatura. Los resultados abren el documento oficial; algunos del Tribunal Superior Administrativo abren su buscador, donde se escribe el número.',
+            ),
+            parrafo(
+              'Desde 2019 muchas decisiones se publican sin los nombres de las partes. Si no aparece un nombre, busca por número o expediente.',
+            ),
+            titulo('Pregúntale a Claude'),
+            parrafo(
+              'En una computadora con el conector «Monitor judicial RD» instalado, escribe tu pregunta en la app de Claude y te '
+              'responderá con los números y enlaces de este archivo.',
+            ),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              color: Theme.of(context).colorScheme.surfaceContainer,
+              child: Text('Busca sentencias de amparo contra la Policía Nacional desde 2024', style: t.bodyLarge),
+            ),
+          ],
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -191,7 +267,7 @@ class Portada<T> extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const Icon(Icons.chevron_right, color: _azul),
+                            if (columnas < 4) const Icon(Icons.chevron_right, color: _azul),
                           ],
                         ),
                       ),
@@ -199,56 +275,19 @@ class Portada<T> extends StatelessWidget {
                   ),
               ],
             ),
-            if (ultimas.isNotEmpty) ...[
-              titulo('Últimas del Tribunal Constitucional'),
-              for (final f in ultimas)
-                InkWell(
-                  onTap: () => alLeer(f),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: f.titulo,
-                                style: const TextStyle(fontWeight: FontWeight.w700, color: _azul),
-                              ),
-                              TextSpan(
-                                text: '   ${DateFormat("d 'de' MMMM").format(f.publicada)}',
-                                style: TextStyle(color: gris),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(f.resumen, maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodyMedium),
-                      ],
-                    ),
-                  ),
-                ),
+            if (columnas == 4)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 3, child: novedades),
+                  const SizedBox(width: 64),
+                  Expanded(flex: 2, child: ayuda),
+                ],
+              )
+            else ...[
+              novedades,
+              ayuda,
             ],
-            titulo('De dónde sale'),
-            parrafo(
-              'Suprema Corte de Justicia, Tribunal Constitucional, Tribunal Superior Administrativo y Juristeca, la base de la '
-              'Escuela Nacional de la Judicatura. Los resultados abren el documento oficial; algunos del Tribunal Superior Administrativo abren su buscador, donde se escribe el número.',
-            ),
-            parrafo(
-              'Desde 2019 muchas decisiones se publican sin los nombres de las partes. Si no aparece un nombre, busca por número o expediente.',
-            ),
-            titulo('Pregúntale a Claude'),
-            parrafo(
-              'En una computadora con el conector «Monitor judicial RD» instalado, escribe tu pregunta en la app de Claude y te '
-              'responderá con los números y enlaces de este archivo.',
-            ),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              color: Theme.of(context).colorScheme.surfaceContainer,
-              child: Text('Busca sentencias de amparo contra la Policía Nacional desde 2024', style: t.bodyLarge),
-            ),
           ],
         );
       },

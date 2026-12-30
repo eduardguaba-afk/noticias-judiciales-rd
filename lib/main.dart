@@ -12,6 +12,7 @@ import 'hechos.dart';
 import 'herramientas.dart';
 import 'portada.dart';
 import 'resumen.dart';
+import 'sitio.dart';
 
 const departamento = 'Departamento de Litigación y Defensoría Policial';
 
@@ -38,17 +39,63 @@ ThemeData _tema() {
   return ThemeData(colorScheme: c, scaffoldBackgroundColor: c.surface);
 }
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
   @override
-  Widget build(BuildContext context) =>
-      MaterialApp(title: 'Monitor judicial RD', debugShowCheckedModeBanner: false, theme: _tema(), home: const Inicio());
+  State<App> createState() => _AppState();
 }
 
-enum _Vista { inicio, noticias, sentencias, jurisprudencia, policia, leyes, fallos, agenda, resumen }
+class _AppState extends State<App> {
+  final _rutas = Rutas();
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+    title: 'Monitor judicial RD',
+    debugShowCheckedModeBanner: false,
+    theme: _tema(),
+    routerDelegate: _rutas,
+    routeInformationParser: const LectorDeRutas(),
+  );
+}
+
+enum _Vista {
+  inicio('Inicio', 'Inicio', ''),
+  sentencias('Sentencias', 'Sentencias', 'Por parte, número, tribunal y año. El nombre buscado sale en amarillo.', Icons.gavel),
+  leyes('Leyes', 'Leyes y decretos', 'Constitución, códigos, leyes y decretos policiales.', Icons.menu_book),
+  jurisprudencia(
+    'Jurisprudencia',
+    'Jurisprudencia',
+    'Criterios de la Suprema Corte y la sentencia de donde salen.',
+    Icons.format_quote,
+  ),
+  fallos('Cómo fallan', 'Cómo fallan', 'Qué decide cada sala y cada juez, en porcentajes.', Icons.balance),
+  policia('Policía', 'Policía', 'Decisiones y noticias que mencionan a la Policía.', Icons.local_police),
+  noticias('Noticias', 'Noticias', 'Lo que publican los tribunales y la prensa.', Icons.newspaper),
+  agenda('Mi agenda', 'Mi agenda', 'Tus audiencias, plazos y alertas, solo en tu dispositivo.', Icons.event_note),
+  resumen('Resumen', 'Resumen', 'Los temas y materias que más se repiten.', Icons.bar_chart);
+
+  const _Vista(this.menu, this.titulo, this.para, [this.icono = Icons.home]);
+  final String menu, titulo, para;
+  final IconData icono;
+
+  String get ruta => this == inicio ? '/' : '/$name';
+  static _Vista de(String ruta) => values.firstWhere((v) => v.ruta == ruta, orElse: () => inicio);
+  static final secciones = [for (final v in values) (v, v.menu)];
+}
 
 class Inicio extends StatefulWidget {
-  const Inicio({super.key, this.cargador = cargar, this.archivador = abrirArchivo, this.agrupador = abrirGrupos});
+  const Inicio({
+    super.key,
+    this.cargador = cargar,
+    this.archivador = abrirArchivo,
+    this.agrupador = abrirGrupos,
+    this.ruta = '/',
+    this.alNavegar,
+  });
+
+  /// Dirección que muestra el navegador, y a quién avisar cuando se cambia de sección.
+  final String ruta;
+  final void Function(String)? alNavegar;
   final Future<Datos> Function() cargador;
   final Future<Archivo> Function() archivador;
   final Future<List<Grupo>> Function() agrupador;
@@ -59,7 +106,7 @@ class Inicio extends StatefulWidget {
 class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   late Future<Datos> _datos = widget.cargador();
   final _texto = TextEditingController();
-  _Vista _vista = _Vista.inicio;
+  late _Vista _vista = _Vista.de(widget.ruta);
   int _normas = 0;
   String _ley = '';
   String? _tema, _medio;
@@ -92,6 +139,13 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
         )
         .ignore();
     widget.agrupador().then((g) => mounted ? setState(() => _grupos = g) : null).ignore();
+  }
+
+  @override
+  void didUpdateWidget(Inicio vieja) {
+    super.didUpdateWidget(vieja);
+    // «Atrás» y «Adelante» del navegador, o una dirección escrita a mano.
+    if (widget.ruta != vieja.ruta && _Vista.de(widget.ruta) != _vista) _mostrar(_Vista.de(widget.ruta));
   }
 
   Future<void> _traer(Grupo g) async {
@@ -191,17 +245,31 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
   });
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: FutureBuilder<Datos>(
-        future: _datos,
-        builder: (context, s) {
-          if (s.connectionState != ConnectionState.done && !s.hasData) return const Center(child: CircularProgressIndicator());
-          if (s.hasError) {
-            return _Aviso('No se pudieron cargar los datos. Revisa tu conexión.', 'Reintentar', _recargar);
-          }
-          return _contenido(s.data!);
-        },
+  Widget build(BuildContext context) => Title(
+    title: _vista == _Vista.inicio ? 'Monitor judicial RD' : '${_vista.titulo} | Monitor judicial RD',
+    color: azul,
+    child: Scaffold(
+      endDrawer: MenuLateral(secciones: _Vista.secciones, actual: _vista, alAbrir: _ir),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Barra(secciones: _Vista.secciones, actual: _vista, inicio: _Vista.inicio, alAbrir: _ir),
+            Expanded(
+              child: FutureBuilder<Datos>(
+                future: _datos,
+                builder: (context, s) {
+                  if (s.connectionState != ConnectionState.done && !s.hasData) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (s.hasError) {
+                    return _Aviso('No se pudieron cargar los datos. Revisa tu conexión.', 'Reintentar', _recargar);
+                  }
+                  return _contenido(s.data!);
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );
@@ -240,34 +308,16 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     };
     return SelectionArea(
       child: CustomScrollView(
+        key: ValueKey(_vista), // cada sección empieza arriba
         slivers: [
           SliverToBoxAdapter(child: _vista == _Vista.inicio ? _entrada(d) : _encabezado(d)),
-          if (_vista != _Vista.inicio) _franja(_pestanas()),
           if (_vista == _Vista.inicio)
             _franja(
+              ancha: true,
               Portada<_Vista>(
-                secciones: const [
-                  (
-                    _Vista.sentencias,
-                    Icons.gavel,
-                    'Sentencias',
-                    'Por parte, número, tribunal y año. El nombre buscado sale en amarillo.',
-                  ),
-                  (_Vista.leyes, Icons.menu_book, 'Leyes y decretos', 'Constitución, códigos, leyes y decretos policiales.'),
-                  (_Vista.fallos, Icons.balance, 'Cómo fallan', 'Qué decide cada sala y cada juez, en porcentajes.'),
-                  (
-                    _Vista.jurisprudencia,
-                    Icons.format_quote,
-                    'Jurisprudencia',
-                    'Criterios de la Suprema Corte y la sentencia de donde salen.',
-                  ),
-                  (_Vista.agenda, Icons.event_note, 'Mi agenda', 'Tus audiencias, plazos y alertas, solo en tu dispositivo.'),
-                  (_Vista.policia, Icons.local_police, 'Policía', 'Decisiones y noticias que mencionan a la Policía.'),
-                  (_Vista.noticias, Icons.newspaper, 'Noticias', 'Lo que publican los tribunales y la prensa.'),
-                  (_Vista.resumen, Icons.bar_chart, 'Resumen', 'Los temas y materias que más se repiten.'),
-                ],
+                secciones: [for (final v in _Vista.values.skip(1)) (v, v.icono, v.titulo, v.para)],
                 alAbrir: _ir,
-                ultimas: d.de(Tipo.sentencia).take(3).toList(),
+                ultimas: d.de(Tipo.sentencia).take(6).toList(),
                 alLeer: (f) => launchUrl(Uri.parse(f.url), webOnlyWindowName: '_blank'),
               ),
             )
@@ -275,15 +325,15 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
             _franja(
               Resumen(
                 datos: d,
-                alElegir: (tipo, t) => setState(() {
+                alElegir: (tipo, t) {
                   _limpiar();
-                  _tema = t;
-                  _vista = switch (tipo) {
+                  _ir(switch (tipo) {
                     Tipo.sentencia => _Vista.sentencias,
                     Tipo.jurisprudencia => _Vista.jurisprudencia,
                     Tipo.noticia => _Vista.noticias,
-                  };
-                }),
+                  });
+                  setState(() => _tema = t);
+                },
               ),
             )
           else if (_vista == _Vista.leyes)
@@ -298,11 +348,11 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                       libreta: _libreta!,
                       listo: _archivo?.completo ?? false,
                       contar: (t) => filtrar(_sentencias(d), texto: t).length,
-                      alVer: (t) => setState(() {
+                      alVer: (t) {
                         _limpiar();
-                        _texto.text = _buscado = t;
-                        _vista = _Vista.sentencias;
-                      }),
+                        _ir(_Vista.sentencias);
+                        setState(() => _texto.text = _buscado = t);
+                      },
                     ),
             )
           else ...[
@@ -321,16 +371,11 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
                 }),
               ),
           ],
-          _franja(
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 32),
-              child: Text(
-                'Recopilación automática; no es un sitio oficial del Poder Judicial ni del Tribunal Constitucional. Las sentencias se '
-                'toman del Tribunal Constitucional, de los boletines de la Suprema Corte de Justicia y del buscador del Tribunal Superior '
-                'Administrativo; los nombres aparecen como los publicó cada tribunal. Los criterios vienen de «Principales Decisiones». Lee siempre el texto completo de la decisión antes de citarla. Los titulares y las fotos '
-                'pertenecen a cada medio. Una noticia sobre un arresto o una acusación no prueba culpabilidad.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-              ),
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Pie(secciones: _Vista.secciones, alAbrir: _ir),
             ),
           ),
         ],
@@ -350,17 +395,17 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     _ => [...d.fichas.where((f) => f.policial), ...?_archivo?.fichas.where((f) => f.policial)],
   };
 
-  Widget _centrado(Widget w) => Center(
-    child: Container(
-      constraints: const BoxConstraints(maxWidth: 860),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      width: double.infinity,
-      child: w,
-    ),
+  Widget _centrado(Widget w) => Ancho(lectura: true, child: w);
+  Widget _franja(Widget w, {bool ancha = false}) => SliverToBoxAdapter(
+    child: Ancho(lectura: !ancha, child: w),
   );
-  Widget _franja(Widget w) => SliverToBoxAdapter(child: _centrado(w));
 
-  void _ir(_Vista v) => setState(() {
+  void _ir(_Vista v) {
+    _mostrar(v);
+    widget.alNavegar?.call(v.ruta);
+  }
+
+  void _mostrar(_Vista v) => setState(() {
     _vista = v;
     _tema = _medio = null; // cada sección tiene sus propios temas
     _dias = _ano = null;
@@ -372,9 +417,8 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     color: azul,
     child: Column(
       children: [
-        _centrado(
-          Entrada(
-            departamento: departamento,
+        Ancho(
+          child: Entrada(
             cifras: [
               (d.de(Tipo.sentencia).length + (_archivo?.total ?? 0), 'sentencias'),
               if (_normas > 0) (_normas, 'leyes y normas'),
@@ -397,126 +441,39 @@ class _InicioState extends State<Inicio> with WidgetsBindingObserver {
     ),
   );
 
+  /// Franja con el título de cada sección.
   Widget _encabezado(Datos d) {
-    final t = Theme.of(context).textTheme;
-    const claro = Color(0xFFC9D9EA);
-    final ancho = MediaQuery.sizeOf(context).width >= 800;
-    final n = NumberFormat.decimalPattern('en');
-    final datos = [
-      _dato(n.format(d.de(Tipo.sentencia).length + (_archivo?.total ?? 0)), 'sentencias'),
-      _dato(n.format(d.de(Tipo.jurisprudencia).length), 'criterios de la Suprema Corte'),
-      _dato(n.format(d.de(Tipo.noticia).length), 'noticias judiciales'),
-    ];
-    return ColoredBox(
-      color: azul,
-      child: Column(
-        children: [
-          _centrado(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 28),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        departamento,
-                        style: (ancho ? t.headlineMedium : t.headlineSmall)?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: dorado,
-                          height: 1.2,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: _recargar,
-                      color: Colors.white,
-                      icon: const Icon(Icons.refresh),
-                      tooltip: 'Volver a cargar',
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Sentencias, jurisprudencia y noticias judiciales',
-                  style: t.titleLarge?.copyWith(fontWeight: FontWeight.w500, color: Colors.white),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'República Dominicana. Actualizado el ${DateFormat("d 'de' MMMM, h:mm a").format(d.actualizado)}',
-                  style: t.bodyMedium?.copyWith(color: claro),
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 20),
-                  child: Divider(height: 1, color: Color(0xFF2F5F92)),
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final x in datos)
-                      Expanded(
-                        child: Padding(padding: const EdgeInsets.only(right: 12), child: x),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-              ],
+    final t = Theme.of(context), gris = t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant);
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.symmetric(vertical: 24),
+      color: t.colorScheme.surfaceContainer,
+      child: Ancho(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _vista.titulo,
+                    style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700, color: azul),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(_vista.para, style: t.textTheme.bodyLarge),
+                  const SizedBox(height: 6),
+                  Text('Actualizado el ${DateFormat("d 'de' MMMM, h:mm a").format(d.actualizado)}', style: gris),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(
-            height: 5,
-            width: double.infinity,
-            child: ColoredBox(color: dorado),
-          ),
-        ],
+            IconButton(onPressed: _recargar, color: azul, icon: const Icon(Icons.refresh), tooltip: 'Volver a cargar'),
+          ],
+        ),
       ),
     );
   }
-
-  Widget _dato(String n, String que) {
-    final t = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          n,
-          style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: Colors.white),
-        ),
-        Text(que, style: t.bodySmall?.copyWith(color: const Color(0xFFC9D9EA))),
-      ],
-    );
-  }
-
-  Widget _pestanas() => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 20),
-    child: Wrap(
-      key: const Key('secciones'),
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final (v, nombre) in const [
-          (_Vista.inicio, 'Inicio'),
-          (_Vista.noticias, 'Noticias'),
-          (_Vista.sentencias, 'Sentencias'),
-          (_Vista.jurisprudencia, 'Jurisprudencia'),
-          (_Vista.policia, 'Policía'),
-          (_Vista.leyes, 'Leyes'),
-          (_Vista.fallos, 'Cómo fallan'),
-          (_Vista.agenda, 'Mi agenda'),
-          (_Vista.resumen, 'Resumen'),
-        ])
-          ChoiceChip(
-            label: Text(nombre),
-            selected: _vista == v,
-            showCheckmark: false,
-            selectedColor: azul,
-            labelStyle: TextStyle(color: _vista == v ? Colors.white : azul, fontWeight: FontWeight.w600),
-            onSelected: (_) => _ir(v),
-          ),
-      ],
-    ),
-  );
 
   Widget _filtros(List<Ficha> base, String total) {
     final t = Theme.of(context);
