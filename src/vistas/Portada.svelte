@@ -5,6 +5,7 @@
   import { DIA, hoyRD, pideLey } from '../lib/datos';
   import { agrupar, porImportancia } from '../lib/hechos';
   import { archivo, datos, leer } from '../lib/estado.svelte';
+  import { revelar } from '../lib/movimiento';
   import { enlace, ir } from '../lib/ruta.svelte';
   import { SECCIONES } from '../lib/secciones';
   import { diaMes, miles } from '../lib/textos';
@@ -60,7 +61,7 @@
   <h2 id="que">Qué puedes hacer</h2>
   <ul class="tarjetas" aria-labelledby="que">
     {#each SECCIONES.slice(1) as s, i (s.id)}
-      <li style:--i={i}>
+      <li style:--i={i} {@attach revelar}>
         <a href={enlace(s.id)}><span class="redondo"><Icono d={s.icono} t={28} /></span><span><b>{s.titulo}</b><small>{s.para}</small></span><Icono d={mdiArrowRight} t={20} /></a>
       </li>
     {/each}
@@ -72,7 +73,7 @@
   {/if}
 
   <div class="dos-columnas">
-    <section>
+    <section {@attach revelar}>
       <h2>Últimas del Tribunal Constitucional</h2>
       {#if datos.fase === 'fallo'}
         <Reintento texto="No se pudieron cargar los datos." alPulsar={() => datos.cargar()} />
@@ -86,7 +87,7 @@
         </ul>
       {/if}
     </section>
-    <section class="prosa">
+    <section class="prosa" {@attach revelar}>
       <h2>De dónde sale</h2>
       <p>Suprema Corte de Justicia, Tribunal Constitucional, Tribunal Superior Administrativo y Juristeca, la base de la Escuela Nacional de la Judicatura. Los resultados abren el documento oficial; algunos del Tribunal Superior Administrativo abren su buscador, donde se escribe el número.</p>
       <p>Desde 2019 muchas decisiones se publican sin los nombres de las partes. Si no aparece un nombre, busca por número o expediente.</p>

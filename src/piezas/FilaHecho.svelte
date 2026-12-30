@@ -2,6 +2,7 @@
   import { mdiChevronDown, mdiGavel } from '@mdi/js';
   import type { Ficha } from '../lib/datos';
   import { portada } from '../lib/hechos';
+  import { revelar } from '../lib/movimiento';
   import { ICONO_TEMA } from '../lib/secciones';
   import { diaMes, hora } from '../lib/textos';
   import Icono from './Icono.svelte';
@@ -12,13 +13,14 @@
   const medios = $derived(new Set(notas.map((x) => x.medio)).size);
   let abierto = $state(false);
   let sinFoto = $state(false);
+  let fotoLista = $state(false);
 </script>
 
-<article class="hecho">
+<article class="hecho" {@attach revelar}>
   <a class="nota" href={n.url} target="_blank" rel="noopener">
     <span class="foto">
       {#if n.imagen && !sinFoto}
-        <img src={n.imagen} alt="" loading="lazy" decoding="async" onerror={() => (sinFoto = true)} />
+        <img src={n.imagen} alt="" loading="lazy" decoding="async" class={{ lista: fotoLista }} onload={() => (fotoLista = true)} onerror={() => (sinFoto = true)} />
       {:else}
         <Icono d={ICONO_TEMA[n.tema] ?? mdiGavel} t={32} />
       {/if}

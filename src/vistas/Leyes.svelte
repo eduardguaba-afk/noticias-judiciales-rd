@@ -2,6 +2,7 @@
   import { mdiOpenInNew } from '@mdi/js';
   import { palabrasDe, sinTildes } from '../lib/datos';
   import { leer } from '../lib/estado.svelte';
+  import { aparecer, revelar } from '../lib/movimiento';
   import { FILAS, filtrarPor, paso, ruta } from '../lib/ruta.svelte';
   import { miles, partesNorma } from '../lib/textos';
   import Buscador from '../piezas/Buscador.svelte';
@@ -32,7 +33,7 @@
   <ul class="normas">
     {#each xs as x (x.url + x.titulo)}
       {const p = $derived(partesNorma(x.titulo))}
-      <li><a href={x.url} target="_blank" rel="noopener"><span class="num"><small>{p.clase || 'Documento'}</small>{#if p.numero}<b><Marcado texto={p.numero} buscado={ruta.q} /></b>{/if}</span><span><Marcado texto={p.texto} buscado={ruta.q} /></span><Icono d={mdiOpenInNew} t={18} /></a></li>
+      <li {@attach revelar}><a href={x.url} target="_blank" rel="noopener"><span class="num"><small>{p.clase || 'Documento'}</small>{#if p.numero}<b><Marcado texto={p.numero} buscado={ruta.q} /></b>{/if}</span><span><Marcado texto={p.texto} buscado={ruta.q} /></span><Icono d={mdiOpenInNew} t={18} /></a></li>
     {/each}
   </ul>
 {/snippet}
@@ -48,6 +49,7 @@
   {const lista = $derived(busca(todas, ruta.q))}
   {const resto = $derived(ruta.q ? lista : leyes)}
   <p class="gris" role="status">{lista.length === 1 ? '1 norma' : `${miles(lista.length)} normas. El texto se abre en la web oficial que lo publica.`}</p>
+  <div {@attach (el) => { void ruta.ver; aparecer(el); }}>
   {#if solo}<p class="gris">Los avisos de derogación salen de los propios decretos; confirma siempre la vigencia.</p>{/if}
   {#if solo && !ruta.q}
     {#each new Set(policia.map((x) => x.grupo)) as g (g)}
@@ -60,7 +62,7 @@
       <ul class="tomos">
         {#each PRINCIPALES.flatMap((p) => todas.find((x) => x.titulo.startsWith(p)) ?? []) as x (x.url)}
           {const p = $derived(partesNorma(x.titulo))}
-          <li><a href={x.url} target="_blank" rel="noopener"><small>{p.clase}</small><b>{p.numero}</b><span class="corto">{p.texto}</span></a></li>
+          <li {@attach revelar}><a href={x.url} target="_blank" rel="noopener"><small>{p.clase}</small><b>{p.numero}</b><span class="corto">{p.texto}</span></a></li>
         {/each}
       </ul>
       <h2>Leyes, de la más nueva a la más antigua</h2>
@@ -72,6 +74,7 @@
       <div class="vacio"><p>Ninguna norma coincide con la búsqueda.</p></div>
     {/if}
   {/if}
+  </div>
 {:catch}
   <Reintento texto="No se pudo cargar." alPulsar={() => (pedido = leer('leyes'))} />
 {/await}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { palabrasDe, sinTildes } from '../lib/datos';
   import { leer } from '../lib/estado.svelte';
+  import { aparecer, revelar } from '../lib/movimiento';
   import { filtrarPor, ruta } from '../lib/ruta.svelte';
   import { miles } from '../lib/textos';
   import Buscador from '../piezas/Buscador.svelte';
@@ -26,10 +27,10 @@
 {:then j}
   {const lista = $derived(busca(jueces ? j.jueces : j.salas, ruta.q))}
   <p class="gris">{j.nota} Son conteos de decisiones ya publicadas: no predicen cómo se fallará un caso.</p>
-  <div class="paneles">
+  <div class="paneles" {@attach (el) => { void ruta.ver; aparecer(el); }}>
   {#each lista.slice(0, 40) as [nombre, materia, total, sentidos] (nombre + materia)}
     {const mayor = $derived(Object.entries(sentidos).filter(([q]) => q !== 'Otros resultados').sort((a, b) => b[1] - a[1])[0])}
-    <section class="panel barras fallo">
+    <section class="panel barras fallo" {@attach revelar}>
       <h2><Marcado texto={nombre} buscado={ruta.q} /></h2>
       <p class="gris">{materia}, {miles(total)} decisiones</p>
       {#if mayor}<p class="destaca"><b>{Math.round((mayor[1] * 100) / total)} %</b>{mayor[0]}, lo más frecuente</p>{/if}

@@ -3,6 +3,7 @@
   import { type Ficha, conteo, filtrar, hoyRD, diaDe } from '../lib/datos';
   import { archivo, datos, guardar, juzgados, libreta } from '../lib/estado.svelte';
   import { type Hecho, agrupar, porImportancia, visibles } from '../lib/hechos';
+  import { aparecer } from '../lib/movimiento';
   import { FILAS, filtrarPor, paso, ruta } from '../lib/ruta.svelte';
   import { diaMesAno, mayuscula, mesAno, miles, tituloDia } from '../lib/textos';
   import Buscador from '../piezas/Buscador.svelte';
@@ -169,7 +170,7 @@
         </details>
       {/if}
     </aside>
-    <div class="resultados">
+    <div class="resultados" {@attach (el) => { void ruta.ver; aparecer(el); }}>
       {#if cargando}
         <Esqueleto />
       {:else}

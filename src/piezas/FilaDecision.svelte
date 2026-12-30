@@ -2,6 +2,7 @@
   import { mdiChevronDown, mdiContentCopy, mdiOpenInNew } from '@mdi/js';
   import { type Ficha, coincidencias } from '../lib/datos';
   import { copiar } from '../lib/estado.svelte';
+  import { revelar } from '../lib/movimiento';
   import { cita, fechaDe } from '../lib/textos';
   import Hoja from './Hoja.svelte';
   import Icono from './Icono.svelte';
@@ -17,7 +18,7 @@
   const tsa = $derived(f.url.endsWith('consultatsa.poderjudicial.gob.do/'));
 </script>
 
-<article class={['decision', { criterio }]}>
+<article class={['decision', { criterio }]} {@attach revelar}>
   <Hoja ms={f.publicada} conDia={f.conDia} />
   <div>
   <h3><Marcado texto={f.titulo} {buscado} /></h3>
