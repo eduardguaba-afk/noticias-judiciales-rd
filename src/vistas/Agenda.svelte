@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mdiBellOutline, mdiBellRing, mdiClose, mdiGavel, mdiPlus, mdiTimerOutline, mdiTrashCanOutline } from '@mdi/js';
+  import { mdiBellOutline, mdiBellRing, mdiCalendarText, mdiClose, mdiPlus, mdiTrashCanOutline } from '@mdi/js';
   import { slide } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
   import { filtrar } from '../lib/datos';
@@ -7,6 +7,7 @@
   import { type Fecha, falta } from '../lib/libreta';
   import { enlace } from '../lib/ruta.svelte';
   import { diaMesAno, diaSemana, hora, miles } from '../lib/textos';
+  import Hoja from '../piezas/Hoja.svelte';
   import Icono from '../piezas/Icono.svelte';
   import Opciones from '../piezas/Opciones.svelte';
 
@@ -41,19 +42,21 @@
   };
 </script>
 
-<h2>Audiencias y plazos</h2>
-{#if !libreta.fechas.length}<p class="gris">Anota tus audiencias y vencimientos para verlos aquí ordenados.</p>{/if}
-<ul class="agenda">
+<div class="libreta">
+<section>
+<div class="cabeza"><h2>Audiencias y plazos</h2><button type="button" class="boton" onclick={abrir}><Icono d={mdiPlus} t={20} />Añadir audiencia o plazo</button></div>
+{#if !libreta.fechas.length}<div class="nada"><Icono d={mdiCalendarText} t={48} /><p>Anota tus audiencias y vencimientos para verlos aquí ordenados.</p></div>{/if}
+<ul class="agenda fechas">
   {#each libreta.fechas as f (f)}
     <li transition:slide={suave}>
-      <Icono d={f.tipo === 'Audiencia' ? mdiGavel : mdiTimerOutline} />
-      <span><b>{f.nota}</b><small>{f.tipo}, {larga(f.cuando)}</small><small>{falta(f.cuando)}</small></span>
+      <Hoja ms={Date.parse(`${f.cuando}Z`)} />
+      <span><b>{f.nota}</b><small>{f.tipo}, {larga(f.cuando)}</small><small class={['falta', { pronto: /^(Hoy|Mañana)/.test(falta(f.cuando)) }]}>{falta(f.cuando)}</small></span>
       <button type="button" class="icono" aria-label="Borrar {f.nota}" onclick={() => borrar(f)}><Icono d={mdiTrashCanOutline} /></button>
     </li>
   {/each}
 </ul>
-<button type="button" class="boton" onclick={abrir}><Icono d={mdiPlus} t={20} />Añadir audiencia o plazo</button>
-
+</section>
+<section class="panel">
 <h2>Alertas</h2>
 {#if !libreta.alertas.length}
   <p class="gris">En Sentencias, busca un nombre o un tema y toca «Seguir». Aquí verás cuándo aparecen resultados nuevos.</p>
@@ -74,6 +77,8 @@
     </li>
   {/each}
 </ul>
+</section>
+</div>
 <p class="gris chico">La agenda y las alertas se guardan solo en este dispositivo: si borras los datos del navegador, se pierden. La página no envía avisos cuando está cerrada ni calcula plazos legales; confirma cada vencimiento.</p>
 
 <dialog bind:this={ventana} class="ventana" aria-labelledby="nueva">

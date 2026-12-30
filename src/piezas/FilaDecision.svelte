@@ -3,6 +3,7 @@
   import { type Ficha, coincidencias } from '../lib/datos';
   import { copiar } from '../lib/estado.svelte';
   import { cita, fechaDe } from '../lib/textos';
+  import Hoja from './Hoja.svelte';
   import Icono from './Icono.svelte';
   import Marcado from './Marcado.svelte';
   let { f, buscado }: { f: Ficha; buscado: string } = $props();
@@ -16,23 +17,29 @@
   const tsa = $derived(f.url.endsWith('consultatsa.poderjudicial.gob.do/'));
 </script>
 
-<article class="decision">
+<article class={['decision', { criterio }]}>
+  <Hoja ms={f.publicada} conDia={f.conDia} />
+  <div>
   <h3><Marcado texto={f.titulo} {buscado} /></h3>
   <p class="datos">
     <b>{f.medio}</b>
     {#if !criterio}<span>{f.tema}</span>{/if}
-    <span>{fechaDe(f)}</span>
+    <span class="fecha">{fechaDe(f)}</span>
     {#if f.detalle}<span><Marcado texto={f.detalle} {buscado} /></span>{/if}
     {#if f.referencia}<span>{criterio ? '' : 'Exp. '}{f.referencia}</span>{/if}
   </p>
   {#if partes}
-    {#if f.recurrente}<p><b>Recurrente: </b><Marcado texto={f.recurrente} {buscado} /></p>{/if}
-    {#if f.recurrido}<p><b>Recurrido: </b><Marcado texto={f.recurrido} {buscado} /></p>{/if}
+    {#if f.recurrente || f.recurrido}
+      <dl class="partes">
+        {#if f.recurrente}<div><dt>Recurrente</dt><dd><Marcado texto={f.recurrente} {buscado} /></dd></div>{/if}
+        {#if f.recurrido}<div><dt>Recurrido</dt><dd><Marcado texto={f.recurrido} {buscado} /></dd></div>{/if}
+      </dl>
+    {/if}
     {#if !f.recurrente && !f.recurrido}<p class="gris">El documento oficial no muestra aquí los nombres de las partes.</p>{/if}
   {/if}
   {#if f.resumen}<p class={{ corto: !abierto }}><Marcado texto={f.resumen} {buscado} /></p>{/if}
   {#if f.criterio && criterio}
-    <p class={{ corto: !abierto }}><Marcado texto={f.criterio} {buscado} /></p>
+    <blockquote class={{ corto: !abierto }}><Marcado texto={f.criterio} {buscado} /></blockquote>
   {:else if f.criterio}
     <div class={['pliegue', { abierto }]} inert={!abierto}><div><p><b>Sumario oficial: </b><Marcado texto={f.criterio} {buscado} /></p></div></div>
   {/if}
@@ -50,5 +57,6 @@
       {tsa ? 'Copiar número y buscar en el TSA' : f.url.includes('#page=') ? `Abrir boletín, página ${f.url.split('=').at(-1)}` : 'Abrir sentencia'}
     </a>
     <button type="button" onclick={() => copiar(cita(f), 'Cita copiada')}><Icono d={mdiContentCopy} t={18} />Copiar cita</button>
+  </div>
   </div>
 </article>

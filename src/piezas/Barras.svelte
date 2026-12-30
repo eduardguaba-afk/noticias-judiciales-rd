@@ -4,7 +4,7 @@
   const maximo = $derived(Math.max(1, ...valores.map((v) => v[1])));
 </script>
 
-<section class="barras">
+<section class="panel barras">
   <h2>{titulo}</h2>
   <ul>
     {#each valores as [nombre, n], i (nombre)}

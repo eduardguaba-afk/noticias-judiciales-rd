@@ -1,3 +1,4 @@
+import { partesNorma } from '../src/lib/textos';
 import { describe, expect, it, test } from 'vitest';
 import type { Fila } from '../src/lib/datos';
 import { coincidencias, deArchivo, deJson, direccionNueva, filtrar, pideLey, unir } from '../src/lib/datos';
@@ -128,4 +129,11 @@ test('la agenda lee lo que guardó la versión anterior y lo conserva igual', ()
   expect(abrirLibreta(almacen).fechas.map((x) => x.nota)).toEqual(['Antes', 'Caso Pérez']);
   expect(falta('2027-01-15T09:00:00.000', new Date(2027, 0, 14, 23))).toBe('Mañana');
   expect(falta('2027-01-15T09:00:00.000', new Date(2027, 0, 18))).toBe('Pasó hace 3 días');
+});
+
+test('separa clase, número y texto de una norma', () => {
+  expect(partesNorma('Ley núm. 107-13, sobre los Derechos')).toEqual({ clase: 'Ley', numero: '107-13', texto: 'Sobre los Derechos' });
+  expect(partesNorma('Ley Núm. 3-25 que designa')).toEqual({ clase: 'Ley', numero: '3-25', texto: 'Que designa' });
+  expect(partesNorma('Constitución de la República Dominicana 2024')).toEqual({ clase: 'Constitución', numero: '2024', texto: 'De la República Dominicana' });
+  expect(partesNorma('Compendio de Políticas')).toEqual({ clase: '', numero: '', texto: 'Compendio de Políticas' });
 });

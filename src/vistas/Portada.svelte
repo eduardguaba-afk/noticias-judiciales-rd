@@ -1,13 +1,15 @@
 <script lang="ts">
-  import { mdiMagnify } from '@mdi/js';
+  import { mdiArrowRight, mdiMagnify, mdiScaleBalance } from '@mdi/js';
   import { Tween, prefersReducedMotion } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
-  import { pideLey } from '../lib/datos';
+  import { DIA, hoyRD, pideLey } from '../lib/datos';
+  import { agrupar, porImportancia } from '../lib/hechos';
   import { archivo, datos, leer } from '../lib/estado.svelte';
   import { enlace, ir } from '../lib/ruta.svelte';
   import { SECCIONES } from '../lib/secciones';
   import { diaMes, miles } from '../lib/textos';
   import Esqueleto from '../piezas/Esqueleto.svelte';
+  import FilaHecho from '../piezas/FilaHecho.svelte';
   import Icono from '../piezas/Icono.svelte';
   import Reintento from '../piezas/Reintento.svelte';
 
@@ -17,6 +19,10 @@
   archivo.indice().catch(() => {});
 
   const buscar = (q: string) => q.trim() && ir(pideLey(q) ? 'leyes' : 'sentencias', { q: q.trim() });
+  // Lo más importante de los últimos tres días que tenga foto.
+  const destacadas = $derived(
+    datos.fase === 'listo' ? porImportancia(agrupar(datos.noticias.filter((f) => f.imagen && f.publicada > hoyRD() - 2 * DIA))).slice(0, 3) : [],
+  );
   // Las cifras suben juntas cuando ya se conocen todas.
   const listas = $derived(datos.fase === 'listo' && archivo.total > 0 && normas > 0);
   const sube = Tween.of(() => (listas ? 1 : 0), { duration: prefersReducedMotion.current ? 0 : 800, easing: cubicOut });
@@ -28,6 +34,7 @@
 </script>
 
 <header class="entrada">
+  <span class="sello"><Icono d={mdiScaleBalance} t={420} /></span>
   <div class="ancho">
     <h1 tabindex="-1">Encuentra la sentencia que tu caso necesita</h1>
     <p>Decisiones de los tribunales dominicanos y leyes, con el enlace al documento oficial.</p>
@@ -45,7 +52,7 @@
     {#each cifras as [n, que] (que)}
       <div>
         <dt>{que}</dt>
-        <dd aria-label={miles(n)}>{listas ? miles(Math.round(n * sube.current)) : '\u00a0'}</dd>
+        <dd aria-label={miles(n)}>{listas ? miles(Math.round(n * sube.current)) : datos.fase === 'fallo' ? '—' : '\u00a0'}</dd>
       </div>
     {/each}
   </dl>
@@ -54,10 +61,15 @@
   <ul class="tarjetas" aria-labelledby="que">
     {#each SECCIONES.slice(1) as s, i (s.id)}
       <li style:--i={i}>
-        <a href={enlace(s.id)}><span class="redondo"><Icono d={s.icono} t={28} /></span><span><b>{s.titulo}</b><small>{s.para}</small></span></a>
+        <a href={enlace(s.id)}><span class="redondo"><Icono d={s.icono} t={28} /></span><span><b>{s.titulo}</b><small>{s.para}</small></span><Icono d={mdiArrowRight} t={20} /></a>
       </li>
     {/each}
   </ul>
+
+  {#if destacadas.length}
+    <div class="cabeza"><h2>Noticias destacadas</h2><a class="mas" href={enlace('noticias')}>Ver todas<Icono d={mdiArrowRight} t={18} /></a></div>
+    <div class="notas tres">{#each destacadas as h (h.notas[0].url)}<FilaHecho notas={h.notas} buscado="" conFecha />{/each}</div>
+  {/if}
 
   <div class="dos-columnas">
     <section>

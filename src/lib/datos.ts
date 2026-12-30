@@ -41,10 +41,10 @@ export const horaRD = (iso: string) => Date.parse(iso) - CUATRO_HORAS;
 export const diaDe = (ms: number) => Math.floor(ms / DIA) * DIA;
 export const hoyRD = () => diaDe(Date.now() - CUATRO_HORAS);
 
-const SIN_TILDE: Record<string, string> = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u', ñ: 'n' };
+const SIN_TILDE: Record<string, string> = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u', ñ: 'n', à: 'a', è: 'e', ì: 'i', ò: 'o', ù: 'u' }; // las graves son erratas de algunos documentos
 
 /** Minúsculas y sin tildes, con el mismo largo que el original. */
-export const sinTildes = (t: string) => t.toLowerCase().replace(/[áéíóúüñ]/g, (c) => SIN_TILDE[c]);
+export const sinTildes = (t: string) => t.toLowerCase().replace(/[áéíóúüñàèìòù]/g, (c) => SIN_TILDE[c]);
 
 export const palabrasDe = (t: string) => sinTildes(t).split(/[\s,;]+/).filter(Boolean);
 

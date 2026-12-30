@@ -3,7 +3,7 @@
   import { palabrasDe, sinTildes } from '../lib/datos';
   import { leer } from '../lib/estado.svelte';
   import { FILAS, filtrarPor, paso, ruta } from '../lib/ruta.svelte';
-  import { miles } from '../lib/textos';
+  import { miles, partesNorma } from '../lib/textos';
   import Buscador from '../piezas/Buscador.svelte';
   import Esqueleto from '../piezas/Esqueleto.svelte';
   import Icono from '../piezas/Icono.svelte';
@@ -31,7 +31,8 @@
 {#snippet filas(xs: Norma[])}
   <ul class="normas">
     {#each xs as x (x.url + x.titulo)}
-      <li><a href={x.url} target="_blank" rel="noopener"><span><Marcado texto={x.titulo} buscado={ruta.q} /></span><Icono d={mdiOpenInNew} t={18} /></a></li>
+      {const p = $derived(partesNorma(x.titulo))}
+      <li><a href={x.url} target="_blank" rel="noopener"><span class="num"><small>{p.clase || 'Documento'}</small>{#if p.numero}<b><Marcado texto={p.numero} buscado={ruta.q} /></b>{/if}</span><span><Marcado texto={p.texto} buscado={ruta.q} /></span><Icono d={mdiOpenInNew} t={18} /></a></li>
     {/each}
   </ul>
 {/snippet}
@@ -56,7 +57,12 @@
   {:else}
     {#if !ruta.q}
       <h2>Las más usadas</h2>
-      {@render filas(PRINCIPALES.flatMap((p) => todas.find((x) => x.titulo.startsWith(p)) ?? []))}
+      <ul class="tomos">
+        {#each PRINCIPALES.flatMap((p) => todas.find((x) => x.titulo.startsWith(p)) ?? []) as x (x.url)}
+          {const p = $derived(partesNorma(x.titulo))}
+          <li><a href={x.url} target="_blank" rel="noopener"><small>{p.clase}</small><b>{p.numero}</b><span class="corto">{p.texto}</span></a></li>
+        {/each}
+      </ul>
       <h2>Leyes, de la más nueva a la más antigua</h2>
     {/if}
     {@render filas(resto.slice(0, paso.filas))}

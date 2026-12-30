@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mdiArrowUp, mdiClose, mdiMenu, mdiRefresh } from '@mdi/js';
+  import { mdiArrowUp, mdiClose, mdiMenu, mdiRefresh, mdiScaleBalance } from '@mdi/js';
   import { fade, fly } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
   import { archivo, aviso, datos, versionNueva } from './lib/estado.svelte';
@@ -53,7 +53,7 @@
 <button type="button" class="saltar" onclick={() => document.querySelector<HTMLElement>('main h1')?.focus()}>Saltar al contenido</button>
 <div class={['barra', { sombra: y > 4 }]}>
   <div class="ancho">
-    <a class="marca" href={enlace('inicio')}>{DEPARTAMENTO}</a>
+    <a class="marca" href={enlace('inicio')}><span class="emblema"><Icono d={mdiScaleBalance} t={24} /></span><span>{DEPARTAMENTO}</span></a>
     <nav aria-label="Secciones"><ul>{@render enlaces()}</ul></nav>
     <button type="button" class="icono abre-menu" aria-label="Menú" aria-haspopup="dialog" onclick={() => menu.showModal()}><Icono d={mdiMenu} t={28} /></button>
   </div>
@@ -76,25 +76,25 @@
         <div>
           <h1 tabindex="-1">{s.titulo}</h1>
           <p>{s.para}</p>
-          <p class="gris">{datos.actualizado ? `Actualizado el ${diaMes(datos.actualizado)}, ${hora(datos.actualizado)}` : '\u00a0'}</p>
+          <p class="gris">{datos.actualizado ? `Actualizado el ${diaMes(datos.actualizado)}, ${hora(datos.actualizado)}` : '\u00a0'}<button type="button" class="icono" aria-label="Volver a cargar" title="Volver a cargar" onclick={recargar}><Icono d={mdiRefresh} t={20} /></button></p>
         </div>
-        <button type="button" class="icono" aria-label="Volver a cargar" onclick={recargar}><Icono d={mdiRefresh} /></button>
+        <span class="sello"><Icono d={s.icono} t={190} /></span>
       </div>
     </header>
-    <div class="ancho"><div class="lectura">
+    <div class="ancho">
       {#if ruta.vista === 'leyes'}<Leyes />
       {:else if ruta.vista === 'fallos'}<Fallos />
       {:else if ruta.vista === 'agenda'}<Agenda />
       {:else if ruta.vista === 'resumen'}<Resumen />
       {:else}{#key ruta.vista}<Lista vista={ruta.vista} />{/key}{/if}
-    </div></div>
+    </div>
   {/if}
 </main>
 
 <footer>
   <div class="ancho">
     <section>
-      <h2>{SITIO}</h2>
+      <h2><span class="emblema"><Icono d={mdiScaleBalance} t={24} /></span>{SITIO}</h2>
       <p>Recopilación automática. No es un sitio oficial del Poder Judicial, del Tribunal Constitucional ni de la Policía Nacional.</p>
       <p>Lee siempre el documento completo antes de citarlo y confirma si la norma sigue vigente. Los nombres aparecen como los publicó cada tribunal.</p>
       <p>Los titulares y las fotos pertenecen a cada medio. Una noticia sobre un arresto o una acusación no prueba culpabilidad.</p>

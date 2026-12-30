@@ -26,10 +26,13 @@
 {:then j}
   {const lista = $derived(busca(jueces ? j.jueces : j.salas, ruta.q))}
   <p class="gris">{j.nota} Son conteos de decisiones ya publicadas: no predicen cómo se fallará un caso.</p>
+  <div class="paneles">
   {#each lista.slice(0, 40) as [nombre, materia, total, sentidos] (nombre + materia)}
-    <section class="barras fallo">
+    {const mayor = $derived(Object.entries(sentidos).filter(([q]) => q !== 'Otros resultados').sort((a, b) => b[1] - a[1])[0])}
+    <section class="panel barras fallo">
       <h2><Marcado texto={nombre} buscado={ruta.q} /></h2>
       <p class="gris">{materia}, {miles(total)} decisiones</p>
+      {#if mayor}<p class="destaca"><b>{Math.round((mayor[1] * 100) / total)} %</b>{mayor[0]}, lo más frecuente</p>{/if}
       <ul>
         {#each Object.entries(sentidos) as [que, n], i (que)}
           <li><div class="fila"><span>{que}</span><span class="carril"><i style:width="{(n / total) * 100}%" style:--i={i}></i></span><b>{Math.round((n * 100) / total)} %</b></div></li>
@@ -37,8 +40,9 @@
       </ul>
     </section>
   {:else}
-    <div class="vacio"><p>Nadie coincide con la búsqueda.</p></div>
+    <div class="vacio ancho-total"><p>Nada coincide con la búsqueda.</p></div>
   {/each}
+  </div>
   {#if lista.length > 40}<p class="gris">Hay {miles(lista.length - 40)} más. Escribe un nombre para encontrarlos.</p>{/if}
 {:catch}
   <Reintento texto="No se pudo cargar." alPulsar={() => (pedido = leer('fallos'))} />
