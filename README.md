@@ -1,6 +1,6 @@
 # Monitor judicial RD
 
-App web (Flutter) con sentencias, jurisprudencia y noticias judiciales de República Dominicana. No es un sitio oficial.
+Sitio web (TypeScript y Svelte) con sentencias, jurisprudencia y noticias judiciales de República Dominicana. No es un sitio oficial.
 
 ## De dónde sale cada cosa
 
@@ -20,9 +20,18 @@ App web (Flutter) con sentencias, jurisprudencia y noticias judiciales de Repúb
 ```powershell
 pip install pymupdf
 python recolector/recolectar.py
-flutter build web --release
-python -m http.server 8096 --bind 127.0.0.1 --directory build/web
+npm install
+npm test          # pruebas de la lógica
+npm run check     # revisión de tipos
+npm run dev       # abre el sitio y muestra los cambios al guardar
 ```
+
+## Cómo está hecho (`src/`)
+
+- `lib/`: datos, búsqueda, agrupación de noticias, agenda, direcciones. `vistas/`: una pantalla por sección. `piezas/`: partes comunes. `sitio.css`: colores y diseño.
+- `web/`: datos e iconos; se copian tal cual al sitio.
+- La búsqueda y los filtros van en la dirección (`#/sentencias?q=...`), así que cualquier resultado se puede compartir.
+- Hasta el 29-12-2026 el sitio era Flutter: esa versión quedó en la etiqueta `flutter-final`.
 
 ## Publicarla
 
