@@ -163,7 +163,7 @@ class Cifras extends StatelessWidget {
   }
 }
 
-/// Debajo del buscador: qué se puede hacer, lo último publicado, las fuentes y el uso con Claude.
+/// Debajo del buscador: qué se puede hacer, lo último publicado, las fuentes y cómo funciona la página.
 class Portada<T> extends StatelessWidget {
   const Portada({super.key, required this.secciones, required this.alAbrir, required this.ultimas, required this.alLeer});
 
@@ -240,17 +240,13 @@ class Portada<T> extends StatelessWidget {
             parrafo(
               'Desde 2019 muchas decisiones se publican sin los nombres de las partes. Si no aparece un nombre, busca por número o expediente.',
             ),
-            titulo('Pregúntale a Claude'),
+            titulo('Sobre esta página'),
             parrafo(
-              'En una computadora con el conector «Monitor judicial RD» instalado, escribe tu pregunta en la app de Claude y te '
-              'responderá con los números y enlaces de este archivo.',
+              'Reúne en un solo lugar sentencias, leyes, decretos policiales y noticias, para el trabajo diario del '
+              'Departamento de Litigación y Defensoría Policial.',
             ),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              color: Theme.of(context).colorScheme.surfaceContainer,
-              child: Text('Busca sentencias de amparo contra la Policía Nacional desde 2024', style: t.bodyLarge),
-            ),
+            parrafo('Las noticias se revisan cada 40 minutos. La lista de leyes y decretos se actualiza a mano.'),
+            parrafo('Es gratis y no pide registrarse. Lo que anotas en Mi agenda se queda en tu dispositivo.'),
           ],
         );
         return Column(
