@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-30T02:42:04.343162+00:00",
-"tc_leido": "2026-12-30T02:42:04.343162+00:00",
+"actualizado": "2026-12-30T06:10:17.784217+00:00",
+"tc_leido": "2026-12-30T06:10:17.784217+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -11,6 +11,32 @@
 ],
 "noticias": [
 {
+"id": "05f795d23be054acc660",
+"tipo": "noticia",
+"titulo": "EU: ICE arresta dominicano condenado por violación",
+"url": "https://almomento.net/ice-anuncia-arresto-de-dominicano-condenado-por-violacion-de-un-menor-en-pensilvania/",
+"medio": "Al Momento",
+"resumen": "WASHINGTON.- El Departamento de Seguridad Nacional de Estados Unidos anunció el arresto de un dominicano condenado por violación de un menor. Dencil Almonte Jiménez fue incluido por el Departamento de Seguridad Nacional…",
+"publicada": "2026-12-30T05:00:21+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "189e877aa80a51d8c642",
+"tipo": "noticia",
+"titulo": "A un juez no se le pone el reloj",
+"url": "https://eldia.com.do/a-un-juez-no-se-le-pone-el-reloj/",
+"medio": "El Día",
+"resumen": "La libertad de expresión y libertad de prensa son derechos constitucionales sagrados. Tan sagrados como la dignidad, el honor y la imagen. Y ninguno está por encima del otro. Una cosa es cuestionar la decisión de un…",
+"publicada": "2026-12-30T04:02:00+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/12/Captura-13-295x300.webp",
+"criterio": "",
+"policial": false
+},
+{
 "id": "47beae599c07497e31f1",
 "tipo": "noticia",
 "titulo": "Pepca solicita enviar a juicio a Santiago Hazim y otros siete imputados por caso SeNaSa",
@@ -20,6 +46,19 @@
 "publicada": "2026-12-30T00:04:53+00:00",
 "tema": "Corrupción administrativa",
 "imagen": "https://eldia.com.do/wp-content/uploads/2026/09/Implicados-en-Caso-Senasa-a-la-salida-de-la-sala-de-audiencia.-Olga-Verges.webp",
+"criterio": "",
+"policial": false
+},
+{
+"id": "c8b70402679f339b6568",
+"tipo": "noticia",
+"titulo": "Nueva escala del ISR aliviará carga fiscal de asalariados",
+"url": "https://www.diariolibre.com/economia/finanzas/2026/12/30/nueva-escala-del-isr-aliviara-carga-fiscal-de-asalariados/3761755",
+"medio": "Diario Libre",
+"resumen": "Los trabajadores dominicanos comenzarán el 2027 con una nueva escala del impuesto sobre la renta ( ISR ), que permitirá a una parte de los asalariados quedar liberados del pago de este tributo y a otros disponer de…",
+"publicada": "2026-12-30T00:02:00+00:00",
+"tema": "Ministerio Público",
+"imagen": "https://resources.diariolibre.com/images/2026/12/30/imagen-el-ingreso-real-per-capita-del-hogar-fue-de-rd144868-en-2025-4d9bb361-focus-0-0-896-504-d05d6f41-focus-0-0-400-300.jpg",
 "criterio": "",
 "policial": false
 },
@@ -1009,6 +1048,19 @@
 "publicada": "2026-12-29T11:56:00+00:00",
 "tema": "Leyes y códigos",
 "imagen": "https://resources.diariolibre.com/images/2026/12/29/eso-del-codigo-29-va-a-desaparecer-juez-accionara-contra-tolentino-5eb1acd0-focus-0-0-400-300.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "615b6605f444b2369868",
+"tipo": "noticia",
+"titulo": "El expediente que nunca llega y el juez que ya no espera (3/9)",
+"url": "https://www.diariolibre.com/opinion/agora/2026/12/29/el-expediente-que-nunca-llega-y-el-juez-que-ya-no-espera-39/3761208",
+"medio": "Diario Libre",
+"resumen": "En casi todo pleito contra la Administración hay un elemento probatorio que decide el caso y que el ciudadano no tiene en su poder: el expediente administrativo . Ahí están el informe técnico que nadie le enseñó, el…",
+"publicada": "2026-12-29T11:40:00+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "https://resources.diariolibre.com/images/2026/12/29/2151152218-10bf2f05-focus-0-0-400-300.jpg",
 "criterio": "",
 "policial": false
 },
