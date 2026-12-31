@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-31T03:50:26.023887+00:00",
-"tc_leido": "2026-12-31T01:23:24.219541+00:00",
+"actualizado": "2026-12-31T09:20:28.899665+00:00",
+"tc_leido": "2026-12-31T09:20:28.899665+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -98,6 +98,19 @@
 "publicada": "2026-12-30T22:38:45+00:00",
 "tema": "Medidas de coerción",
 "imagen": "https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/Imponen-tres-meses-de-prision-preventiva-a-hombre-acusado-de-feminicidio-en-Navarrete.jpg?fit=400%2C340&quality=100&ssl=1",
+"criterio": "",
+"policial": false
+},
+{
+"id": "5fa296348c3f3668880d",
+"tipo": "noticia",
+"titulo": "Imponen tres meses de prisión preventiva a imputado de feminicidio en Navarrete",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPOHJmdUZ0QTA5dFZpcDZxb1FUaWRfX2phWk01QVBIRXZMcy1YNGhXUGNEMlFGOE9mY1ozZlJ5clROZkRzTzhQVGx5bkdzZThjRi1DdzFYbHlYeVVoNXY4ZDZsWWNtVHlDWHFGTldzZDRWREY0dFh0YlpkMTI3aFNIYnZubThfSk1rOW0zMHhiek1KMUZ3N2Z5QTQyUmVlV1VXMnc?oc=5",
+"medio": "El Caribe",
+"resumen": "",
+"publicada": "2026-12-30T22:29:12+00:00",
+"tema": "Medidas de coerción",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
