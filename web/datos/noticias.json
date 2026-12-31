@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-31T01:23:24.219541+00:00",
+"actualizado": "2026-12-31T03:50:26.023887+00:00",
 "tc_leido": "2026-12-31T01:23:24.219541+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,19 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "3a83575329fc5d332213",
+"tipo": "noticia",
+"titulo": "Policía apresa a \"Dominguito la Chercha\", imputado de sustraer RD$49,200 de un camión",
+"url": "https://eldia.com.do/policia-apresa-a-dominguito-la-chercha-imputado-de-sustraer-rd49200-de-un-camion/",
+"medio": "El Día",
+"resumen": "Este artículo fue publicado originalmente en El Día . San Juan de la Maguana.- La Policía Nacional apresó a un hombre señalado como presunto responsable de sustraer RD$49,200 en efectivo del interior de un camión de una…",
+"publicada": "2026-12-31T01:37:05+00:00",
+"tema": "Otras",
+"imagen": "https://eldia.com.do/wp-content/uploads/2026/12/Acusado-de-chantajear-menor.webp",
+"criterio": "",
+"policial": true
+},
 {
 "id": "6a30d3e2c70c9ece3295",
 "tipo": "noticia",
