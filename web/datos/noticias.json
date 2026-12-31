@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-31T13:26:00.143106+00:00",
-"tc_leido": "2026-12-31T13:26:00.143106+00:00",
+"actualizado": "2026-12-31T17:52:26.799134+00:00",
+"tc_leido": "2026-12-31T17:52:26.799134+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -10,6 +10,19 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "b56761d08b100132d2f6",
+"tipo": "noticia",
+"titulo": "Una zapatilla y ningún imputado, a un año de la desaparición de Brianna Genao",
+"url": "https://n.com.do/2026/12/31/una-zapatilla-y-ningun-imputado-a-un-ano-de-la-desaparicion-de-brianna-genao/",
+"medio": "N Digital",
+"resumen": "Por Raúl Germán Bautista.- Una zapatilla rosada atribuida a Brianna Genao Rosario no permitió localizarla y, un año después de su desaparición, las autoridades mantienen el caso sin imputados. La niña, actualmente de…",
+"publicada": "2026-12-31T15:36:20+00:00",
+"tema": "Otras",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
 {
 "id": "2ee414b84ba5956a228b",
 "tipo": "noticia",
@@ -24,6 +37,19 @@
 "policial": false
 },
 {
+"id": "c21d83ebbd76fe646a19",
+"tipo": "noticia",
+"titulo": "Imponen tres meses de prisión preventiva a hombre acusado de violar sexualmente a adolescente en Barahona",
+"url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOek9qVG56MWt0NjlCZVVmdllCbXFBcmdYNGQ2aTFsYkdjY1lUaV80bkRRZHN1U29ZY2p2TlpWVWEzbTI1Qkg1aVRudWpVWXExdmZCZTVFd2tSaW1LRmFWeDZfRU82cG1qNncwaDJpWmFPR2hNSktJdm43am1EUFRRVW1XYWRnb1FvbWQ4Q3JoMXFYVTFia0RaeXVZeFZNTHhBZkF1SkFuRDdUMVlHcEsyRmhpTkJrR1VocDNyT1ZXeFhNYnNDNXROdVZ1WWkxZG1jMjN5NENrdDhqa0c2Z1FnVzg2a1I0UdIB5gFBVV95cUxOek9qVG56MWt0NjlCZVVmdllCbXFBcmdYNGQ2aTFsYkdjY1lUaV80bkRRZHN1U29ZY2p2TlpWVWEzbTI1Qkg1aVRudWpVWXExdmZCZTVFd2tSaW1LRmFWeDZfRU82cG1qNncwaDJpWmFPR2hNSktJdm43am1EUFRRVW1XYWRnb1FvbWQ4Q3JoMXFYVTFia0RaeXVZeFZNTHhBZkF1SkFuRDdUMVlHcEsyRmhpTkJrR1VocDNyT1ZXeFhNYnNDNXROdVZ1WWkxZG1jMjN5NENrdDhqa0c2Z1FnVzg2a1I0UQ?oc=5",
+"medio": "Acento",
+"resumen": "",
+"publicada": "2026-12-31T10:00:43+00:00",
+"tema": "Medidas de coerción",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
 "id": "ade5dcad84ebdf2928a7",
 "tipo": "noticia",
 "titulo": "Condenan a 10 años de prisión a Ricardo Martinelli por caso Odebrecht",
@@ -33,6 +59,19 @@
 "publicada": "2026-12-31T08:40:32-04:00",
 "tema": "Condenas y absoluciones",
 "imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/uploads/2026/12/31/6b364bb7caae0.jpeg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "140dcbb2a0fe83bf941d",
+"tipo": "noticia",
+"titulo": "Finjus insta Congreso cumplir sentencia TC sanciones abogados",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVnhvTmxwUk1jcllCZm85TTNhQ2FEbnBlSE9acjEtamdWMktST04ycFVIR1J1STViblZJVXJObUJBamo3cW10SkNta0JZbkNOb1Z3QTZJdEFFT3dCUllzLTJObXVvZThJODBIX2FwcHg0VWNNZU1FVjdzY3RuS29oNnBzMUxrNnRCZjBRNHBsb25mamRTeHNQZTZHMF8zNUpuaDBrZjR3cw?oc=5",
+"medio": "El Caribe",
+"resumen": "",
+"publicada": "2026-12-31T04:00:00+00:00",
+"tema": "Tribunal Constitucional",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
@@ -135,6 +174,19 @@
 "medio": "El Caribe",
 "resumen": "",
 "publicada": "2026-12-30T22:29:12+00:00",
+"tema": "Medidas de coerción",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "2aa64e168ee927ac2f11",
+"tipo": "noticia",
+"titulo": "Imponen prisión preventiva a hombre que asesinó a su expareja en Navarrete",
+"url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVTRLSm1ralNqMXBWcXF6UEEwcV9CQl82U2VnRmJWeWdES29iTWpwb1NMcHo2c1lmNEIzeGpjTlMxWnJNZnJSSThjMjdPQVphcXJPNG1scWR2QVNxTlhySUJTUDBnNDlWZndqbTgwWnZJYjdMVGVjTWVvVE42X1d4YVlJVjJDVGRZeWNxQ1Q0RkpxN0IwQ01IbkdBRVFZZkJsWEZ6b3pERU5EeEMzS2dTN01xNlBxV1JMaUJ6SFg0dG5NQdIBygFBVV95cUxQa1ZxT3RydE5xUHMxVk94c2VocHUtMkN5U3hBUDBvRHQ2U1pSZ3cxOExTcV8yb1JuWGNRM2xVcklka2c3XzZOWW45eFI1MU9Oakc5bWd5d043T1VyeEtDT09aTXFvcGVKWkR4bXpSRVN6M0FnV2laYzJTcDZPZndLVGpnODJBM2dUU0YwSElWOHo1d2FMR3pFbWFkWXlHd3l5bVJjWkFOLXlWQnBaUnplRkhUT0t5dXVTSFFSbVowd0puWjg0NDMzQ2xB?oc=5",
+"medio": "Noticias SIN",
+"resumen": "",
+"publicada": "2026-12-30T21:46:21+00:00",
 "tema": "Medidas de coerción",
 "imagen": "",
 "criterio": "",
@@ -1044,7 +1096,7 @@
 "titulo": "Ministerio Público RD deposita acusación contra la red Senasa",
 "url": "https://almomento.net/ministerio-publico-rd-deposita-acusacion-contra-la-red-senasa/",
 "medio": "Al Momento",
-"resumen": "Santo Domingo, 29 dic (EFE).- El Ministerio Público depositó este martes ante los tribunales la acusación formal y solicitud de apertura a juicio en contra del exdirector del Seguro Nacional de Salud (Senasa) Santiago…",
+"resumen": "SANTO DOMINGO.- El Ministerio Público dominicano presentó este martes ante los tribunales la acusación formal y la solicitud de apertura a juicio contra el exdirector del Seguro Nacional de Salud (SENASA), Santiago…",
 "publicada": "2026-12-30T02:30:52+00:00",
 "tema": "Corrupción administrativa",
 "imagen": "https://almomento.net/wp-content/uploads/2026/12/El-ex-director-de-SENASA-Santiago-Hazim.jpg?w=300",
@@ -2115,6 +2167,19 @@
 "publicada": "2026-12-29T08:23:57-04:00",
 "tema": "Juicios y audiencias",
 "imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/files/fp/uploads/2026/12/28/6b3256a35194d.r_d.559-753-0.png",
+"criterio": "",
+"policial": false
+},
+{
+"id": "9f6d139c4111e6c3cd1f",
+"tipo": "noticia",
+"titulo": "Poder Judicial llama a respetar la independencia de los jueces",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNNmY4Z25fTHo0R0trNFg3bzIwMlNhMVJSdl9VQmRHdHZBUnNfMTJiYkc0SnJqb1drOTdCcGVkUEItZHlKV0ZYakMxdmh1al9Kc3BGWXVfZFhxLUZrdVNUWDlZN0trLUpNb1UtWi1tREJZR1lSSUFkYVhpQl9VVlBpTGNYdlVUdmFqUTdCN19kVmc1RDgwU1lGRG51aHFMVG80Xzhld0VoZks2eEE0XzFRS1pn0gG3AUFVX3lxTE94bm9zSWRWTGJjZU1Rd3JnRnFDWWJfbGJvRzFzUExTbFcxYktqUlcyYVJXcWlkSm1weVhPbnYwd0YyOEJZNE1mU1VVNnFUcmhQc2RBTVFnLW1xLS1JOEFBUzBwbGxvbEMxVTQ5RlByUTJSUEptLXhYRGpTOEo4SENDOGpkcTFvZ0poV21PdF8tWEpMcFcwenJoUjNnRTRrMWE5RUd0MlljbE1IWVJBNWk4WkY2TW12cw?oc=5",
+"medio": "Listín Diario",
+"resumen": "",
+"publicada": "2026-12-29T04:00:00+00:00",
+"tema": "Suprema Corte y Poder Judicial",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
