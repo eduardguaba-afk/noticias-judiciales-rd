@@ -1,6 +1,6 @@
 {
-"actualizado": "2026-12-31T09:20:28.899665+00:00",
-"tc_leido": "2026-12-31T09:20:28.899665+00:00",
+"actualizado": "2026-12-31T13:26:00.143106+00:00",
+"tc_leido": "2026-12-31T13:26:00.143106+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
 "https://poderjudicial.gob.do/wp-content/uploads/2026/08/principales-decisiones-primer-cuatrimestre-2026.pdf",
@@ -10,6 +10,32 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "2ee414b84ba5956a228b",
+"tipo": "noticia",
+"titulo": "Ley Mirabal: Proteger sin desarmar el Código Penal de RD",
+"url": "https://almomento.net/ley-mirabal-proteger-sin-desarmar-el-codigo-penal-de-rd/",
+"medio": "Al Momento",
+"resumen": "Por LIZ PATRICIA FRÍAS SAHDALÁ El proyecto que hoy divide al país no puede discutirse con audios de WhatsApp, memes ni titulares alarmistas. Hay que leerlo. Y lo primero es esto: la Ley Mirabal todavía no […]",
+"publicada": "2026-12-31T10:29:06+00:00",
+"tema": "Leyes y códigos",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "ade5dcad84ebdf2928a7",
+"tipo": "noticia",
+"titulo": "Condenan a 10 años de prisión a Ricardo Martinelli por caso Odebrecht",
+"url": "https://elnacional.com.do/mundo/condenan-10-anos-prision-ricardo-martinelli-caso-odebrecht_590120.html",
+"medio": "El Nacional",
+"resumen": "El expresidente panameño también deberá pagar una multa de 11,2 millones de dólares; otros diez implicados, entre ellos cuatro exministros de su Gobierno, fueron condenados y otras once personas absueltas",
+"publicada": "2026-12-31T08:40:32-04:00",
+"tema": "Condenas y absoluciones",
+"imagen": "https://imagenes.elnacional.com.do/files/og_thumbnail/uploads/2026/12/31/6b364bb7caae0.jpeg",
+"criterio": "",
+"policial": false
+},
 {
 "id": "3a83575329fc5d332213",
 "tipo": "noticia",
