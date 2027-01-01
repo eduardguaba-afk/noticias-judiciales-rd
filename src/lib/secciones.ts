@@ -1,5 +1,5 @@
 import {
-  mdiBadgeAccountOutline, mdiBank, mdiBookOpenPageVariant, mdiCashRemove, mdiCalendarText, mdiChartBar, mdiFormatQuoteClose,
+  mdiBadgeAccountOutline, mdiBank, mdiBookOpenPageVariant, mdiCashRemove, mdiCalendarText, mdiChartBar, mdiFolderOutline, mdiFormatQuoteClose,
   mdiGavel, mdiHome, mdiLockOutline, mdiNewspaperVariantOutline, mdiPoliceBadge, mdiScaleBalance, mdiSchoolOutline, mdiShieldOutline, mdiAlertOutline,
 } from '@mdi/js';
 
@@ -14,6 +14,7 @@ export const SECCIONES = [
   { id: 'fallos', menu: 'Cómo fallan', titulo: 'Cómo fallan', para: 'Qué decide cada sala y cada juez, en porcentajes.', icono: mdiScaleBalance },
   { id: 'policia', menu: 'Policía', titulo: 'Policía', para: 'Decisiones de los tribunales que mencionan a la Policía.', icono: mdiPoliceBadge },
   { id: 'noticias', menu: 'Noticias', titulo: 'Noticias', para: 'Policiales y judiciales, de la prensa y de las instituciones.', icono: mdiNewspaperVariantOutline },
+  { id: 'expedientes', menu: 'Expedientes', titulo: 'Expedientes', para: 'Las sentencias y leyes de cada caso, con tus notas y las citas listas.', icono: mdiFolderOutline },
   { id: 'agenda', menu: 'Mi agenda', titulo: 'Mi agenda', para: 'Tus audiencias, plazos y alertas, solo en tu dispositivo.', icono: mdiCalendarText },
   { id: 'resumen', menu: 'Resumen', titulo: 'Resumen', para: 'Los temas y materias que más se repiten.', icono: mdiChartBar },
 ] as const;

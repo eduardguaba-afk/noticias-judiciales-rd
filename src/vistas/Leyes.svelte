@@ -2,9 +2,11 @@
   import { mdiOpenInNew } from '@mdi/js';
   import { palabrasDe, sinTildes } from '../lib/datos';
   import { leer } from '../lib/estado.svelte';
+  import { deNorma } from '../lib/expedientes';
   import { aparecer, revelar } from '../lib/movimiento';
   import { FILAS, filtrarPor, paso, ruta } from '../lib/ruta.svelte';
   import { miles, partesNorma } from '../lib/textos';
+  import BotonGuardar from '../piezas/BotonGuardar.svelte';
   import Buscador from '../piezas/Buscador.svelte';
   import Esqueleto from '../piezas/Esqueleto.svelte';
   import Icono from '../piezas/Icono.svelte';
@@ -33,7 +35,7 @@
   <ul class="normas">
     {#each xs as x (x.url + x.titulo)}
       {const p = $derived(partesNorma(x.titulo))}
-      <li {@attach revelar}><a href={x.url} target="_blank" rel="noopener"><span class="num"><small>{p.clase || 'Documento'}</small>{#if p.numero}<b><Marcado texto={p.numero} buscado={ruta.q} /></b>{/if}</span><span><Marcado texto={p.texto} buscado={ruta.q} /></span><Icono d={mdiOpenInNew} t={18} /></a></li>
+      <li {@attach revelar}><a href={x.url} target="_blank" rel="noopener"><span class="num"><small>{p.clase || 'Documento'}</small>{#if p.numero}<b><Marcado texto={p.numero} buscado={ruta.q} /></b>{/if}</span><span><Marcado texto={p.texto} buscado={ruta.q} /></span><Icono d={mdiOpenInNew} t={18} /></a><BotonGuardar corto de={() => deNorma(x)} /></li>
     {/each}
   </ul>
 {/snippet}

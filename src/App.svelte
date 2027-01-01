@@ -1,13 +1,15 @@
 <script lang="ts">
-  import { mdiArrowUp, mdiCalendarText, mdiClose, mdiMagnify, mdiMenu, mdiRefresh, mdiScaleBalance } from '@mdi/js';
+  import { mdiArrowUp, mdiCalendarText, mdiClose, mdiFolderOutline, mdiMagnify, mdiMenu, mdiRefresh, mdiScaleBalance } from '@mdi/js';
   import { fade, fly } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
   import { archivo, aviso, datos, versionNueva } from './lib/estado.svelte';
   import { buscar, enlace, ruta, vigilarRuta } from './lib/ruta.svelte';
   import { DEPARTAMENTO, FUENTES, SECCIONES, SITIO } from './lib/secciones';
   import { diaMes, hora } from './lib/textos';
+  import GuardarEn from './piezas/GuardarEn.svelte';
   import Icono from './piezas/Icono.svelte';
   import Agenda from './vistas/Agenda.svelte';
+  import Expedientes from './vistas/Expedientes.svelte';
   import Fallos from './vistas/Fallos.svelte';
   import Leyes from './vistas/Leyes.svelte';
   import Lista from './vistas/Lista.svelte';
@@ -60,10 +62,11 @@
         <Icono d={mdiMagnify} t={20} /><input type="search" enterkeyhint="search" autocomplete="off" aria-label="Buscar en todo el sitio" placeholder="Nombre, sentencia o ley" bind:value={texto} />
       </form>
     {/if}
+    <a class="agendar" href={enlace('expedientes')} aria-current={ruta.vista === 'expedientes' ? 'page' : undefined}><Icono d={mdiFolderOutline} t={20} />Expedientes</a>
     <a class="agendar" href={enlace('agenda')} aria-current={ruta.vista === 'agenda' ? 'page' : undefined}><Icono d={mdiCalendarText} t={20} />Mi agenda</a>
     <button type="button" class="icono abre-menu" aria-label="Menú" aria-haspopup="dialog" onclick={() => menu.showModal()}><Icono d={mdiMenu} t={28} /></button>
   </div>
-  <div class="menu"><nav class="ancho" aria-label="Secciones"><ul>{@render enlaces(SECCIONES.filter((x) => x.id !== 'agenda'), true)}</ul></nav></div>
+  <div class="menu"><nav class="ancho" aria-label="Secciones"><ul>{@render enlaces(SECCIONES.filter((x) => x.id !== 'agenda' && x.id !== 'expedientes'), true)}</ul></nav></div>
 </div>
 <!-- Tocar fuera del menú lo cierra; con el teclado se cierra con Escape. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
@@ -91,12 +94,15 @@
     <div class="ancho">
       {#if ruta.vista === 'leyes'}<Leyes />
       {:else if ruta.vista === 'fallos'}<Fallos />
+      {:else if ruta.vista === 'expedientes'}<Expedientes />
       {:else if ruta.vista === 'agenda'}<Agenda />
       {:else if ruta.vista === 'resumen'}<Resumen />
       {:else}{#key ruta.vista}<Lista vista={ruta.vista} />{/key}{/if}
     </div>
   {/if}
 </main>
+
+<GuardarEn />
 
 <footer>
   <div class="ancho">

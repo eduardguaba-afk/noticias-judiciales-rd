@@ -9,7 +9,8 @@ Sitio web (TypeScript y Svelte) con sentencias, jurisprudencia y noticias judici
   si su texto aparece en la sentencia citada; los que no pasan esa comprobación se omiten.
 - **Leyes** y **Cómo fallan**: Juristeca, base oficial de la Escuela Nacional de la Judicatura (ficha y enlace, no el texto).
 - **Decretos policiales** (clave `policia` de `leyes.json`): PDF de Presidencia, Interior y Policía, Policía Nacional, COREPOL y SIPEN. Lista hecha a mano, cotejada con cada PDF; no se actualiza sola. La Consultoría Jurídica bloquea las consultas automáticas.
-- **Mi agenda**: audiencias, plazos y alertas; se guardan solo en el navegador de cada persona.
+- **Expedientes** y **Mi agenda**: casos con sus sentencias, leyes y notas; audiencias, plazos y alertas. Se guardan solo en el navegador de cada persona.
+  En Mi agenda se descarga una copia (JSON) y se carga en otro equipo: se suma a lo que haya, sin borrar. El Word de las citas se arma en `src/lib/expedientes.ts`.
 - **Noticias**: Poder Judicial, TSE, ENJ, Ministerio Público, medios dominicanos y Google Noticias.
 - **Policía**: todo lo anterior que menciona a la Policía.
 - El buscador de sentencias de la Suprema Corte devolvía cero resultados el 28-12-2026. Se consulta en cada vuelta: si vuelve, sus

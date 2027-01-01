@@ -1,5 +1,5 @@
 import { type Director, type Fila, type Ficha, deArchivo, deJson, direccionNueva, horaRD, unir } from './datos';
-import { abrirLibreta, guardarLibreta } from './libreta';
+import { type Expediente, type Pieza, abrirLibreta, claveDe, guardarLibreta } from './libreta';
 
 declare const __VERSION__: string;
 
@@ -157,7 +157,35 @@ export function leer(nombre: 'leyes' | 'fallos'): Promise<any> {
 }
 
 export const libreta = $state(abrirLibreta(localStorage));
-export const guardar = () => guardarLibreta(localStorage, libreta);
+export function guardar() {
+  try {
+    guardarLibreta(localStorage, libreta);
+  } catch {
+    avisar('El navegador no dejó guardar. Haz una copia en Mi agenda para no perder lo último.');
+  }
+}
+// Con el sitio abierto en dos pestañas, lo que se guarda en una se ve en la otra y ninguna pisa a la otra.
+addEventListener('storage', (e) => {
+  if (e.key === null || e.key.startsWith('flutter.')) Object.assign(libreta, abrirLibreta(localStorage));
+});
+
+const guardadas = $derived(new Set(libreta.expedientes.flatMap((e) => e.piezas.map(claveDe))));
+export const estaGuardada = (p: Pieza) => guardadas.has(claveDe(p));
+/** Lo que se está guardando en un expediente; al ponerlo se abre la ventana. */
+export const guardando = $state<{ pieza: Pieza | null }>({ pieza: null });
+export function crearExpediente(nombre: string): Expediente {
+  libreta.expedientes.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nombre: nombre.trim(), nota: '', piezas: [] });
+  guardar();
+  void navigator.storage?.persist?.().catch(() => {}); // pide al navegador que no lo borre para ganar espacio
+  return libreta.expedientes[0];
+}
+export function bajar(nombre: string, tipo: string, contenido: BlobPart) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([contenido], { type: tipo }));
+  a.download = nombre;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+}
 
 /** Aviso breve abajo, con una acción opcional. */
 export const aviso = $state({ texto: '', accion: '', alPulsar: () => {} });

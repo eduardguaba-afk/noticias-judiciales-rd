@@ -3,7 +3,8 @@ import { describe, expect, it, test } from 'vitest';
 import type { Fila } from '../src/lib/datos';
 import { coincidencias, deArchivo, deJson, direccionNueva, filtrar, pideLey, unir } from '../src/lib/datos';
 import { agrupar, porImportancia, portada, visibles } from '../src/lib/hechos';
-import { abrirLibreta, falta, guardarLibreta } from '../src/lib/libreta';
+import { deFicha, deNorma, enTexto, enWord } from '../src/lib/expedientes';
+import { type Libreta, abrirLibreta, enGoogle, falta, guardarLibreta, hacerCopia, leerCopia, paraCalendario, sumarCopia } from '../src/lib/libreta';
 import { cita, hora, tituloDia } from '../src/lib/textos';
 
 const f = (tipo: string, titulo: string, dia: number, mas: object = {}) =>
@@ -123,12 +124,62 @@ test('la agenda lee lo que guardó la versión anterior y lo conserva igual', ()
   ]);
   const almacen = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) } as unknown as Storage;
   const l = abrirLibreta(almacen);
-  expect(l).toEqual({ fechas: [{ tipo: 'Audiencia', cuando: '2027-01-15T09:00:00.000', nota: 'Caso Pérez' }], alertas: [['policia', 3]] });
+  expect(l).toEqual({ fechas: [{ tipo: 'Audiencia', cuando: '2027-01-15T09:00:00.000', nota: 'Caso Pérez' }], alertas: [['policia', 3]], expedientes: [] });
   l.fechas.push({ tipo: 'Plazo', cuando: '2027-01-02T09:00:00.000', nota: 'Antes' });
   guardarLibreta(almacen, l);
   expect(abrirLibreta(almacen).fechas.map((x) => x.nota)).toEqual(['Antes', 'Caso Pérez']);
   expect(falta('2027-01-15T09:00:00.000', new Date(2027, 0, 14, 23))).toBe('Mañana');
   expect(falta('2027-01-15T09:00:00.000', new Date(2027, 0, 18))).toBe('Pasó hace 3 días');
+});
+
+const caso = (): Libreta => ({
+  fechas: [{ tipo: 'Audiencia', cuando: '2027-01-15T21:30:00.000', nota: 'Caso Pérez; sala 2, piso 3' }],
+  alertas: [['policia', 3]],
+  expedientes: [{ id: 'a1', nombre: 'Pérez & Cía <2>', nota: 'Mi plan', piezas: [{ ...deFicha(lista[1]), nota: 'Clave' }, deNorma({ titulo: 'Ley núm. 107-13, sobre los Derechos', url: 'https://a.do/ley?x=1&y=2' })] }],
+});
+
+test('la copia de seguridad va y vuelve igual, y se suma sin repetir ni perder notas', () => {
+  const l = caso();
+  const copia = leerCopia(hacerCopia(l))!;
+  expect(copia).toEqual(l);
+  expect(sumarCopia(l, copia)).toEqual(l);
+  expect(sumarCopia({ fechas: [], alertas: [], expedientes: [] }, copia)).toEqual(l);
+  const otro = caso();
+  otro.expedientes[0].nota = 'Otra idea';
+  otro.expedientes[0].piezas = [deFicha(lista[2])];
+  const junto = sumarCopia(l, otro);
+  expect(junto.expedientes[0].nota).toBe('Mi plan\n\nOtra idea');
+  expect(junto.expedientes[0].piezas.map((p) => p.nota)).toEqual(['Clave', '', '']);
+  expect(junto.fechas).toHaveLength(1);
+});
+
+test('rechaza archivos ajenos y limpia enlaces peligrosos', () => {
+  for (const x of ['', 'hola', '[]', 'null', '{"fechas":[]}']) expect(leerCopia(x), x).toBeNull();
+  const malo = caso();
+  malo.expedientes[0].piezas[0].url = 'javascript:alert(1)';
+  malo.fechas[0].cuando = 'ayer';
+  const limpio = leerCopia(hacerCopia(malo))!;
+  expect(limpio.fechas).toEqual([]);
+  expect(limpio.expedientes[0].piezas).toHaveLength(1);
+  expect(leerCopia('{"app":"monitor-judicial-rd"}')).toEqual({ fechas: [], alertas: [], expedientes: [] });
+});
+
+test('el calendario lleva la hora dominicana y líneas cortas', () => {
+  const f = { ...caso().fechas[0], nota: `Caso Pérez; sala 2, ${'ñ'.repeat(90)}` };
+  const ics = paraCalendario(f);
+  expect(ics).toContain('DTSTART:20270116T013000Z\r\nDTEND:20270116T023000Z');
+  expect(ics).toContain('SUMMARY:Audiencia: Caso Pérez\\; sala 2\\, ');
+  for (const l of ics.split('\r\n')) expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75);
+  expect(new URL(enGoogle(f)).searchParams.get('dates')).toBe('20270116T013000Z/20270116T023000Z');
+});
+
+test('saca las citas sin notas, salvo que se pidan', () => {
+  const e = caso().expedientes[0];
+  expect(enTexto(e)).toMatch(/^Sentencias\n1\. Tribunal Constitucional, sentencia TC\/1553\/26.*\n\nLeyes y normas\n1\. Ley núm\. 107-13/s);
+  const ver = (notas: boolean) => new TextDecoder().decode(enWord(e, notas, Date.UTC(2026, 11, 31)));
+  expect(ver(false)).toContain('Pérez &amp; Cía &lt;2&gt;');
+  expect(ver(false)).not.toMatch(/Mi plan|Clave/);
+  expect(ver(true)).toMatch(/Mi plan[\s\S]*Clave/);
 });
 
 test('separa clase, número y texto de una norma', () => {

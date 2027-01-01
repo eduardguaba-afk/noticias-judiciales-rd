@@ -2,8 +2,10 @@
   import { mdiChevronDown, mdiContentCopy, mdiOpenInNew } from '@mdi/js';
   import { type Ficha, coincidencias } from '../lib/datos';
   import { copiar } from '../lib/estado.svelte';
+  import { deFicha } from '../lib/expedientes';
   import { revelar } from '../lib/movimiento';
   import { cita, fechaDe } from '../lib/textos';
+  import BotonGuardar from './BotonGuardar.svelte';
   import Hoja from './Hoja.svelte';
   import Icono from './Icono.svelte';
   import Marcado from './Marcado.svelte';
@@ -58,6 +60,7 @@
       {tsa ? 'Copiar número y buscar en el TSA' : f.url.includes('#page=') ? `Abrir boletín, página ${f.url.split('=').at(-1)}` : 'Abrir sentencia'}
     </a>
     <button type="button" onclick={() => copiar(cita(f), 'Cita copiada')}><Icono d={mdiContentCopy} t={18} />Copiar cita</button>
+    <BotonGuardar de={() => deFicha(f)} />
   </div>
   </div>
 </article>

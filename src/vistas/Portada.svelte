@@ -59,7 +59,7 @@
 
   <h2 id="que">Qué puedes hacer</h2>
   <ul class="tarjetas" aria-labelledby="que">
-    {#each SECCIONES.slice(1) as s, i (s.id)}
+    {#each SECCIONES.filter((x) => x.id !== 'inicio' && x.id !== 'resumen') as s, i (s.id)}
       <li style:--i={i} {@attach revelar}>
         <a href={enlace(s.id)}><span class="redondo"><Icono d={s.icono} t={28} /></span><span><b>{s.titulo}</b><small>{s.para}</small></span><Icono d={mdiArrowRight} t={20} /></a>
       </li>
@@ -93,7 +93,7 @@
       <h2>Sobre esta página</h2>
       <p>Reúne en un solo lugar sentencias, leyes, decretos policiales y noticias, para el trabajo diario del Departamento de Litigación y Defensoría Policial.</p>
       <p>Las noticias se revisan cada 40 minutos. La lista de leyes y decretos se actualiza a mano.</p>
-      <p>Es gratis y no pide registrarse. Lo que anotas en Mi agenda se queda en tu dispositivo.</p>
+      <p>Es gratis y no pide registrarse. Lo que guardas en Expedientes y Mi agenda se queda en tu dispositivo.</p>
     </section>
   </div>
 </div>
