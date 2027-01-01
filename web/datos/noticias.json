@@ -1,5 +1,5 @@
 {
-"actualizado": "2027-01-01T20:59:01.510671+00:00",
+"actualizado": "2027-01-01T22:14:18.968458+00:00",
 "tc_leido": "2026-12-31T23:30:52.760181+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,19 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "0b83edef82eae6563aa9",
+"tipo": "noticia",
+"titulo": "Desahucio encabeza las solicitudes de asistencia judicial laboral en República Dominicana durante 2026",
+"url": "https://n.com.do/2027/01/01/desahucio-encabeza-las-solicitudes-de-asistencia-judicial-laboral-en-republica-dominicana-durante-2026/",
+"medio": "N Digital",
+"resumen": "Santo Domingo.- El desahucio encabezó los motivos de demanda laboral en República Dominicana entre enero y septiembre de 2026, con 838 solicitudes de asistencia judicial aprobadas. Según las estadísticas del Ministerio…",
+"publicada": "2027-01-01T21:00:58+00:00",
+"tema": "Otras",
+"imagen": "https://n.com.do/wp-content/uploads/2026/12/Desaucio-laboral-2026.jpeg",
+"criterio": "",
+"policial": false
+},
 {
 "id": "3e2791430732c2f080ed",
 "tipo": "noticia",
