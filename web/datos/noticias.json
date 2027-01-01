@@ -1,5 +1,5 @@
 {
-"actualizado": "2027-01-01T15:26:24.484976+00:00",
+"actualizado": "2027-01-01T20:59:01.510671+00:00",
 "tc_leido": "2026-12-31T23:30:52.760181+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,19 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "3e2791430732c2f080ed",
+"tipo": "noticia",
+"titulo": "La influencer Aída Victoria Merlano es condenada a 13 años de cárcel por la fuga de su madre",
+"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVUw5Wk1La1l2QUgxZHpYRTFJNVV3RFhRQk9JckFNczVjeE8zRVh0RUNwcnlqTXRJc2wyWDVyMERrY1pfNGxsbXVQZngyRk5wcVZhelJuVF9MbGRGNkZGOEJ6bW1la2I2UTk0cF9kSjN3ZXlLUHpNWmhTOUtVWVlPVTN0SGFrenJGUWhBdldKdDk0VTNON0F5TmlHckZrR1lSa1ZQck1yNFEyRkN1VVZTYjJ5V0V3bnFPN3dsOGpYSWFjckdqWjl6M01DcTRWd9IB0wFBVV95cUxNUmhHbWxBU0FCeGxWdk55M3hIY2pqY3JUZ2FuQ0NleEFFX2tFUGVLTGZWRFJuUXRsSXhMVTBjNUpQSTJ0TFZjR3RMcE0wbVpQWEhPREV5WFh2UkVRbjB3REFnY29SSEY3X3Y2SkhJMlEwN3JwSDNLMTBtQlliczVIQ0VjdWwwVkNVTF9kdVlzbElxTUdOQVpMWE4zdVEtQ29NNGk5OGdVcnp4cm92TTRJbk9WRGlEVGtmLXdDdUFjbEc0cXJxMmJuQXB1QkdvckJTRUpZ?oc=5",
+"medio": "Diario Libre",
+"resumen": "",
+"publicada": "2027-01-01T18:05:00+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
 {
 "id": "8af6420a8423ac69b0f5",
 "tipo": "noticia",
@@ -24,6 +37,19 @@
 "policial": false
 },
 {
+"id": "a577a4688d1b68e9fbc1",
+"tipo": "noticia",
+"titulo": "Tribunal Constitucional ratifica reintegro de jueza destituida en 2018",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSEtkZm41TjU1SDQxelVtQm1RR1lyeU5NWVJHU0VBQjFGMlA0LVUzWmt4d1M1UnZaeHJVeUpPTmdmUUxYZ2tCTk5JQ19wQnE1WGNtZjl4eERwZGwtVFZMQ0JtNTV5UXpuLWV0YzlmWW91VWh5OVIxZ0FWOUc2bEg1QUwzQV8xNDltUXd1X1ExaVNiXzZWZEFmQmJBclZyOGR2Ynh5SG5XdUFoRjBtZ2c?oc=5",
+"medio": "Super Regional",
+"resumen": "",
+"publicada": "2027-01-01T06:00:16+00:00",
+"tema": "Tribunal Constitucional",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
 "id": "1e7ebcb4680f00650faa",
 "tipo": "noticia",
 "titulo": "CNM se reúne para deliberar sobre nuevos miembros que integrarán Tribunal Constitucional",
@@ -31,6 +57,19 @@
 "medio": "CDN",
 "resumen": "",
 "publicada": "2027-01-01T04:27:10+00:00",
+"tema": "Tribunal Constitucional",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "a15d1d199a22cf37fabe",
+"tipo": "noticia",
+"titulo": "TC confirma reintegro de jueza destituida por comunicarse con abogado de un imputado",
+"url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQU3B5QVIyY3dhRFhXR1JjYk9LbUYwZjJ3bnVhdDhFeWNPODBoanlQTWJqaVJqbThic2k3Vk9XSTFBS1NoMFFtMndja29Tdm5mbUZ1eEFvMHRMMzlyd1JGZU5oZG5oLThkb2VEZDhmRm1uT1cyakFUVU5CNkRxZDlBbDNSMGcxYnVXWTNQeFFVMzU5N0pXYTg1LVlhbU1ZYkxHbzJvRkhmdFZtMDROZ2VHd0p6LTJrS3ZYSGtfdjlDNTlLYUF4eVFtYzNseEM5dkRfTVHSAdcBQVVfeXFMTjJtMVdPb2NjX2xkNWNDNTVpUnNjYVp4TDdiYVp4bktTcFZvSHFHT2FOUzVQRjdjSzZlZkROcFJ6V1pkcVp0MU9McGgxTkhYeDRIbGtSS0M5LV9WUFlPd0prWjhDckhOdlVxd045T1JtRnlRWFdJZ2pEcWRlaTdlRUZBVU53UVJuLXB5bmwwMEQwaHIzZnZjSjY0bXBpSnpENkJnRTh2X2JsaWJfb1cyYWZMME5OdzJTamxyVjhzcVMtMThxeGItWUNxZ3RGbzR0TWRWZmE1Q1U?oc=5",
+"medio": "Diario Libre",
+"resumen": "",
+"publicada": "2027-01-01T04:01:00+00:00",
 "tema": "Tribunal Constitucional",
 "imagen": "",
 "criterio": "",
@@ -1268,6 +1307,19 @@
 "resumen": "",
 "publicada": "2026-12-29T22:00:28+00:00",
 "tema": "Condenas y absoluciones",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "a3b0e69674ce4564dbfa",
+"tipo": "noticia",
+"titulo": "Abogados penalistas rechazan amenazas contra juez Raymundo Mejía",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQX2hSUUVzQUhxTFhKMlRkRjVYY01qNi1iTmdQVk1wb2tSblY5QlgwQ2J6YWRwdjNXdTIzSmVvY2dTSWszN2xOd2VweVdMN1Zpa2lJTGItTk40LWd1YUdGY1J0TzVwNWJmTjRqN2ptVFlsbU1jZTY1SmktNThrSXZIUzk0RFNaTFdONWN3WHZEWkxSd2tzdjBJeFlkcGZlRy0tZGVwWHBn?oc=5",
+"medio": "Super Regional",
+"resumen": "",
+"publicada": "2026-12-29T21:00:37+00:00",
+"tema": "Juicios y audiencias",
 "imagen": "",
 "criterio": "",
 "policial": false
