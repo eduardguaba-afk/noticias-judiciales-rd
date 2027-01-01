@@ -1,5 +1,5 @@
 {
-"actualizado": "2027-01-01T06:44:12.047506+00:00",
+"actualizado": "2027-01-01T11:44:43.354468+00:00",
 "tc_leido": "2026-12-31T23:30:52.760181+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,19 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "8af6420a8423ac69b0f5",
+"tipo": "noticia",
+"titulo": "RD despide 2026 con más de 696 solicitudes de asistencia judicial por despido laboral",
+"url": "https://n.com.do/2027/01/01/rd-despide-2026-con-mas-de-696-solicitudes-de-asistencia-judicial-por-despido-laboral/",
+"medio": "N Digital",
+"resumen": "Entre enero y septiembre de 2026, el Ministerio de Trabajo de la República Dominicana aprobó 696 solicitudes de asistencia judicial por despido laboral. Esta modalidad de terminación laboral representó el 33.5 % de las…",
+"publicada": "2027-01-01T11:00:50+00:00",
+"tema": "Otras",
+"imagen": "https://n.com.do/wp-content/uploads/2026/12/Republica-Dominicana-registra-696-solicitudes-de-asistencia-judicial-por-despido-laboral-en-2026.jpeg",
+"criterio": "",
+"policial": false
+},
 {
 "id": "1e7ebcb4680f00650faa",
 "tipo": "noticia",
