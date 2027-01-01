@@ -1,5 +1,5 @@
 {
-"actualizado": "2027-01-01T02:04:10.878647+00:00",
+"actualizado": "2027-01-01T06:44:12.047506+00:00",
 "tc_leido": "2026-12-31T23:30:52.760181+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -10,6 +10,58 @@
 "https://poderjudicial.gob.do/wp-content/uploads/2025/01/Principales-Decisiones-3er-cuatrimestre-2024-1.pdf"
 ],
 "noticias": [
+{
+"id": "1e7ebcb4680f00650faa",
+"tipo": "noticia",
+"titulo": "CNM se reúne para deliberar sobre nuevos miembros que integrarán Tribunal Constitucional",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQb0ZSWVZMUDZWYXNIM2tnRTQ1MUlvbHNGanRnaVVQMlp2eHYydHBXXzFTbFRya0xyS1lQZjM0Vm9QZjkzUTVUMk82ejFrdllabWNscGZrSTJNdU9SNXY5S29XVVVhSEtYcC1WakFoNGU3aXZqam5wZ1dydHpJZEp2djduUnl1YkpSd1Q2TE5kaU53Q3hIakZUdHJNbElhR21JdmZSbzV4VdIBrwFBVV95cUxQeHk3S0s0VlJEbVZZcFJ2NHV2alVRWGFLdXRISm5LMzhTS04xUXZTeS1kRENpYlRqNlM0VDZpTFpuUDUwNnVqTDdERjNYQWNpTlkwTHNJZ2w5MWFBTjlJeF8xVGdvdXFMRVk2OHpqYjd1MGpINzAtd2xRUzlFUkd6WTY1ZV8tOXNSbGN5Ym1RdUZPQWFveHEzbTFjWDJ3SmQ5ekdLcW9vQjM0Vy1LeW1B?oc=5",
+"medio": "CDN",
+"resumen": "",
+"publicada": "2027-01-01T04:27:10+00:00",
+"tema": "Tribunal Constitucional",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "756e7f57d0057538d25f",
+"tipo": "noticia",
+"titulo": "Roberto Faxas y Rafael Nina logran condena contra el Estado por derrumbe en la 27 de Febrero",
+"url": "https://elnuevodiario.com.do/roberto-faxas-y-rafael-nina-logran-condena-contra-el-estado-por-derrumbe-en-la-27-de-febrero/",
+"medio": "El Nuevo Diario",
+"resumen": "EL NUEVO DIARIO, SANTO DOMINGO. — Los abogados Roberto Oscar Faxas Sánchez y Rafael Manuel Nina Vásquez sumaron un nuevo éxito en los tribunales en materia de responsabilidad patrimonial de la Administración Pública,…",
+"publicada": "2027-01-01T02:22:25+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/12/Nuevo-triunfo-juridico-de-Roberto-Faxas-y-Rafael-Nina-logran-condena-contra-el-Estado-por-derrumbe-en-la-27-de-Febrero.jpeg?fit=400%2C301&quality=100&ssl=1",
+"criterio": "",
+"policial": false
+},
+{
+"id": "69b61db1249bca437e25",
+"tipo": "noticia",
+"titulo": "TC confirma reintegro de jueza destituida por comunicarse con abogado",
+"url": "https://www.diariolibre.com/actualidad/justicia/2027/01/01/tc-confirma-reintegro-de-jueza-destituida-por-comunicarse-con-abogado/3763187",
+"medio": "Diario Libre",
+"resumen": "El Tribunal Constitucional ( TC ) rechazó un recurso del Consejo del Poder Judicial (CPJ) contra la decisión judicial que ordena el reintegro de una jueza destituida en 2018 por mantener comunicación constante con el…",
+"publicada": "2027-01-01T00:01:00+00:00",
+"tema": "Tribunal Constitucional",
+"imagen": "https://resources.diariolibre.com/images/2026/03/31/justicia-dominicana-b3a545a5-focus-0.4-min0.54-400-300.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "9277668350258de87acd",
+"tipo": "noticia",
+"titulo": "Familiares exigen condena máxima por feminicidio en Navarrete",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNVFrc3lUMTJmYm9Zb0dRWWJUX3E3aElRRE1VczZqa3lDck1Zdm16Um1qbkpQQ0ZJa3p3RXJFZm9CeDdsRjdBLUZvVHhWRmE4eGJ1Rzlod2VtLUV6dlF4T2FWZFpDYmpfb01fM1ljUGw0aERWNjlXSjZVZmhxMjEtOU11R1NCUXJTTEw0WHlXWjRMal84Zl9nLUhEdUpYLUNZWXc?oc=5",
+"medio": "Super Regional",
+"resumen": "",
+"publicada": "2027-01-01T00:00:14+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
 {
 "id": "b56761d08b100132d2f6",
 "tipo": "noticia",
