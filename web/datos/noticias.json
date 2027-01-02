@@ -1,5 +1,5 @@
 {
-"actualizado": "2027-01-01T22:14:18.968458+00:00",
+"actualizado": "2027-01-02T02:10:21.815602+00:00",
 "tc_leido": "2026-12-31T23:30:52.760181+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -20,6 +20,19 @@
 "publicada": "2027-01-01T21:00:58+00:00",
 "tema": "Otras",
 "imagen": "https://n.com.do/wp-content/uploads/2026/12/Desaucio-laboral-2026.jpeg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "651a27497b147b2968c8",
+"tipo": "noticia",
+"titulo": "Ezequiel Molina condena feminicidios y rechaza la Ley Mirabal",
+"url": "https://www.diariolibre.com/actualidad/nacional/2027/01/01/ezequiel-molina-condena-feminicidios-y-rechaza-la-ley-mirabal-/3763891",
+"medio": "Diario Libre",
+"resumen": "El pastor Ezequiel Molina Rosario hizo un llamado este viernes a los políticos, las Fuerzas Armadas y al pueblo dominicano a defender la soberanía nacional , al tiempo que condenó los feminicidios y rechazó el proyecto…",
+"publicada": "2027-01-01T18:51:00+00:00",
+"tema": "Condenas y absoluciones",
+"imagen": "https://resources.diariolibre.com/images/2027/01/01/ezequiel-molina-llama-a-defender-la-soberania-dominicana-b5dd48ee-focus-0-0-400-300.jpg",
 "criterio": "",
 "policial": false
 },
@@ -136,6 +149,19 @@
 "resumen": "Por Raúl Germán Bautista.- Una zapatilla rosada atribuida a Brianna Genao Rosario no permitió localizarla y, un año después de su desaparición, las autoridades mantienen el caso sin imputados. La niña, actualmente de…",
 "publicada": "2026-12-31T15:36:20+00:00",
 "tema": "Otras",
+"imagen": "",
+"criterio": "",
+"policial": false
+},
+{
+"id": "6772184a6b938b4c0d18",
+"tipo": "noticia",
+"titulo": "Libertad de expresión e independencia judicial: las lecciones del caso Tolentino y el juez Raymundo Mejía",
+"url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSExOZGRCaEhGd084LU9TMzBDVzlmY3NkUHJ1SkFtNlhXeVJvMzBGaXVtNUF6VlFtYlB0UklSWGoweWRFSjY3MlR2Umlsa1NXd0JrdU8wdDZER054TTZlb1ZObnRNSnJlb2hjZWhyQUlZS2FOOHdabDFXQWFnejB5cmhYU2hJSlJvS3Z4RUlldGJCcDJ6a3V5U25xdkdma01YYmtfM0NVLUxNQkFoN081R0NBd00xcVdoLWZmZ3pRaHk0NmROcXBfNXp3?oc=5",
+"medio": "Diario Eco",
+"resumen": "",
+"publicada": "2026-12-31T14:02:49+00:00",
+"tema": "Juicios y audiencias",
 "imagen": "",
 "criterio": "",
 "policial": false
