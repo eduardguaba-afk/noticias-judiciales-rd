@@ -1,5 +1,5 @@
 {
-"actualizado": "2027-01-02T02:41:58.164126+00:00",
+"actualizado": "2027-01-02T09:40:20.429437+00:00",
 "tc_leido": "2026-12-31T23:30:52.760181+00:00",
 "pdfs": [
 "https://poderjudicial.gob.do/wp-content/uploads/2026/10/Principales-Decisiones-2do-cuatrimestre-2026.pdf",
@@ -397,6 +397,19 @@
 "publicada": "2026-12-30T17:53:00+00:00",
 "tema": "Condenas y absoluciones",
 "imagen": "https://resources.diariolibre.com/images/2026/12/18/condena-de-30-anos-por-violencia-de-genero-en-caso-de-german-87bff943-focus-0-0-400-300.jpg",
+"criterio": "",
+"policial": false
+},
+{
+"id": "a23485738428c8e86294",
+"tipo": "noticia",
+"titulo": "A un juez no se le pone el reloj",
+"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YcmRUNldnN19yRnZIczZLMm1STFVZeXBEOUlseDQzYlphNmVBM2l4U0pnT1VRY3JIUkUyQzBuSHYzYndTdXQ0TWdWa1htNlczRWhLeFRtYXNhay12RVFpVEtudXNpNzNf?oc=5",
+"medio": "Z Digital",
+"resumen": "",
+"publicada": "2026-12-30T16:33:06+00:00",
+"tema": "Juicios y audiencias",
+"imagen": "",
 "criterio": "",
 "policial": false
 },
